@@ -33,8 +33,8 @@
     <nav class="side__nav" aria-label="Sections">
       <ul>
         <li><a href="#about"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 8a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Zm-4.5 5.5c.4-2.3 2.2-3.5 4.5-3.5s4.1 1.2 4.5 3.5"/></svg>About</a></li>
-        <li><a href="#projects"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="2.5" width="4.5" height="4.5" rx="1"/><rect x="9" y="2.5" width="4.5" height="4.5" rx="1"/><rect x="2.5" y="9" width="4.5" height="4.5" rx="1"/><rect x="9" y="9" width="4.5" height="4.5" rx="1"/></svg>Projects</a></li>
         <li><a href="#experience"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="5" width="12" height="8.5" rx="1.5"/><path d="M5.5 5V3.5h5V5M2 9h12"/></svg>Experience</a></li>
+        <li><a href="#projects"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="2.5" width="4.5" height="4.5" rx="1"/><rect x="9" y="2.5" width="4.5" height="4.5" rx="1"/><rect x="2.5" y="9" width="4.5" height="4.5" rx="1"/><rect x="9" y="9" width="4.5" height="4.5" rx="1"/></svg>Projects</a></li>
         <li><a href="#education"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 6 8 3l6.5 3L8 9 1.5 6Zm2.5 1.5V11c1 1 2.4 1.5 4 1.5s3-.5 4-1.5V7.5"/></svg>Education</a></li>
         <li><a href="#certifications"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="6.5" r="4"/><path d="m5.8 9.8-1 4.2L8 12.5l3.2 1.5-1-4.2"/></svg>Certifications</a></li>
         <li><a href="#skills"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2 1.8 5.2 8 8.4l6.2-3.2L8 2ZM1.8 8 8 11.2 14.2 8M1.8 10.8 8 14l6.2-3.2"/></svg>Skills</a></li>
@@ -96,8 +96,23 @@
         </div>
       </section>
 
+      <section class="sec" id="experience" aria-labelledby="experience-h">
+        <div class="sh"><h2 class="sh__t" id="experience-h">02 — experience</h2><button class="sh__a" type="button" id="expand">expand all →</button></div>
+        <ol class="xrows">
+        <li class="xrow"><details>
+          <summary><span class="xrow__y">2025</span><span class="xrow__r">DevOps Engineer</span><span class="xrow__o">Government of Nova Scotia</span></summary>
+          <ul class="xrow__pts"><li>Run a self-service platform on Azure Red Hat OpenShift for government apps; developer onboarding time down 50%.</li><li>Ansible automation provisions OpenShift projects, RBAC, routes and services from parameterized jobs in minutes.</li><li>Templated GitLab CI/CD builds, scans and pushes images to Harbor and deploys to ARO; manual release effort down 70%.</li></ul>
+        </details></li>
+        <li class="xrow"><details>
+          <summary><span class="xrow__y">2024</span><span class="xrow__r">Software Engineer, DevOps</span><span class="xrow__o">Wipro · TD Bank</span></summary>
+          <ul class="xrow__pts"><li>Python daily checks across AWS EKS clusters (runners, pods, backups, registry) that open GitLab issues, saving 2+ hours a day.</li><li>Automated backup creation and verification for EKS workloads so RPO/RTO targets were consistently met.</li><li>Provisioned EKS, networking, IAM and storage with Terraform through Git-based review.</li></ul>
+        </details></li>
+        <li class="xrow"><div class="xrow__line"><span class="xrow__y">2024</span><span class="xrow__r">Cloud Engineer Co-op</span><span class="xrow__o">DalTRAC · Dalhousie</span></div></li>
+        </ol>
+      </section>
+
       <section class="sec" id="projects" aria-labelledby="projects-h">
-        <div class="sh"><h2 class="sh__t" id="projects-h">02 — projects</h2><a class="sh__a" href="https://github.com/EMAYAN08?tab=repositories" target="_blank" rel="noopener">all repos →<span class="sr-only">  (opens in new tab)</span></a></div>
+        <div class="sh"><h2 class="sh__t" id="projects-h">03 — projects</h2><a class="sh__a" href="https://github.com/EMAYAN08?tab=repositories" target="_blank" rel="noopener">all repos →<span class="sr-only">  (opens in new tab)</span></a></div>
         <!-- projects:start -->
         <ul class="pgrid" id="pgrid" aria-label="Projects">
           <li class="pcard">
@@ -168,21 +183,6 @@
           </li>
         </ul>
         <!-- projects:end -->
-      </section>
-
-      <section class="sec" id="experience" aria-labelledby="experience-h">
-        <div class="sh"><h2 class="sh__t" id="experience-h">03 — experience</h2><button class="sh__a" type="button" id="expand">expand all →</button></div>
-        <ol class="xrows">
-        <li class="xrow"><details>
-          <summary><span class="xrow__y">2025</span><span class="xrow__r">DevOps Engineer</span><span class="xrow__o">Government of Nova Scotia</span></summary>
-          <ul class="xrow__pts"><li>Run a self-service platform on Azure Red Hat OpenShift for government apps; developer onboarding time down 50%.</li><li>Ansible automation provisions OpenShift projects, RBAC, routes and services from parameterized jobs in minutes.</li><li>Templated GitLab CI/CD builds, scans and pushes images to Harbor and deploys to ARO; manual release effort down 70%.</li></ul>
-        </details></li>
-        <li class="xrow"><details>
-          <summary><span class="xrow__y">2024</span><span class="xrow__r">Software Engineer, DevOps</span><span class="xrow__o">Wipro · TD Bank</span></summary>
-          <ul class="xrow__pts"><li>Python daily checks across AWS EKS clusters (runners, pods, backups, registry) that open GitLab issues, saving 2+ hours a day.</li><li>Automated backup creation and verification for EKS workloads so RPO/RTO targets were consistently met.</li><li>Provisioned EKS, networking, IAM and storage with Terraform through Git-based review.</li></ul>
-        </details></li>
-        <li class="xrow"><div class="xrow__line"><span class="xrow__y">2024</span><span class="xrow__r">Cloud Engineer Co-op</span><span class="xrow__o">DalTRAC · Dalhousie</span></div></li>
-        </ol>
       </section>
 
       <section class="sec" id="education" aria-labelledby="education-h">
