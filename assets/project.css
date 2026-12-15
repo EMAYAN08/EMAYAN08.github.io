@@ -70,16 +70,32 @@
 .pnav__a > span { font-size: .8125rem; font-weight: 500; }
 .pnav__a--next { align-items: flex-end; text-align: right; }
 /* drawn diagrams (inline SVG, themed) */
-.dg-g { fill: none; stroke: var(--deco); stroke-dasharray: 4 5; }
-.dg-gl { font: 400 11px var(--mono); fill: var(--soft); letter-spacing: .06em; }
-.dg-n rect { fill: var(--card); stroke: var(--fg); stroke-width: 1; }
-.dg-n--x rect { fill: var(--s1); stroke: var(--deco); }
-.dg-t { font: 500 13px var(--sans); fill: var(--fg); }
-.dg-s { font: 400 10.5px var(--mono); fill: var(--muted); }
-.dg-e { fill: none; stroke: var(--soft); stroke-width: 1.2; }
-.dg-ah { fill: var(--soft); }
-.dg-lb { fill: var(--card); }
-.dg-el { font: 400 10px var(--mono); fill: var(--soft); }
+.dg { --dg-t: #1e293b; --dg-s: #475569; --dg-e: #334155; --dg-lb: var(--card);
+  --h0: #2563eb; --h0t: #eff6ff; --h0g: #f8fbff; --h0l: #1d4ed8;
+  --h1: #16a34a; --h1t: #effaf3; --h1g: #f9fdfa; --h1l: #15803d;
+  --h2: #7c3aed; --h2t: #f5f3ff; --h2g: #fcfbff; --h2l: #6d28d9;
+  --hx: #64748b; --hxt: #f1f5f9; --hxl: #475569; }
+[data-theme="dark"] .dg { --dg-t: #e5e7eb; --dg-s: #aab3c0; --dg-e: #aab3c0; --dg-lb: var(--card);
+  --h0: #60a5fa; --h0t: #17243a; --h0g: #12171f; --h0l: #93c5fd;
+  --h1: #4ade80; --h1t: #142a1d; --h1g: #111a15; --h1l: #86efac;
+  --h2: #a78bfa; --h2t: #221b3a; --h2g: #16131f; --h2l: #c4b5fd;
+  --hx: #94a3b8; --hxt: #1e2530; --hxl: #cbd5e1; }
+.dg-g { stroke-width: 1.5; }
+.dg-g.dg-h0 { fill: var(--h0g); stroke: var(--h0); } .dg-g.dg-h1 { fill: var(--h1g); stroke: var(--h1); } .dg-g.dg-h2 { fill: var(--h2g); stroke: var(--h2); }
+.dg-gl { font: 600 11px var(--mono); letter-spacing: .06em; }
+.dg-gl.dg-h0 { fill: var(--h0l); } .dg-gl.dg-h1 { fill: var(--h1l); } .dg-gl.dg-h2 { fill: var(--h2l); }
+.dg-n rect { stroke-width: 1.5; }
+.dg-n.dg-h0 rect { fill: var(--h0t); stroke: var(--h0); } .dg-n.dg-h1 rect { fill: var(--h1t); stroke: var(--h1); }
+.dg-n.dg-h2 rect { fill: var(--h2t); stroke: var(--h2); } .dg-n.dg-hx rect { fill: var(--hxt); stroke: var(--hx); }
+.dg-t { font: 600 13px var(--sans); fill: var(--dg-t); }
+.dg-s { font: 400 10.5px var(--mono); fill: var(--dg-s); }
+/* flowing dashed arrows, the same dash-offset technique as the repo diagrams */
+.dg-e { fill: none; stroke: var(--dg-e); stroke-width: 1.4; stroke-dasharray: 6 4; animation: dg-flow .8s linear infinite; }
+@keyframes dg-flow { to { stroke-dashoffset: -10; } }
+@media (prefers-reduced-motion: reduce) { .dg-e { animation: none; } }
+.dg-ah { fill: var(--dg-e); }
+.dg-lb { fill: var(--dg-lb); }
+.dg-el { font: 400 10px var(--mono); fill: var(--dg-s); }
 @media (max-width: 760px) {
   .diagram__box img, .diagram__box svg { width: 45rem; max-width: none; }
   .diagram__hint { display: block; margin-top: .5rem; font: 400 .6875rem/1.4 var(--mono); color: var(--soft); }

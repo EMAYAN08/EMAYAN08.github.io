@@ -53,10 +53,12 @@ function svgDiagram(id, labelId) {
   o.push('<svg class="dg" viewBox="0 0 ' + d.w + ' ' + d.h + '" width="' + d.w + '" height="' + d.h + '" role="img" aria-labelledby="' + labelId + '-t ' + labelId + '-d">');
   o.push('<title id="' + labelId + '-t">' + esc(d.title) + '</title><desc id="' + labelId + '-d">' + esc(d.desc) + '</desc>');
   o.push('<defs><marker id="' + labelId + '-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 9 5 0 9z" class="dg-ah"/></marker></defs>');
-  for (const [x, y, w, h, l] of d.groups) {
-    o.push('<rect class="dg-g" x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="14"/>');
-    o.push('<text class="dg-gl" x="' + (x + 14) + '" y="' + (y - 10) + '">' + esc(l) + '</text>');
-  }
+  // each tier gets its own hue: solid hue border, pale tint fill (see .dg-h* in project.css)
+  d.groups.forEach(([x, y, w, h, l], gi) => {
+    o.push('<rect class="dg-g dg-h' + gi + '" x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="14"/>');
+    o.push('<text class="dg-gl dg-h' + gi + '" x="' + (x + 14) + '" y="' + (y - 10) + '">' + esc(l) + '</text>');
+  });
+  const hueOf = (x, y, w, h) => { const gi = d.groups.findIndex(([gx, gy, gw, gh]) => x >= gx && y >= gy && x + w <= gx + gw && y + h <= gy + gh); return gi < 0 ? 'x' : String(gi); };
   for (const e of d.edges) {
     o.push('<polyline class="dg-e" points="' + e.p.map((q) => q.join(',')).join(' ') + '" marker-end="url(#' + labelId + '-ar)"/>');
   }
@@ -65,7 +67,7 @@ function svgDiagram(id, labelId) {
     o.push('<rect class="dg-lb" x="' + (e.lx - w / 2) + '" y="' + (e.ly - 9) + '" width="' + w + '" height="14" rx="3"/><text class="dg-el" x="' + e.lx + '" y="' + (e.ly + 2) + '" text-anchor="middle">' + esc(e.l) + '</text>');
   }
   for (const [nid, x, y, w, h, t, subs, external] of d.nodes) {
-    o.push('<g class="dg-n' + (external ? ' dg-n--x' : '') + '"><rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="10"/>');
+    o.push('<g class="dg-n dg-h' + hueOf(x, y, w, h) + (external ? ' dg-n--x' : '') + '"><rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="10"/>');
     const lines = 1 + subs.length, top = y + h / 2 - ((lines - 1) * 15) / 2;
     o.push('<text class="dg-t" x="' + (x + 14) + '" y="' + (top + 4) + '">' + esc(t) + '</text>');
     subs.forEach((s, i) => o.push('<text class="dg-s" x="' + (x + 14) + '" y="' + (top + 4 + 16 * (i + 1)) + '">' + esc(s) + '</text>'));
