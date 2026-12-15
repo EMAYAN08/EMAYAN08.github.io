@@ -8,3 +8,7 @@ The logos themselves remain trademarks of their respective owners; their use her
 
 Not available in Simple Icons (removed at the brand owners' request): AWS, Azure, Amazon DynamoDB. These use the neutral glyph.
 Java uses the OpenJDK logo.
+
+## Certification badges
+
+The badge images in `assets/img/badges/` are the official artwork issued via Credly. They are trademarks of Amazon Web Services and Microsoft, and are shown only to link to the owner's verifiable credentials.

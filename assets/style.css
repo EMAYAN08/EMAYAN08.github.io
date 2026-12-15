@@ -153,12 +153,18 @@ img { display: block; max-width: 100%; height: auto; }
 
 /* certs */
 .certs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-.cert { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 22px 16px 16px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); }
-.cert__mark { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 9px; border: 1px solid var(--line); font: 400 11px/1 var(--pixel); margin-bottom: 14px; }
+.cert { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 22px 16px 18px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); transition: border-color .2s, box-shadow .2s, transform .2s; }
+.cert:hover { border-color: var(--deco); transform: translateY(-1px); box-shadow: 0 1px 2px rgba(0,0,0,.05), 0 12px 28px -14px rgba(0,0,0,.18); }
+.cert__badge { width: 72px; height: 72px; object-fit: contain; margin-bottom: 14px; }
 .cert__n { font-size: 13px; font-weight: 600; line-height: 1.35; }
-.cert__i { font: 400 10px/1.4 var(--mono); text-transform: uppercase; letter-spacing: .1em; color: var(--soft); margin: 6px 0 10px; }
-.cert__v { margin-top: auto; font: 400 10px/1 var(--mono); text-transform: uppercase; letter-spacing: .12em; color: var(--soft); padding: 8px 6px; }
-.cert__v:hover { color: var(--fg); }
+.cert__i { font: 400 10px/1.4 var(--mono); text-transform: uppercase; letter-spacing: .1em; color: var(--soft); margin: 6px 0 0; }
+/* the verify link covers the whole card; its icon sits top-right */
+.cert__v { position: absolute; inset: 0; z-index: 1; border-radius: inherit; display: flex; justify-content: flex-end; align-items: flex-start; padding: 8px; color: var(--soft); }
+.cert__ic { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; transition: color .15s, background-color .15s; }
+.cert__ic svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
+.cert__v:hover, .cert__v:focus-visible { color: var(--fg); }
+.cert__v:hover .cert__ic, .cert__v:focus-visible .cert__ic { background: var(--s2); }
+.cert__v:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
 
 /* chips */
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -190,52 +196,61 @@ img { display: block; max-width: 100%; height: auto; }
 .si-mongodb { --i: url("icons/mongodb.svg"); }
 /* neutral glyph for skills without an official Simple Icons logo: 2×2 dots */
 .si--none { color: #c8c8c8; --i: radial-gradient(circle at 33% 33%, #000 1.7px, transparent 2px), radial-gradient(circle at 67% 33%, #000 1.7px, transparent 2px), radial-gradient(circle at 33% 67%, #000 1.7px, transparent 2px), radial-gradient(circle at 67% 67%, #000 1.7px, transparent 2px); -webkit-mask: var(--i); mask: var(--i); }
-[data-theme="dark"] .si--none { color: var(--deco); }
+/* brand colours (Simple Icons hex), tinted where needed for ≥3:1 against the page */
+.si-kubernetes { color: #326ce5; }
+[data-theme="dark"] .si-kubernetes { color: #326ce5; }
+.si-redhatopenshift { color: #ee0000; }
+[data-theme="dark"] .si-redhatopenshift { color: #ee0000; }
+.si-terraform { color: #844fba; }
+[data-theme="dark"] .si-terraform { color: #844fba; }
+.si-ansible { color: #ee0000; }
+[data-theme="dark"] .si-ansible { color: #ee0000; }
+.si-googlecloud { color: #4285f4; }
+[data-theme="dark"] .si-googlecloud { color: #4285f4; }
+.si-docker { color: #6172ff; }
+[data-theme="dark"] .si-docker { color: #6172ff; }
+.si-helm { color: #0f1689; }
+[data-theme="dark"] .si-helm { color: #4650eb; }
+.si-argo { color: #ec6631; }
+[data-theme="dark"] .si-argo { color: #ef7b4d; }
+.si-gitlab { color: #fc5908; }
+[data-theme="dark"] .si-gitlab { color: #fc6d26; }
+.si-githubactions { color: #2088ff; }
+[data-theme="dark"] .si-githubactions { color: #2088ff; }
+.si-jenkins { color: #d24939; }
+[data-theme="dark"] .si-jenkins { color: #d24939; }
+.si-harbor { color: #53a12b; }
+[data-theme="dark"] .si-harbor { color: #60b932; }
+.si-prometheus { color: #e6522c; }
+[data-theme="dark"] .si-prometheus { color: #e6522c; }
+.si-grafana { color: #f46800; }
+[data-theme="dark"] .si-grafana { color: #f46800; }
+.si-python { color: #3776ab; }
+[data-theme="dark"] .si-python { color: #3776ab; }
+.si-go { color: #0099be; }
+[data-theme="dark"] .si-go { color: #00add8; }
+.si-typescript { color: #3178c6; }
+[data-theme="dark"] .si-typescript { color: #3178c6; }
+.si-openjdk { color: #000000; }
+[data-theme="dark"] .si-openjdk { color: var(--fg); }
+.si-gnubash { color: #4aa223; }
+[data-theme="dark"] .si-gnubash { color: #4eaa25; }
+.si-react { color: #059ac3; }
+[data-theme="dark"] .si-react { color: #61dafb; }
+.si-nodedotjs { color: #5fa04e; }
+[data-theme="dark"] .si-nodedotjs { color: #5fa04e; }
+.si-mysql { color: #4479a1; }
+[data-theme="dark"] .si-mysql { color: #4479a1; }
+.si-mongodb { color: #47a248; }
+[data-theme="dark"] .si-mongodb { color: #47a248; }
+.si--aws { color: #cc7a00; }
+[data-theme="dark"] .si--aws { color: #ff9900; }
+.si--azure { color: #0078d4; }
+[data-theme="dark"] .si--azure { color: #0078d4; }
+.si--dynamodb { color: #4053d6; }
+[data-theme="dark"] .si--dynamodb { color: #4053d6; }
 /* skip layout of the off-screen skills block until it nears the viewport */
 #skills .chips { content-visibility: auto; contain-intrinsic-size: auto 260px; }
-/* brand colour on hover (logos: Simple Icons, CC0) */
-.chips li:hover .si-kubernetes { color: #326CE5; }
-[data-theme="dark"] .chips li:hover .si-kubernetes { color: var(--fg); }
-.chips li:hover .si-redhatopenshift { color: #EE0000; }
-[data-theme="dark"] .chips li:hover .si-redhatopenshift { color: #EE0000; }
-.chips li:hover .si-terraform { color: #844FBA; }
-[data-theme="dark"] .chips li:hover .si-terraform { color: var(--fg); }
-.chips li:hover .si-ansible { color: #EE0000; }
-[data-theme="dark"] .chips li:hover .si-ansible { color: #EE0000; }
-.chips li:hover .si-googlecloud { color: #4285F4; }
-[data-theme="dark"] .chips li:hover .si-googlecloud { color: #4285F4; }
-.chips li:hover .si-docker { color: #6172FF; }
-[data-theme="dark"] .chips li:hover .si-docker { color: #6172FF; }
-.chips li:hover .si-argo { color: #EF7B4D; }
-[data-theme="dark"] .chips li:hover .si-argo { color: #EF7B4D; }
-.chips li:hover .si-gitlab { color: #FC6D26; }
-[data-theme="dark"] .chips li:hover .si-gitlab { color: #FC6D26; }
-.chips li:hover .si-githubactions { color: #2088FF; }
-[data-theme="dark"] .chips li:hover .si-githubactions { color: #2088FF; }
-.chips li:hover .si-jenkins { color: #D24939; }
-[data-theme="dark"] .chips li:hover .si-jenkins { color: #D24939; }
-.chips li:hover .si-harbor { color: #60B932; }
-[data-theme="dark"] .chips li:hover .si-harbor { color: #60B932; }
-.chips li:hover .si-prometheus { color: #E6522C; }
-[data-theme="dark"] .chips li:hover .si-prometheus { color: #E6522C; }
-.chips li:hover .si-grafana { color: #F46800; }
-[data-theme="dark"] .chips li:hover .si-grafana { color: #F46800; }
-.chips li:hover .si-python { color: #3776AB; }
-[data-theme="dark"] .chips li:hover .si-python { color: var(--fg); }
-.chips li:hover .si-go { color: #00ADD8; }
-[data-theme="dark"] .chips li:hover .si-go { color: #00ADD8; }
-.chips li:hover .si-typescript { color: #3178C6; }
-[data-theme="dark"] .chips li:hover .si-typescript { color: #3178C6; }
-.chips li:hover .si-gnubash { color: #4EAA25; }
-[data-theme="dark"] .chips li:hover .si-gnubash { color: #4EAA25; }
-.chips li:hover .si-react { color: #61DAFB; }
-[data-theme="dark"] .chips li:hover .si-react { color: #61DAFB; }
-.chips li:hover .si-nodedotjs { color: #5FA04E; }
-[data-theme="dark"] .chips li:hover .si-nodedotjs { color: #5FA04E; }
-.chips li:hover .si-mysql { color: #4479A1; }
-[data-theme="dark"] .chips li:hover .si-mysql { color: var(--fg); }
-.chips li:hover .si-mongodb { color: #47A248; }
-[data-theme="dark"] .chips li:hover .si-mongodb { color: #47A248; }
 
 /* heatmap */
 .heat { display: grid; grid-auto-flow: column; grid-template-rows: repeat(7, 1fr); grid-template-columns: repeat(var(--weeks, 53), 1fr); gap: 2px; }
