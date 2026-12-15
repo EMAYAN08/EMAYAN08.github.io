@@ -24,7 +24,6 @@ function chipIcon(k) {
 // ---------- home page cards ----------
 function card(p) {
   return '          <li class="pcard">\n' +
-    '            <p class="pcard__tags"><span class="tag tag--solid">' + esc(p.status) + '</span><span class="tag">' + esc(p.tag) + '</span></p>\n' +
     '            <div class="pcard__id"><span class="pcard__mark" aria-hidden="true">' + esc(p.mark) + '</span><h3 class="pcard__name"><a class="pcard__link" href="projects/' + p.slug + '/">' + esc(p.name) + '</a></h3></div>\n' +
     '            <p class="pcard__desc">' + esc(p.card) + '</p>\n' +
     '            <p class="pcard__foot"><span class="pcard__stack">' + esc(p.stackLine) + '</span><span class="pcard__go" aria-hidden="true">→</span></p>\n' +
@@ -90,6 +89,15 @@ function figure(p) {
       '          <section class="diagram__box" tabindex="0" aria-label="' + esc(p.name) + ' architecture diagram">' + svgDiagram(d.id, 'dg-' + p.slug) + '</section>\n' +
       '          <p class="diagram__hint" aria-hidden="true">Swipe sideways to see the whole diagram.</p>\n' +
       '          <figcaption class="diagram__cap"><span class="diagram__src">Drawn from code</span> ' + text(p.caption.replace(/^Drawn from the code: /, 'Based on ')) + '</figcaption>\n' +
+      '        </figure>';
+  }
+  const blob0 = 'https://github.com/EMAYAN08/' + d.repo + '/blob/HEAD/' + d.path;
+  if (d.svgFile) {
+    // the repo's own SVG, byte-for-byte, as an <img> so its CSS animation plays (no scripts or external resources in it)
+    return '<figure class="diagram">\n' +
+      '          <section class="diagram__box diagram__box--img diagram__box--svg" tabindex="0" aria-label="' + esc(p.name) + ' architecture diagram"><img src="../../assets/img/diagrams/' + d.svgFile + '" width="' + d.w + '" height="' + d.h + '" fetchpriority="high" alt="' + esc(d.alt) + '"></section>\n' +
+      '          <p class="diagram__hint" aria-hidden="true">Swipe sideways to see the whole diagram.</p>\n' +
+      '          <figcaption class="diagram__cap"><span class="diagram__src">From the repo</span> <code>' + esc(d.path) + '</code> in ' + esc(d.repo) + ', shown as is (animated). <a href="' + blob0 + '" target="_blank" rel="noopener">View the original' + ext + newTab(p.name + ' original diagram on GitHub') + '</a></figcaption>\n' +
       '        </figure>';
   }
   const [s1, s2] = sizes[d.file];

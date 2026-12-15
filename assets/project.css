@@ -89,3 +89,6 @@
   .pnav__a--next { align-items: flex-start; text-align: left; }
 }
 
+/* repo SVGs shown as is: neutral light backing, and the image keeps its light colour scheme in dark mode */
+.diagram__box--svg img { color-scheme: light; }
+[data-theme="dark"] .diagram__box--svg img { filter: none; }

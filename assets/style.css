@@ -112,6 +112,8 @@ img { display: block; max-width: 100%; height: auto; }
 .pcard__link::after { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
 .pcard__link:focus-visible { outline: none; }
 .pcard__desc { flex: 1; }
+.pgrid .pcard__id { margin-bottom: .75rem; }
+.pgrid .pcard { padding-top: 1.25rem; }
 .pcard__foot { display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding-top: .75rem; border-top: 1px solid var(--line); font: 400 .6562rem/1.4 var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--soft); }
 .pcard__go { color: var(--soft); font-size: .875rem; transition: transform .2s, color .2s; }
 .pcard:hover .pcard__go { color: var(--fg); transform: translateX(3px); }

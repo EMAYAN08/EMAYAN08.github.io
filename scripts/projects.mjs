@@ -56,7 +56,7 @@ export const projects = [
   points: ['Entra ID sign-in, with the JWT checked on every API call', 'CRUD API on Azure Functions (Python)', 'Timer-triggered availability checks', 'Email alerts through Azure Communication Services', 'A step-by-step Azure Portal guide in <code>docs/</code>'],
   stack: [['React','react'],['Python','python'],['Azure Functions','az'],['Cosmos DB',null],['Entra ID',null]],
   links: [['code', gh('ProductAvailabilityTracker')]],
-  diagram: { kind: 'img', file: 'product-availability-tracker', path: 'architecture/architecture.svg', repo: 'ProductAvailabilityTracker',
+  diagram: { kind: 'img', svgFile: 'product-availability-tracker.svg', w: 1100, h: 640, path: 'architecture/architecture.svg', repo: 'ProductAvailabilityTracker',
     alt: 'Azure architecture: the end user signs in through Azure Entra ID and uses a React app on Azure Static Web Apps; the app calls Azure Functions with a JWT; the functions read and write Azure Cosmos DB, scrape product sites on a timer, and send emails through Azure Communication Services back to the user.' }
 },
 {
@@ -126,7 +126,7 @@ export const projects = [
   points: ['Infrastructure provisioned with the Azure CLI', 'Push-to-deploy pipeline in Azure DevOps', 'CDN cache purge on every deploy', 'Azure Storage as the CDN origin'],
   stack: [['Azure','az'],['Bash','gnubash'],['Azure DevOps',null]],
   links: [['code', gh('Static-Web-App-Azure')]],
-  diagram: { kind: 'img', file: 'static-website-azure', path: 'images/az-static-web-animated.svg', repo: 'Static-Web-App-Azure', still: true,
+  diagram: { kind: 'img', svgFile: 'static-website-azure.svg', w: 1642, h: 1062, path: 'images/az-static-web-animated.svg', repo: 'Static-Web-App-Azure',
     alt: 'Azure diagram: a bash script of Azure CLI commands provisions a resource group with Azure CDN and a storage account; a developer pushes code to GitHub, which triggers an Azure DevOps pipeline that pulls the repo and deploys the static files to storage; Azure CDN pulls from the storage origin and serves web content to users.' }
 },
 {
