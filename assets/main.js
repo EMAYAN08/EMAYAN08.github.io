@@ -1,77 +1,104 @@
-// Theme toggle, mobile menu, scroll-spy, Halifax clock, contribution heatmap. No dependencies.
+// Theme (system/light/dark + circular wipe), drawer, scroll-spy, expand-all, reveal, dot heatmap.
 (function () {
   var root = document.documentElement;
+  var mq = window.matchMedia('(prefers-color-scheme: dark)');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var seg = document.querySelectorAll('.seg input[name="theme"]');
 
-  // theme
-  var themeBtn = document.querySelector('.nav__theme');
-  function syncTheme() { if (themeBtn) themeBtn.setAttribute('aria-pressed', root.dataset.theme === 'dark' ? 'true' : 'false'); }
-  syncTheme();
-  if (themeBtn) themeBtn.addEventListener('click', function () {
-    var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
-    root.dataset.theme = next;
-    try { localStorage.setItem('theme', next); } catch (e) {}
-    syncTheme();
-  });
-
-  // mobile menu
-  var menuBtn = document.querySelector('.nav__menu');
-  var links = document.getElementById('nav-links');
-  function setMenu(open) {
-    if (!menuBtn || !links) return;
-    menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    menuBtn.textContent = open ? 'Close' : 'Menu';
-    links.classList.toggle('is-open', open);
-    document.body.style.overflow = open ? 'hidden' : '';
-    if (open) { var f = links.querySelector('a'); if (f) f.focus(); }
+  function resolved(mode) { return mode === 'dark' || (mode === 'system' && mq.matches) ? 'dark' : 'light'; }
+  function paint(mode) {
+    root.dataset.mode = mode;
+    root.dataset.theme = resolved(mode);
+    seg.forEach(function (b) { b.checked = b.value === mode; });
+    var meta = document.querySelector('meta[name="theme-color"]'); if (meta) meta.content = root.dataset.theme === 'dark' ? '#0c0c0f' : '#ffffff';
   }
-  if (menuBtn) menuBtn.addEventListener('click', function () { setMenu(menuBtn.getAttribute('aria-expanded') !== 'true'); });
-  if (links) links.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && menuBtn && menuBtn.getAttribute('aria-expanded') === 'true') { setMenu(false); menuBtn.focus(); }
+  function setMode(mode, x, y) {
+    try { localStorage.setItem('theme', mode); } catch (e) {}
+    var changes = resolved(mode) !== root.dataset.theme;
+    if (!changes || !document.startViewTransition || reduce.matches) { paint(mode); return; }
+    var r = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    var t = document.startViewTransition(function () { paint(mode); });
+    t.ready.then(function () {
+      root.animate({ clipPath: ['circle(0px at ' + x + 'px ' + y + 'px)', 'circle(' + r + 'px at ' + x + 'px ' + y + 'px)'] },
+        { duration: 550, easing: 'cubic-bezier(.4,0,.2,1)', pseudoElement: '::view-transition-new(root)' });
+    });
+  }
+  paint(root.dataset.mode || 'system');
+  var lastPt = null;
+  document.querySelectorAll('.seg label').forEach(function (l) { l.addEventListener('pointerdown', function (ev) { lastPt = [ev.clientX, ev.clientY]; }); });
+  seg.forEach(function (b) {
+    b.addEventListener('change', function () {
+      var r = b.parentNode.getBoundingClientRect();
+      var pt = lastPt || [r.left + r.width / 2, r.top + r.height / 2]; lastPt = null;
+      setMode(b.value, pt[0], pt[1]);
+    });
   });
+  mq.addEventListener && mq.addEventListener('change', function () { if (root.dataset.mode === 'system') paint('system'); });
+
+  // drawer (mobile)
+  var side = document.getElementById('side');
+  var menu = document.querySelector('.bar__menu');
+  function drawer(open) {
+    if (!side || !menu) return;
+    side.classList.toggle('open', open);
+    menu.setAttribute('aria-expanded', open ? 'true' : 'false');
+    menu.querySelector('.sr-only').textContent = open ? 'Close menu' : 'Open menu';
+    if (open) { var f = side.querySelector('.side__nav a'); f && f.focus(); }
+  }
+  if (menu) menu.addEventListener('click', function () { drawer(menu.getAttribute('aria-expanded') !== 'true'); });
+  if (side) side.addEventListener('click', function (e) { if (e.target.closest('a') && side.classList.contains('open')) drawer(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && side && side.classList.contains('open')) { drawer(false); menu.focus(); } });
+  document.addEventListener('click', function (e) { if (side && side.classList.contains('open') && !side.contains(e.target) && !menu.contains(e.target)) drawer(false); });
 
   // scroll-spy
-  if ('IntersectionObserver' in window && links) {
-    var map = {};
-    links.querySelectorAll('a[href^="#"]').forEach(function (a) { map[a.getAttribute('href').slice(1)] = a; });
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (!en.isIntersecting) return;
-        Object.keys(map).forEach(function (k) { map[k].removeAttribute('aria-current'); });
-        var a = map[en.target.id]; if (a) a.setAttribute('aria-current', 'true');
+  var links = {};
+  document.querySelectorAll('.side__nav a[href^="#"]').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+  if ('IntersectionObserver' in window) {
+    var spy = new IntersectionObserver(function (en) {
+      en.forEach(function (x) {
+        if (!x.isIntersecting) return;
+        Object.keys(links).forEach(function (k) { links[k].removeAttribute('aria-current'); });
+        links[x.target.id] && links[x.target.id].setAttribute('aria-current', 'true');
       });
-    }, { rootMargin: '-45% 0px -50% 0px' });
-    Object.keys(map).forEach(function (id) { var s = document.getElementById(id); if (s) io.observe(s); });
+    }, { rootMargin: '-40% 0px -55% 0px' });
+    Object.keys(links).forEach(function (id) { var s = document.getElementById(id); s && spy.observe(s); });
+
+    // reveal
+    var rv = new IntersectionObserver(function (en) {
+      en.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('in'); rv.unobserve(x.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('.hero, .aff, .stats, .sec').forEach(function (el) { el.classList.add('rv'); rv.observe(el); });
   }
 
-  // Halifax clock
-  var clock = document.getElementById('clock');
-  if (clock && window.Intl) {
-    var fmt = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Halifax', hour: '2-digit', minute: '2-digit', hour12: false, timeZoneName: 'short' });
-    var tick = function () { clock.textContent = fmt.format(new Date()); };
-    tick(); setInterval(tick, 30000);
-  }
+  // expand all experience
+  var ex = document.getElementById('expand');
+  if (ex) ex.addEventListener('click', function () {
+    var ds = document.querySelectorAll('#experience details');
+    var open = !Array.prototype.every.call(ds, function (d) { return d.open; });
+    ds.forEach(function (d) { d.open = open; });
+    ex.textContent = open ? 'collapse all →' : 'expand all →';
+  });
 
-  // heatmap
+  // dot heatmap
   var heat = document.getElementById('heat');
   if (!heat) return;
   fetch('assets/contrib.json').then(function (r) { return r.json(); }).then(function (d) {
     var days = d.days;
-    var narrow = window.matchMedia && matchMedia('(max-width: 640px)').matches;
-    if (narrow && days.length > 182) days = days.slice(-182); // last 26 weeks on phones so cells stay legible
-    var cap = document.getElementById('heat-range'); if (cap) cap.textContent = narrow ? 'Showing the last 26 weeks' : 'Showing the last 12 months';
-    var max = Math.max.apply(null, days.map(function (x) { return x[1]; })) || 1;
+    if (window.matchMedia('(max-width: 640px)').matches && days.length > 182) days = days.slice(-182);
+    var vals = days.map(function (x) { return x[1]; }).filter(Boolean).sort(function (a, b) { return a - b; });
+    var q = function (p) { return vals.length ? vals[Math.min(vals.length - 1, Math.floor(p * vals.length))] : 1; };
+    var t1 = q(.25), t2 = q(.5), t3 = q(.8);
     var first = new Date(days[0][0] + 'T00:00:00').getDay();
     heat.style.setProperty('--weeks', Math.ceil((first + days.length) / 7));
-    var frag = document.createDocumentFragment();
-    for (var p = 0; p < first; p++) { var s = document.createElement('i'); s.style.visibility = 'hidden'; frag.appendChild(s); }
+    var f = document.createDocumentFragment();
+    for (var p = 0; p < first; p++) { var s = document.createElement('i'); s.style.visibility = 'hidden'; f.appendChild(s); }
     days.forEach(function (x) {
-      var c = document.createElement('i');
-      c.dataset.l = x[1] === 0 ? 0 : Math.min(4, Math.ceil((x[1] / max) * 4));
-      c.title = x[1] + ' on ' + x[0];
-      frag.appendChild(c);
+      var c = document.createElement('i'), v = x[1];
+      c.dataset.l = v === 0 ? 0 : v <= t1 ? 1 : v <= t2 ? 2 : v <= t3 ? 3 : 4;
+      c.title = v + ' on ' + x[0];
+      f.appendChild(c);
     });
-    heat.appendChild(frag);
-    var t = document.getElementById('gh-total'); if (t) t.textContent = d.total;
+    heat.appendChild(f);
+    var cap = document.getElementById('gh-total'); if (cap) cap.textContent = d.total;
   }).catch(function () { heat.hidden = true; });
 })();
