@@ -35,6 +35,13 @@ const start = '<!-- projects:start -->', end = '<!-- projects:end -->';
 if (!index.includes(start)) throw new Error('missing projects markers in index.html');
 const grid = start + '\n        <ul class="pgrid" id="pgrid" aria-label="Projects">\n' + projects.map(card).join('\n') + '\n        </ul>\n        ' + end;
 index = index.replace(new RegExp(start + '[\\s\\S]*?' + end), grid);
+// no-JS fallback for the years-of-experience stat, using the same expSpan() as assets/main.js
+{
+  const mainJs = fs.readFileSync(path.join(root, 'assets', 'main.js'), 'utf8');
+  const fnSrc = mainJs.slice(mainJs.indexOf('// exp:start'), mainJs.indexOf('// exp:end'));
+  const expSpan = new Function(fnSrc + '; return expSpan;')();
+  index = index.replace(/(<dd data-exp-start="(\d{4}-\d{2})"[^>]*>)[^<]*(<\/dd>)/g, (_, open, ym, close) => open + expSpan(ym, new Date()).text + close);
+}
 fs.writeFileSync(indexPath, index);
 
 // ---------- shared shell for project pages ----------

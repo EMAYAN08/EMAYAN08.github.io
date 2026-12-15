@@ -79,6 +79,24 @@
     ex.textContent = open ? 'collapse all →' : 'expand all →';
   });
 
+  // years of experience, counted from data-exp-start (YYYY-MM, the first cloud/DevOps role) to today
+  // exp:start
+  function expSpan(start, now) {
+    var p = String(start).split('-'), y = +p[0], m = +p[1];
+    var months = Math.max(0, (now.getFullYear() - y) * 12 + (now.getMonth() + 1 - m));
+    var yrs = Math.floor(months / 12), mos = months % 12;
+    var names = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    var text = yrs >= 1 ? yrs + '+ ' + (yrs === 1 ? 'yr' : 'yrs') : Math.max(1, mos) + ' ' + (Math.max(1, mos) === 1 ? 'mo' : 'mos');
+    var span = (yrs ? yrs + (yrs === 1 ? ' yr ' : ' yrs ') : '') + mos + (mos === 1 ? ' mo' : ' mos') + ' since ' + names[m - 1] + ' ' + y;
+    return { months: months, text: text, title: span };
+  }
+  // exp:end
+  document.querySelectorAll('[data-exp-start]').forEach(function (el) {
+    var r = expSpan(el.getAttribute('data-exp-start'), new Date());
+    if (el.textContent !== r.text) el.textContent = r.text;
+    el.title = r.title;
+  });
+
   // project grid pagination (progressive enhancement: without JS every card shows)
   var grid = document.getElementById('pgrid');
   if (grid) (function () {
