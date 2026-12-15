@@ -91,7 +91,7 @@ function figure(p) {
       '          <figcaption class="diagram__cap"><span class="diagram__src">Drawn from code</span> ' + text(p.caption.replace(/^Drawn from the code: /, 'Based on ')) + '</figcaption>\n' +
       '        </figure>';
   }
-  const blob0 = 'https://github.com/EMAYAN08/' + d.repo + '/blob/HEAD/' + d.path;
+  const blob0 = 'https://github.com/EMAYAN08/' + d.repo + '/blob/' + (d.ref || 'HEAD') + '/' + d.path;
   if (d.svgFile) {
     // the repo's own SVG, byte-for-byte, as an <img> so its CSS animation plays (no scripts or external resources in it)
     return '<figure class="diagram">\n' +

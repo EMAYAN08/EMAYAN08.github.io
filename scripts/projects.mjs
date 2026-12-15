@@ -56,8 +56,8 @@ export const projects = [
   points: ['Entra ID sign-in, with the JWT checked on every API call', 'CRUD API on Azure Functions (Python)', 'Timer-triggered availability checks', 'Email alerts through Azure Communication Services', 'A step-by-step Azure Portal guide in <code>docs/</code>'],
   stack: [['React','react'],['Python','python'],['Azure Functions','az'],['Cosmos DB',null],['Entra ID',null]],
   links: [['code', gh('ProductAvailabilityTracker')]],
-  diagram: { kind: 'img', svgFile: 'product-availability-tracker.svg', w: 1100, h: 640, path: 'architecture/architecture.svg', repo: 'ProductAvailabilityTracker',
-    alt: 'Azure architecture: the end user signs in through Azure Entra ID and uses a React app on Azure Static Web Apps; the app calls Azure Functions with a JWT; the functions read and write Azure Cosmos DB, scrape product sites on a timer, and send emails through Azure Communication Services back to the user.' }
+  diagram: { kind: 'img', svgFile: 'product-availability-tracker.svg', w: 1698, h: 958, path: 'architecture/Azure-Basic-Template-serverless.svg', ref: '5251f6d43a89c267bbea0a816199a038ffc35c70', repo: 'ProductAvailabilityTracker',
+    alt: 'Azure architecture inside a subscription and resource group. Users sign in to a Static Web App through Entra ID, which returns a JWT token. The frontend makes REST API calls to products_api, an Azure Function on an App Service Plan, which reads and writes Cosmos DB. The availability_checker function reads product data from Cosmos DB, sends logs to Application Insights and calls Azure Communication Service, which sends email to users.' }
 },
 {
   slug: 'azure-3-tier', name: 'Azure 3-Tier Architecture', mark: '3T', status: 'Infrastructure as code', tag: 'Terraform · Azure',
