@@ -1,0 +1,21 @@
+# 34 — Developer: responsive pass
+
+- **Fluid root scale:** sizes from 3px up were converted from px to rem; borders, hairlines and dot radii stay px. `html { font-size: clamp(100%, calc(100% + (100vw - 1440px) * .0057), 140%) }` means nothing changes up to 1440px. Above that, the whole layout (type, spacing, sidebar, column, cards, halftone) grows smoothly: about 1.17× at 1920 and 1.4× at 2560. So the 650px column becomes about 760px at 1920 and about 910px at 2560. It also follows the browser's default font size.
+- **Fluid type and spacing:**
+  - hero name `clamp(1.75rem, 1.25rem + 2vw, 2.125rem)`
+  - section gap `clamp(4.5rem, 3rem + 5vw, 7rem)`
+  - column top padding `clamp(2.5rem, 1.5rem + 4vw, 4.5rem)`
+  - page gutter `clamp(1rem, 5vw, 2.5rem)` on mobile and tablet, `clamp(1rem, 4vw, 1.5rem)` on desktop
+- **Line length:** prose and experience bullets capped at 72ch.
+- **Breakpoints:**
+  - ≤640: single-column hero, portrait `min(15rem, 72vw)`.
+  - 641–960: top bar and drawer, two-column hero (`clamp(11rem, 26vw, 15rem) 1fr`).
+  - ≤760: project deck stacks as full-width cards (it was ≤640, which overflowed between 641 and 720).
+  - ≥961: sidebar layout.
+  - ≥1440: fluid scale.
+- **Reflowing grids:**
+  - certs: `repeat(auto-fit, minmax(min(100%, 11.5rem), 1fr))` (3 → 1 columns, no breakpoint needed)
+  - skills: wrapping chips
+  - projects: fanned deck vs stack
+- **Images:** the portrait is `width: 100%; max-width; aspect-ratio: 1`, so it scales with its grid track.
+- **Nav:** sidebar/drawer `overflow-y: auto; overscroll-behavior: contain`, so everything is reachable on landscape phones.
