@@ -29,3 +29,7 @@ node scripts/build-contrib.mjs   # needs an authenticated gh CLI
 
 ## Editing content
 All content is plain HTML in `index.html`, one `<section>` per area (About, Projects, Experience, Education, Certifications, Skills).
+
+## Credits
+Skill logos: [Simple Icons](https://simpleicons.org) (CC0 1.0), self-hosted in `assets/icons/`. Brand logos are trademarks of their respective owners. See `assets/icons/CREDITS.md`.
+Fonts: Geist, Geist Mono, Geist Pixel by Vercel (SIL OFL 1.1).

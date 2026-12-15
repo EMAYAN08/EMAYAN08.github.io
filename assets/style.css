@@ -162,7 +162,80 @@ img { display: block; max-width: 100%; height: auto; }
 
 /* chips */
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
-.chips li { font: 400 12px/1 var(--mono); padding: 7px 10px; border: 1px solid var(--line); border-radius: 6px; color: var(--fg); }
+.chips li { display: inline-flex; align-items: center; gap: 7px; font: 400 12px/1 var(--mono); padding: 7px 10px 7px 9px; border: 1px solid var(--line); border-radius: 6px; color: var(--fg); transition: border-color .2s; }
+.chips li:hover { border-color: var(--deco); }
+.si { width: 14px; height: 14px; flex: none; color: var(--soft); background: currentColor; -webkit-mask: var(--i) center / contain no-repeat; mask: var(--i) center / contain no-repeat; transition: color .25s ease; }
+.si-kubernetes { --i: url("icons/kubernetes.svg"); }
+.si-redhatopenshift { --i: url("icons/redhatopenshift.svg"); }
+.si-terraform { --i: url("icons/terraform.svg"); }
+.si-ansible { --i: url("icons/ansible.svg"); }
+.si-googlecloud { --i: url("icons/googlecloud.svg"); }
+.si-docker { --i: url("icons/docker.svg"); }
+.si-helm { --i: url("icons/helm.svg"); }
+.si-argo { --i: url("icons/argo.svg"); }
+.si-gitlab { --i: url("icons/gitlab.svg"); }
+.si-githubactions { --i: url("icons/githubactions.svg"); }
+.si-jenkins { --i: url("icons/jenkins.svg"); }
+.si-harbor { --i: url("icons/harbor.svg"); }
+.si-prometheus { --i: url("icons/prometheus.svg"); }
+.si-grafana { --i: url("icons/grafana.svg"); }
+.si-python { --i: url("icons/python.svg"); }
+.si-go { --i: url("icons/go.svg"); }
+.si-typescript { --i: url("icons/typescript.svg"); }
+.si-openjdk { --i: url("icons/openjdk.svg"); }
+.si-gnubash { --i: url("icons/gnubash.svg"); }
+.si-react { --i: url("icons/react.svg"); }
+.si-nodedotjs { --i: url("icons/nodedotjs.svg"); }
+.si-mysql { --i: url("icons/mysql.svg"); }
+.si-mongodb { --i: url("icons/mongodb.svg"); }
+/* neutral glyph for skills without an official Simple Icons logo: 2×2 dots */
+.si--none { color: #c8c8c8; --i: radial-gradient(circle at 33% 33%, #000 1.7px, transparent 2px), radial-gradient(circle at 67% 33%, #000 1.7px, transparent 2px), radial-gradient(circle at 33% 67%, #000 1.7px, transparent 2px), radial-gradient(circle at 67% 67%, #000 1.7px, transparent 2px); -webkit-mask: var(--i); mask: var(--i); }
+[data-theme="dark"] .si--none { color: var(--deco); }
+/* skip layout of the off-screen skills block until it nears the viewport */
+#skills .chips { content-visibility: auto; contain-intrinsic-size: auto 260px; }
+/* brand colour on hover (logos: Simple Icons, CC0) */
+.chips li:hover .si-kubernetes { color: #326CE5; }
+[data-theme="dark"] .chips li:hover .si-kubernetes { color: var(--fg); }
+.chips li:hover .si-redhatopenshift { color: #EE0000; }
+[data-theme="dark"] .chips li:hover .si-redhatopenshift { color: #EE0000; }
+.chips li:hover .si-terraform { color: #844FBA; }
+[data-theme="dark"] .chips li:hover .si-terraform { color: var(--fg); }
+.chips li:hover .si-ansible { color: #EE0000; }
+[data-theme="dark"] .chips li:hover .si-ansible { color: #EE0000; }
+.chips li:hover .si-googlecloud { color: #4285F4; }
+[data-theme="dark"] .chips li:hover .si-googlecloud { color: #4285F4; }
+.chips li:hover .si-docker { color: #6172FF; }
+[data-theme="dark"] .chips li:hover .si-docker { color: #6172FF; }
+.chips li:hover .si-argo { color: #EF7B4D; }
+[data-theme="dark"] .chips li:hover .si-argo { color: #EF7B4D; }
+.chips li:hover .si-gitlab { color: #FC6D26; }
+[data-theme="dark"] .chips li:hover .si-gitlab { color: #FC6D26; }
+.chips li:hover .si-githubactions { color: #2088FF; }
+[data-theme="dark"] .chips li:hover .si-githubactions { color: #2088FF; }
+.chips li:hover .si-jenkins { color: #D24939; }
+[data-theme="dark"] .chips li:hover .si-jenkins { color: #D24939; }
+.chips li:hover .si-harbor { color: #60B932; }
+[data-theme="dark"] .chips li:hover .si-harbor { color: #60B932; }
+.chips li:hover .si-prometheus { color: #E6522C; }
+[data-theme="dark"] .chips li:hover .si-prometheus { color: #E6522C; }
+.chips li:hover .si-grafana { color: #F46800; }
+[data-theme="dark"] .chips li:hover .si-grafana { color: #F46800; }
+.chips li:hover .si-python { color: #3776AB; }
+[data-theme="dark"] .chips li:hover .si-python { color: var(--fg); }
+.chips li:hover .si-go { color: #00ADD8; }
+[data-theme="dark"] .chips li:hover .si-go { color: #00ADD8; }
+.chips li:hover .si-typescript { color: #3178C6; }
+[data-theme="dark"] .chips li:hover .si-typescript { color: #3178C6; }
+.chips li:hover .si-gnubash { color: #4EAA25; }
+[data-theme="dark"] .chips li:hover .si-gnubash { color: #4EAA25; }
+.chips li:hover .si-react { color: #61DAFB; }
+[data-theme="dark"] .chips li:hover .si-react { color: #61DAFB; }
+.chips li:hover .si-nodedotjs { color: #5FA04E; }
+[data-theme="dark"] .chips li:hover .si-nodedotjs { color: #5FA04E; }
+.chips li:hover .si-mysql { color: #4479A1; }
+[data-theme="dark"] .chips li:hover .si-mysql { color: var(--fg); }
+.chips li:hover .si-mongodb { color: #47A248; }
+[data-theme="dark"] .chips li:hover .si-mongodb { color: #47A248; }
 
 /* heatmap */
 .heat { display: grid; grid-auto-flow: column; grid-template-rows: repeat(7, 1fr); grid-template-columns: repeat(var(--weeks, 53), 1fr); gap: 2px; }
