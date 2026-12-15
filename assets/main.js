@@ -79,6 +79,54 @@
     ex.textContent = open ? 'collapse all →' : 'expand all →';
   });
 
+  // project grid pagination (progressive enhancement: without JS every card shows)
+  var grid = document.getElementById('pgrid');
+  if (grid) (function () {
+    var cards = Array.prototype.slice.call(grid.children);
+    var page = 0, size = 0;
+    var wrap = document.createElement('div');
+    wrap.className = 'pager';
+    wrap.innerHTML = '<p class="pager__s" id="pager-s" aria-live="polite"></p><nav class="pager__nav" aria-label="Project pages"></nav>';
+    grid.parentNode.insertBefore(wrap, grid.nextSibling);
+    var status = wrap.querySelector('.pager__s'), nav = wrap.querySelector('nav');
+    var arrow = function (d) { return '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="' + (d < 0 ? 'M10 3.5 5.5 8l4.5 4.5' : 'M6 3.5 10.5 8 6 12.5') + '"/></svg>'; };
+    // 2 columns once the content column fits two 17rem cards (about 626px of viewport); read from a media query to avoid a forced layout
+    var two = window.matchMedia('(min-width: 626px)');
+    function perPage() { return two.matches ? 6 : 3; }
+    function pages() { return Math.max(1, Math.ceil(cards.length / size)); }
+    function render(focusSel) {
+      var n = pages();
+      if (page > n - 1) page = n - 1;
+      var from = page * size, to = Math.min(cards.length, from + size);
+      cards.forEach(function (c, i) { c.hidden = i < from || i >= to; });
+      status.textContent = 'Showing ' + (from + 1) + '–' + to + ' of ' + cards.length;
+      grid.setAttribute('aria-describedby', 'pager-s');
+      wrap.hidden = n < 2;
+      var h = '<button type="button" data-go="prev" aria-label="Previous page"' + (page === 0 ? ' aria-disabled="true"' : '') + '>' + arrow(-1) + '</button><ul>';
+      for (var i = 0; i < n; i++) h += '<li><button type="button" data-go="' + i + '" aria-label="Page ' + (i + 1) + ' of ' + n + '"' + (i === page ? ' aria-current="page"' : '') + '>' + (i + 1) + '</button></li>';
+      h += '</ul><button type="button" data-go="next" aria-label="Next page"' + (page === n - 1 ? ' aria-disabled="true"' : '') + '>' + arrow(1) + '</button>';
+      nav.innerHTML = h;
+      if (focusSel) { var f = nav.querySelector(focusSel); f && f.focus(); }
+      try { sessionStorage.setItem('projPage', String(page)); } catch (e) {}
+    }
+    nav.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b || b.getAttribute('aria-disabled') === 'true') return;
+      var go = b.dataset.go, before = page;
+      page = go === 'prev' ? page - 1 : go === 'next' ? page + 1 : +go;
+      if (page === before) return;
+      render(go === 'prev' || go === 'next' ? '[data-go="' + go + '"]' : '[data-go="' + page + '"]');
+      var top = grid.getBoundingClientRect().top;
+      if (top < 0) grid.scrollIntoView({ block: 'start', behavior: reduce.matches ? 'auto' : 'smooth' });
+    });
+    var q = new URLSearchParams(location.search).get('p'), saved = null;
+    try { saved = sessionStorage.getItem('projPage'); } catch (e) {}
+    size = perPage();
+    page = q ? Math.max(0, (parseInt(q, 10) || 1) - 1) : saved ? parseInt(saved, 10) || 0 : 0;
+    render();
+    var onSize = function () { var s = perPage(); if (s === size) return; var first = page * size; size = s; page = Math.floor(first / size); render(); };
+    two.addEventListener ? two.addEventListener('change', onSize) : two.addListener(onSize);
+  })();
+
   // dot heatmap
   var heat = document.getElementById('heat');
   if (!heat) return;

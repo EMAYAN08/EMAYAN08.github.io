@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TechVisor — architecture · Emayan Vadivel</title>
+  <meta name="description" content="Paste two product links from Canadian retailers and get specs, an AI summary and side-by-side trade-offs.">
+  <meta name="theme-color" content="#ffffff">
+  <meta property="og:title" content="TechVisor — Emayan Vadivel">
+  <meta property="og:description" content="Paste two product links from Canadian retailers and get specs, an AI summary and side-by-side trade-offs.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://emayan08.github.io/projects/techvisor/">
+  <link rel="canonical" href="https://emayan08.github.io/projects/techvisor/">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../../assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/fonts/geist-pixel.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <link rel="stylesheet" href="../../assets/project.css">
+  <script>try{var m=localStorage.getItem('theme')||'system',d=m==='dark'||(m==='system'&&matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.dataset.theme=d?'dark':'light';document.documentElement.dataset.mode=m;}catch(e){}document.documentElement.classList.add('js');</script>
+  <script src="../../assets/main.js" defer></script>
+</head>
+<body class="ppage">
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="halftone halftone--tr" aria-hidden="true"></div>
+  <div class="halftone halftone--bl" aria-hidden="true"></div>
+
+  <header class="bar">
+    <a class="logo" href="../../">Emayan V.</a>
+    <button class="bar__menu" type="button" aria-expanded="false" aria-controls="side"><svg class="i i--open" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11"/></svg><svg class="i i--close" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8"/></svg><span class="sr-only">Open menu</span></button>
+  </header>
+
+  <aside class="side" id="side">
+    <a class="logo side__logo" href="../../">Emayan V.</a>
+    <nav class="side__nav" aria-label="Sections">
+      <ul>
+        <li><a href="../../#about"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 8a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Zm-4.5 5.5c.4-2.3 2.2-3.5 4.5-3.5s4.1 1.2 4.5 3.5"/></svg>About</a></li>
+        <li><a href="../../#projects" aria-current="page"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="2.5" width="4.5" height="4.5" rx="1"/><rect x="9" y="2.5" width="4.5" height="4.5" rx="1"/><rect x="2.5" y="9" width="4.5" height="4.5" rx="1"/><rect x="9" y="9" width="4.5" height="4.5" rx="1"/></svg>Projects</a></li>
+        <li><a href="../../#experience"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="5" width="12" height="8.5" rx="1.5"/><path d="M5.5 5V3.5h5V5M2 9h12"/></svg>Experience</a></li>
+        <li><a href="../../#education"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 6 8 3l6.5 3L8 9 1.5 6Zm2.5 1.5V11c1 1 2.4 1.5 4 1.5s3-.5 4-1.5V7.5"/></svg>Education</a></li>
+        <li><a href="../../#certifications"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="6.5" r="4"/><path d="m5.8 9.8-1 4.2L8 12.5l3.2 1.5-1-4.2"/></svg>Certifications</a></li>
+        <li><a href="../../#skills"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2 1.8 5.2 8 8.4l6.2-3.2L8 2ZM1.8 8 8 11.2 14.2 8M1.8 10.8 8 14l6.2-3.2"/></svg>Skills</a></li>
+        <li><a href="../../#github"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><circle cx="4" cy="4" r=".9"/><circle cx="8" cy="4" r=".9"/><circle cx="12" cy="4" r=".9"/><circle cx="4" cy="8" r=".9"/><circle cx="8" cy="8" r=".9"/><circle cx="12" cy="8" r=".9"/><circle cx="4" cy="12" r=".9"/><circle cx="8" cy="12" r=".9"/><circle cx="12" cy="12" r=".9"/></svg>GitHub</a></li>
+      </ul>
+    </nav>
+    <nav class="side__nav side__ext" aria-label="Elsewhere">
+      <ul>
+        <li><a href="https://github.com/EMAYAN08" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 13.5c-3 .9-3-1.5-4.2-1.8M10 15v-2.3c0-.7.1-1.2-.3-1.6 1.9-.2 3.8-.9 3.8-4.1a3.2 3.2 0 0 0-.9-2.2 3 3 0 0 0 0-2.2s-.7-.2-2.3.9a8 8 0 0 0-4.2 0C4.5 2.4 3.8 2.6 3.8 2.6a3 3 0 0 0 0 2.2 3.2 3.2 0 0 0-.9 2.2c0 3.2 1.9 3.9 3.8 4.1-.4.4-.4.9-.3 1.6V15"/></svg>GitHub<span class="sr-only">  (opens in new tab)</span></a></li>
+        <li><a href="https://www.linkedin.com/in/emayan-vadivel/" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="12" height="12" rx="2"/><path d="M5 7v4M5 5v.01M8 11V7m0 1.8c0-1 .8-1.8 1.7-1.8s1.3.7 1.3 1.6V11"/></svg>LinkedIn<span class="sr-only">  (opens in new tab)</span></a></li>
+        <li><a href="https://leetcode.com/Emayan_08/" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="m5.5 4.5-3.5 3.5 3.5 3.5M10.5 4.5 14 8l-3.5 3.5"/></svg>LeetCode<span class="sr-only">  (opens in new tab)</span></a></li>
+      </ul>
+    </nav>
+    <div class="side__foot">
+      <fieldset class="seg">
+        <legend class="sr-only">Theme</legend>
+        <label title="System"><input type="radio" name="theme" value="system"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="8" rx="1.2"/><path d="M6 13.5h4M8 11v2.5"/></svg><span class="sr-only">System theme</span></label>
+        <label title="Light"><input type="radio" name="theme" value="light"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="2.6"/><path d="M8 1.8v1.4M8 12.8v1.4M1.8 8h1.4M12.8 8h1.4M3.6 3.6l1 1M11.4 11.4l1 1M3.6 12.4l1-1M11.4 4.6l1-1"/></svg><span class="sr-only">Light theme</span></label>
+        <label title="Dark"><input type="radio" name="theme" value="dark"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 9.6A5.3 5.3 0 0 1 6.4 3a5.3 5.3 0 1 0 6.6 6.6Z"/></svg><span class="sr-only">Dark theme</span></label>
+      </fieldset>
+      <p class="side__note">For work and collaborations, reach me on</p>
+      <a class="side__mail" href="https://www.linkedin.com/in/emayan-vadivel/" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="12" height="12" rx="2"/><path d="M5 7v4M5 5v.01M8 11V7m0 1.8c0-1 .8-1.8 1.7-1.8s1.3.7 1.3 1.6V11"/></svg>linkedin.com/in/emayan-vadivel<span class="sr-only">  (opens in new tab)</span></a>
+    </div>
+  </aside>
+
+  <main id="main" class="main">
+    <div class="col" id="top">
+      <p class="crumbs"><a href="../../#projects"><span aria-hidden="true">←</span> all projects</a></p>
+      <header class="phead">
+        <p class="pcard__tags"><span class="tag tag--solid">TestFlight beta</span><span class="tag">Expo · Node</span></p>
+        <div class="pcard__id"><span class="pcard__mark" aria-hidden="true">TV</span><h1 class="phead__name">TechVisor</h1></div>
+        <p class="phead__lede">Paste two product links from Canadian retailers and get specs, an AI summary and side-by-side trade-offs.</p>
+      </header>
+
+      <section class="psec psec--dg" aria-labelledby="dg-h">
+        <div class="sh"><h2 class="sh__t" id="dg-h">architecture</h2></div>
+        <figure class="diagram">
+          <section class="diagram__box" tabindex="0" aria-label="TechVisor architecture diagram"><svg class="dg" viewBox="0 0 960 640" width="960" height="640" role="img" aria-labelledby="dg-techvisor-t dg-techvisor-d"><title id="dg-techvisor-t">TechVisor architecture</title><desc id="dg-techvisor-d">An Expo iPhone app with compare, scanner, Zustand stores, results with PDF export and settings screens calls an Express API on Render over HTTPS. The API routes requests to a scrape pipeline, a compare pipeline and a barcode lookup. The scrape pipeline fetches retailer pages from Best Buy Canada and Amazon.ca, falls back to Jina Reader and an optional Python scraper built with FastAPI and Scrapling; the compare pipeline calls OpenAI or Gemini; barcode lookup queries UPC databases. Settings link to the privacy, terms and support pages on GitHub Pages.</desc><defs><marker id="dg-techvisor-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 9 5 0 9z" class="dg-ah"/></marker></defs><rect class="dg-g" x="20" y="40" width="250" height="500" rx="14"/><text class="dg-gl" x="34" y="30">iPhone · Expo app</text><rect class="dg-g" x="320" y="40" width="320" height="500" rx="14"/><text class="dg-gl" x="334" y="30">Render · Docker</text><rect class="dg-g" x="690" y="40" width="250" height="500" rx="14"/><text class="dg-gl" x="704" y="30">External services</text><polyline class="dg-e" points="250,110 300,110 300,112 340,112" marker-end="url(#dg-techvisor-ar)"/><polyline class="dg-e" points="250,190 300,190 300,140 340,140" marker-end="url(#dg-techvisor-ar)"/><polyline class="dg-e" points="145,460 145,572" marker-end="url(#dg-techvisor-ar)"/><polyline class="dg-e" points="360,166 360,231 380,231" marker-end="url(#dg-techvisor-ar)"/><polyline class="dg-e" points="360,231 360,330 380,330" marker-end="url(#dg-techvisor-ar)"/><polyline class="dg-e" points="360,330 360,420 380,420" marker-end="url(#dg-techvisor-ar)"/><polyline class="dg-e" points="620,231 660,231 660,110 705,110" marker-end="url(#dg-techvisor-ar)"/><polyline class="dg-e" points="620,231 670,231 670,190 705,190" marker-end="url(#dg-techvisor-ar)"/><polyline class="dg-e" points="620,231 680,231 680,273 705,273" marker-end="url(#dg-techvisor-ar)"/><polyline class="dg-e" points="620,330 665,330 665,356 705,356" marker-end="url(#dg-techvisor-ar)"/><polyline class="dg-e" points="620,420 665,420 665,436 705,436" marker-end="url(#dg-techvisor-ar)"/><rect class="dg-lb" x="275" y="91" width="42" height="14" rx="3"/><text class="dg-el" x="296" y="102" text-anchor="middle">HTTPS</text><rect class="dg-lb" x="149" y="511" width="42" height="14" rx="3"/><text class="dg-el" x="170" y="522" text-anchor="middle">links</text><g class="dg-n"><rect x="40" y="80" width="210" height="60" rx="10"/><text class="dg-t" x="54" y="106.5">Compare</text><text class="dg-s" x="54" y="122.5">paste two retailer URLs</text></g><g class="dg-n"><rect x="40" y="160" width="210" height="60" rx="10"/><text class="dg-t" x="54" y="186.5">Scanner</text><text class="dg-s" x="54" y="202.5">expo-camera · barcode / QR</text></g><g class="dg-n"><rect x="40" y="240" width="210" height="60" rx="10"/><text class="dg-t" x="54" y="266.5">Zustand stores</text><text class="dg-s" x="54" y="282.5">comparison · settings · theme</text></g><g class="dg-n"><rect x="40" y="320" width="210" height="60" rx="10"/><text class="dg-t" x="54" y="346.5">Results &amp; PDF</text><text class="dg-s" x="54" y="362.5">side by side · expo-print</text></g><g class="dg-n"><rect x="40" y="400" width="210" height="60" rx="10"/><text class="dg-t" x="54" y="426.5">Settings</text><text class="dg-s" x="54" y="442.5">privacy · terms · support</text></g><g class="dg-n"><rect x="340" y="80" width="280" height="86" rx="10"/><text class="dg-t" x="354" y="104.5">Express API</text><text class="dg-s" x="354" y="120.5">Node · TypeScript</text><text class="dg-s" x="354" y="136.5">/api/compare · /scrape · /specs</text><text class="dg-s" x="354" y="152.5">/api/barcode · /health</text></g><g class="dg-n"><rect x="380" y="200" width="240" height="62" rx="10"/><text class="dg-t" x="394" y="220">Scrape pipeline</text><text class="dg-s" x="394" y="236">Best Buy API → page HTML</text><text class="dg-s" x="394" y="252">→ Jina → Python</text></g><g class="dg-n"><rect x="380" y="300" width="240" height="60" rx="10"/><text class="dg-t" x="394" y="326.5">Compare pipeline</text><text class="dg-s" x="394" y="342.5">spec enrichment · AI summary</text></g><g class="dg-n"><rect x="380" y="390" width="240" height="60" rx="10"/><text class="dg-t" x="394" y="416.5">Barcode lookup</text><text class="dg-s" x="394" y="432.5">UPC → product match</text></g><g class="dg-n dg-n--x"><rect x="705" y="80" width="225" height="60" rx="10"/><text class="dg-t" x="719" y="106.5">Retailer sites</text><text class="dg-s" x="719" y="122.5">Best Buy Canada · Amazon.ca</text></g><g class="dg-n dg-n--x"><rect x="705" y="160" width="225" height="60" rx="10"/><text class="dg-t" x="719" y="186.5">Jina Reader</text><text class="dg-s" x="719" y="202.5">page-to-text fallback</text></g><g class="dg-n dg-n--x"><rect x="705" y="240" width="225" height="66" rx="10"/><text class="dg-t" x="719" y="262">Python scraper</text><text class="dg-s" x="719" y="278">FastAPI · Scrapling</text><text class="dg-s" x="719" y="294">optional, PYTHON_SCRAPER_URL</text></g><g class="dg-n dg-n--x"><rect x="705" y="326" width="225" height="60" rx="10"/><text class="dg-t" x="719" y="352.5">OpenAI or Gemini</text><text class="dg-s" x="719" y="368.5">picked by LLM_PROVIDER</text></g><g class="dg-n dg-n--x"><rect x="705" y="406" width="225" height="60" rx="10"/><text class="dg-t" x="719" y="432.5">UPC databases</text><text class="dg-s" x="719" y="448.5">UPCitemdb · Open*Facts · go-upc</text></g><g class="dg-n dg-n--x"><rect x="40" y="572" width="210" height="52" rx="10"/><text class="dg-t" x="54" y="594.5">GitHub Pages</text><text class="dg-s" x="54" y="610.5">/techwiser site</text></g></svg></section>
+          <p class="diagram__hint" aria-hidden="true">Swipe sideways to see the whole diagram.</p>
+          <figcaption class="diagram__cap"><span class="diagram__src">Drawn from code</span> Based on <code>mobile/</code>, <code>server/src/</code>, <code>scraper-service/</code> and <code>render.yaml</code>. The repo has no architecture diagram of its own.</figcaption>
+        </figure>
+      </section>
+
+      <section class="psec" aria-labelledby="ov-h">
+        <div class="sh"><h2 class="sh__t" id="ov-h">overview</h2></div>
+        <div class="prose">
+          <p>TechVisor is an iPhone app for comparing two tech products before you buy. Paste two Best Buy Canada or Amazon.ca links, or scan a barcode, and it pulls the specs, lines them up side by side and writes a short AI summary of the trade-offs.</p>
+          <p>The app is Expo (React Native) with Zustand for state. A Node and Express API, packaged with Docker and deployed on Render, does the heavy lifting: a scrape pipeline that tries Best Buy’s product API, then the page HTML, then Jina Reader, then an optional Python scraper, followed by spec enrichment and an OpenAI or Gemini summary.</p>
+        </div>
+        <ul class="pts">
+          <li>Compare by URL, barcode or QR code</li>
+          <li>A fallback scraping chain, so one blocked source doesn’t break a comparison</li>
+          <li>OpenAI or Gemini, switched with one environment variable</li>
+          <li>Export a comparison as a PDF</li>
+          <li>Unit, integration and end-to-end tests with Vitest</li>
+        </ul>
+      </section>
+
+      <section class="psec" aria-labelledby="st-h">
+        <div class="sh"><h2 class="sh__t" id="st-h">stack</h2></div>
+        <ul class="chips">
+          <li><span class="si si-expo" aria-hidden="true"></span>Expo</li>
+          <li><span class="si si-react" aria-hidden="true"></span>React Native</li>
+          <li><span class="si si-typescript" aria-hidden="true"></span>TypeScript</li>
+          <li><span class="si si-nodedotjs" aria-hidden="true"></span>Node.js</li>
+          <li><span class="si si-express" aria-hidden="true"></span>Express</li>
+          <li><span class="si si-python" aria-hidden="true"></span>Python</li>
+          <li><span class="si si-fastapi" aria-hidden="true"></span>FastAPI</li>
+          <li><span class="si si-docker" aria-hidden="true"></span>Docker</li>
+          <li><span class="si si-render" aria-hidden="true"></span>Render</li>
+          <li><span class="si si-googlegemini" aria-hidden="true"></span>Gemini</li>
+          <li><span class="si si--plain" aria-hidden="true"></span>OpenAI</li>
+        </ul>
+      </section>
+
+      <section class="psec" aria-labelledby="ln-h">
+        <div class="sh"><h2 class="sh__t" id="ln-h">links</h2></div>
+        <p class="plinks"><a class="plink" href="https://github.com/EMAYAN08/techwiser" target="_blank" rel="noopener">code on GitHub<span class="ar" aria-hidden="true">↗</span><span class="sr-only"> TechVisor code on GitHub (opens in new tab)</span></a><a class="plink" href="https://emayan08.github.io/techwiser/" target="_blank" rel="noopener">live site<span class="ar" aria-hidden="true">↗</span><span class="sr-only"> TechVisor live site (opens in new tab)</span></a></p>
+      </section>
+
+      <nav class="pnav" aria-label="More projects">
+        <a class="pnav__a" href="../mycampus/"><small>previous</small><span><span aria-hidden="true">← </span>MyCampus</span></a>
+        <a class="pnav__a pnav__a--next" href="../trackhit/"><small>next</small><span>TrackHit<span aria-hidden="true"> →</span></span></a>
+      </nav>
+      <p class="crumbs crumbs--end"><a href="../../#projects"><span aria-hidden="true">←</span> back to all projects</a></p>
+
+      <footer class="foot">
+        <div class="dotline" aria-hidden="true"></div>
+        <p>© 2026 Emayan Vadivel · Halifax, Nova Scotia</p>
+      </footer>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,268 @@
+// Project data for the portfolio grid and the /projects/<slug>/ pages.
+// Facts come from each repo's README, code and config. Run: node scripts/build-projects.mjs
+const gh = (r) => 'https://github.com/EMAYAN08/' + r;
+
+export const projects = [
+{
+  slug: 'techvisor', name: 'TechVisor', mark: 'TV', status: 'TestFlight beta', tag: 'Expo · Node',
+  card: 'Paste two product links from Canadian retailers and get specs, an AI summary and side-by-side trade-offs.',
+  stackLine: 'Expo · Express · LLM',
+  overview: [
+    'TechVisor is an iPhone app for comparing two tech products before you buy. Paste two Best Buy Canada or Amazon.ca links, or scan a barcode, and it pulls the specs, lines them up side by side and writes a short AI summary of the trade-offs.',
+    'The app is Expo (React Native) with Zustand for state. A Node and Express API, packaged with Docker and deployed on Render, does the heavy lifting: a scrape pipeline that tries Best Buy\u2019s product API, then the page HTML, then Jina Reader, then an optional Python scraper, followed by spec enrichment and an OpenAI or Gemini summary.'
+  ],
+  points: ['Compare by URL, barcode or QR code', 'A fallback scraping chain, so one blocked source doesn\u2019t break a comparison', 'OpenAI or Gemini, switched with one environment variable', 'Export a comparison as a PDF', 'Unit, integration and end-to-end tests with Vitest'],
+  stack: [['Expo','expo'],['React Native','react'],['TypeScript','typescript'],['Node.js','nodedotjs'],['Express','express'],['Python','python'],['FastAPI','fastapi'],['Docker','docker'],['Render','render'],['Gemini','googlegemini'],['OpenAI',null]],
+  links: [['code', gh('techwiser')], ['site', 'https://emayan08.github.io/techwiser/']],
+  diagram: { kind: 'svg', id: 'techvisor' },
+  caption: 'Drawn from the code: <code>mobile/</code>, <code>server/src/</code>, <code>scraper-service/</code> and <code>render.yaml</code>. The repo has no architecture diagram of its own.'
+},
+{
+  slug: 'trackhit', name: 'TrackHit', mark: 'TH', status: 'On the App Store', tag: 'Local-first',
+  card: 'A private workout logger. Routines, sets, rest timers and progress stay on your phone. No account, no ads.',
+  stackLine: 'Expo · React Native · Swift',
+  overview: [
+    'TrackHit is a workout logger for iPhone that keeps everything on the device. Build routines, log sets with a custom keypad and a rest timer, then look back through a history calendar and charts for consistency, strength and duration.',
+    'There is no server, no sign-in and no analytics SDK. Workouts live in AsyncStorage, a small Swift module drives a Live Activity during a session, and a WidgetKit widget reads a consistency summary from a shared App Group. A JSON backup can be exported or imported through the share sheet.'
+  ],
+  points: ['Routines, sessions, rest days and a rest timer with local notifications', 'History calendar and profile charts', 'A Live Activity and a consistency widget written in Swift', 'JSON backup export and import', 'Light and dark themes, with a chart colour you pick'],
+  stack: [['Expo','expo'],['React Native','react'],['Swift','swift'],['AsyncStorage',null],['WidgetKit',null],['GitHub Pages','githubpages']],
+  links: [['store', 'https://apps.apple.com/ca/app/trackhit/id6813176338'], ['site', 'https://emayan08.github.io/workout-tracker/'], ['code', gh('workout-tracker')]],
+  diagram: { kind: 'svg', id: 'trackhit' },
+  caption: 'Drawn from the code: <code>frontend/src/</code>, <code>frontend/modules/</code> and <code>frontend/targets/widget/</code>. The repo\u2019s <code>backend/</code> folder is an older REST API that the 1.0 app doesn\u2019t call, so it isn\u2019t shown.'
+},
+{
+  slug: 'clusterscan', name: 'ClusterScan', mark: 'CS', status: 'Kubernetes operator', tag: 'Go',
+  card: 'A ClusterScan CRD and controller that runs cluster-wide security and compliance scans as Jobs or CronJobs.',
+  stackLine: 'Go · controller-runtime',
+  overview: [
+    'ClusterScan is a Kubernetes operator that adds a ClusterScan custom resource. You describe a scan as a job template, optionally with a schedule, and the controller turns it into a one-off Job or a recurring CronJob that it owns.',
+    'The reconcile loop fetches the ClusterScan, decides between a Job and a CronJob, creates or updates it with an owner reference so it is garbage-collected with the scan, and writes the last run time and result back to the resource\u2019s status.'
+  ],
+  points: ['Custom resource with spec and status', 'One-time Jobs and scheduled CronJobs', 'Owner references, so deleting a scan cleans up its jobs', 'RBAC so the controller can watch and manage jobs', 'Go with controller-runtime, shipped as a container image'],
+  stack: [['Go','go'],['Kubernetes','kubernetes'],['Docker','docker']],
+  links: [['code', gh('clusterscan-operator')]],
+  diagram: { kind: 'img', file: 'clusterscan', path: 'Documentation/NewArchitectutre.jpg', repo: 'clusterscan-operator',
+    alt: 'Workflow diagram: users create or update a ClusterScan custom resource with kubectl; the API server validates it against the CRD; the ClusterScan controller, granted permissions by RBAC, watches for changes and runs reconcile logic that fetches the ClusterScan, finds the job type, creates or updates Jobs and updates status; the result is either a CronJob on a schedule or a one-time Job, each running a Pod, and the ClusterScan status is updated.' }
+},
+{
+  slug: 'product-availability-tracker', name: 'Product Availability Tracker', mark: 'PA', status: 'Serverless', tag: 'Azure · Python',
+  card: 'Azure Functions, Cosmos DB and Entra ID: add a product URL and your size, get an email when it\u2019s back.',
+  stackLine: 'React · Azure Functions · Cosmos DB',
+  overview: [
+    'A web app that watches product pages for you. Sign in, add a product URL and the size you want, and you get an email when it comes back in stock.',
+    'A React front end on Azure Static Web Apps signs users in with Entra ID (MSAL). Python Azure Functions expose a CRUD API that checks the JWT on every request and stores products in Cosmos DB. A timer-triggered function scrapes each page with BeautifulSoup and sends the email through Azure Communication Services.'
+  ],
+  points: ['Entra ID sign-in, with the JWT checked on every API call', 'CRUD API on Azure Functions (Python)', 'Timer-triggered availability checks', 'Email alerts through Azure Communication Services', 'A step-by-step Azure Portal guide in <code>docs/</code>'],
+  stack: [['React','react'],['Python','python'],['Azure Functions','az'],['Cosmos DB',null],['Entra ID',null]],
+  links: [['code', gh('ProductAvailabilityTracker')]],
+  diagram: { kind: 'img', file: 'product-availability-tracker', path: 'architecture/architecture.svg', repo: 'ProductAvailabilityTracker',
+    alt: 'Azure architecture: the end user signs in through Azure Entra ID and uses a React app on Azure Static Web Apps; the app calls Azure Functions with a JWT; the functions read and write Azure Cosmos DB, scrape product sites on a timer, and send emails through Azure Communication Services back to the user.' }
+},
+{
+  slug: 'azure-3-tier', name: 'Azure 3-Tier Architecture', mark: '3T', status: 'Infrastructure as code', tag: 'Terraform · Azure',
+  card: 'Terraform for private web and app tiers behind Application Gateway, a bastion host and MySQL Flexible Server.',
+  stackLine: 'Terraform · Azure · MySQL',
+  overview: [
+    'A Terraform project that stands up a classic three-tier web app on Azure for dev and test. Only the Application Gateway and a bastion host have public IPs; the web and app VMs and the database stay private.',
+    'User traffic goes from the internet to the Application Gateway, then a web VM on port 80, an internal load balancer on port 3000, an app VM and MySQL Flexible Server on 3306. Admins SSH in through the bastion. Each tier has its own subnet and network security group, and cloud-init bootstraps the VMs.'
+  ],
+  points: ['A VNet with five subnets and three NSGs', 'Application Gateway v2 in front, an internal load balancer between tiers', 'MySQL Flexible Server with private VNet integration', 'Service principal auth through <code>ARM_*</code> environment variables', 'cloud-init templates for VM bootstrap'],
+  stack: [['Terraform','terraform'],['Azure','az'],['MySQL','mysql']],
+  links: [['code', gh('3Tier-WebApplication-Architecture-Azure')]],
+  diagram: { kind: 'img', file: 'azure-3-tier', path: 'ArchitectureDiagram.jpg', repo: '3Tier-WebApplication-Architecture-Azure',
+    alt: 'Azure resource group diagram: a virtual network with a bastion host subnet, an Application Gateway subnet, web and app subnets across two zones with VMs, an internal load balancer between the web and app tiers, and a data subnet with a private endpoint to MySQL Flexible Server; users enter through the Application Gateway and the admin through the bastion.' }
+},
+{
+  slug: 'trivia-titans', name: 'Trivia Titans', mark: 'TT', status: 'Team project', tag: 'AWS · GCP',
+  card: 'A real-time team trivia game split across AWS and Google Cloud, with Lambda and DynamoDB on one side and Cloud Functions and Firestore on the other.',
+  stackLine: 'React · AWS · Google Cloud',
+  overview: [
+    'Trivia Titans is a multi-cloud trivia game built as a team project. Players form teams, join live games with adaptive questions, chat, and climb personalised leaderboards.',
+    'The React front end talks to services on both clouds: Firebase for sign-in; DynamoDB, Lambda, SQS, SNS, API Gateway and S3 on AWS, with Comprehend to tag questions and Lex for a help chatbot; and Cloud Functions, Cloud Run, Firestore and BigQuery on Google Cloud, with Looker Studio dashboards for engagement.'
+  ],
+  points: ['Real-time team games and chat', 'Question tagging with AWS Comprehend', 'A Lex chatbot for in-game help', 'Leaderboards and analytics with BigQuery and Looker Studio', 'Infrastructure in CloudFormation'],
+  stack: [['React','react'],['AWS','aws'],['Google Cloud','googlecloud'],['Firebase','firebase'],['DynamoDB','dynamodb']],
+  links: [['code', gh('TriviaGame-MultiCloud-FullStack-Application')]],
+  diagram: { kind: 'img', file: 'trivia-titans', path: 'Screenshots/FinalArchitecture.png', repo: 'TriviaGame-MultiCloud-FullStack-Application',
+    alt: 'Final architecture of Trivia Titans: a React front end connected to feature modules for authentication, profiles, teams, lobby, in-game experience, leaderboards, notifications, chatbot and admin, each mapped to the AWS and Google Cloud services it uses, such as Firebase, Lambda, DynamoDB, SQS, SNS, Lex, Comprehend, Cloud Functions, Firestore and BigQuery.' }
+},
+{
+  slug: 'pizzaman', name: 'PizzaMan on AWS', mark: 'PM', status: 'Cloud architecture', tag: 'AWS',
+  card: 'A React pizza-ordering app architected on AWS, from CloudFront and WAF at the edge to Lambda, DynamoDB and Cognito, shipped with CodePipeline.',
+  stackLine: 'React · Redux · AWS',
+  overview: [
+    'PizzaMan is an online pizza-ordering site built to practise designing a full AWS architecture around a single-page app, checked against the AWS Well-Architected Framework.',
+    'The React, React Router and Redux front end is built by CodeCommit, CodeBuild and CodePipeline and served from S3 through CloudFront, with Route 53, ACM and WAF in front. Lambda, an Application Load Balancer and a VPC run the back end, DynamoDB stores the data and Cognito handles sign-in. CloudFormation describes the stack.'
+  ],
+  points: ['Edge: CloudFront, Route 53, ACM and WAF', 'CI/CD: CodeCommit, CodeBuild and CodePipeline', 'Back end: Lambda, ALB and VPC, with DynamoDB', 'Sign-in with Cognito', 'Reviewed against the Well-Architected pillars'],
+  stack: [['React','react'],['Redux','redux'],['AWS','aws'],['DynamoDB','dynamodb']],
+  links: [['code', gh('PizzaManTermProject')]],
+  diagram: { kind: 'img', file: 'pizzaman', path: 'Screenshots/ca2.jpg', repo: 'PizzaManTermProject',
+    alt: 'AWS architecture: a developer commits to CodeCommit, CodeBuild and CodePipeline build the static site into S3; client users reach the site through Route 53, CloudFront, ACM and WAF; Lambda functions and Application Load Balancers run in two availability zones inside a VPC; DynamoDB stores data and Cognito validates JWTs.' }
+},
+{
+  slug: 'bstore', name: 'BStore', mark: 'BS', status: 'Mobile · serverless', tag: 'React Native · AWS',
+  card: 'A beauty-products shopping app in React Native, backed by Cognito, API Gateway, Lambda, Step Functions, DynamoDB, S3 and SNS.',
+  stackLine: 'React Native · Expo · AWS',
+  overview: [
+    'BStore is a cross-platform shopping app for a beauty products store, built with React Native and Expo on top of AWS serverless services.',
+    'Users sign in with Cognito. Product details live in DynamoDB and images in S3. Cart and wishlist actions go through API Gateway to Lambda functions coordinated by Step Functions, and DynamoDB Streams with SNS send notifications. The back end is described in CloudFormation templates.'
+  ],
+  points: ['Cognito sign-in', 'Cart and wishlist workflow on Step Functions and Lambda', 'DynamoDB for products, S3 for images', 'Notifications through DynamoDB Streams and SNS', 'CloudFormation templates for Cognito, the database, Lambda, SNS and Step Functions'],
+  stack: [['React Native','react'],['Expo','expo'],['AWS','aws'],['DynamoDB','dynamodb']],
+  links: [['code', gh('BStore-Cloud-native-Hybrid-Mobile-Application')]],
+  diagram: { kind: 'img', file: 'bstore', path: 'architecture.png', repo: 'BStore-Cloud-native-Hybrid-Mobile-Application',
+    alt: 'AWS architecture: BStore mobile app users authenticate with Cognito, get images from an S3 bucket and product data from DynamoDB tables, and call an API Gateway REST API for cart and wishlist operations; a Step Functions state machine routes to Lambda functions that put, get and delete items; DynamoDB Streams trigger a notify function that publishes to an SNS topic, which sends emails.' }
+},
+{
+  slug: 'static-website-azure', name: 'Static Website on Azure', mark: 'SW', status: 'CI/CD', tag: 'Azure DevOps',
+  card: 'A static site on Azure Storage behind Azure CDN, deployed by an Azure DevOps pipeline that uploads the files and purges the CDN cache.',
+  stackLine: 'Azure Storage · CDN · DevOps',
+  overview: [
+    'A small, complete setup for hosting a static website on Azure with automated deploys.',
+    'An Azure CLI bash script provisions the infrastructure. Every push to GitHub triggers an Azure DevOps pipeline that uploads the site to an Azure Storage account and purges the CDN cache, and Azure CDN serves the latest files to visitors.'
+  ],
+  points: ['Infrastructure provisioned with the Azure CLI', 'Push-to-deploy pipeline in Azure DevOps', 'CDN cache purge on every deploy', 'Azure Storage as the CDN origin'],
+  stack: [['Azure','az'],['Bash','gnubash'],['Azure DevOps',null]],
+  links: [['code', gh('Static-Web-App-Azure')]],
+  diagram: { kind: 'img', file: 'static-website-azure', path: 'images/az-static-web-animated.svg', repo: 'Static-Web-App-Azure', still: true,
+    alt: 'Azure diagram: a bash script of Azure CLI commands provisions a resource group with Azure CDN and a storage account; a developer pushes code to GitHub, which triggers an Azure DevOps pipeline that pulls the repo and deploys the static files to storage; Azure CDN pulls from the storage origin and serves web content to users.' }
+},
+{
+  slug: 'fintrack', name: 'FinTrack', mark: 'FT', status: 'Full stack', tag: 'Spring Boot · React',
+  card: 'A personal finance tracker: accounts, custom categories, incomes and expenses in charts, with a mock bank API feeding transactions.',
+  stackLine: 'React · Spring Boot · MySQL',
+  overview: [
+    'FinTrack keeps track of money across several bank accounts. You add accounts and your own expense categories, and it charts incomes and expenses by category.',
+    'A React front end (MUI, React Router, Redux with thunk, axios and Chart.js) talks to a Spring Boot REST API on Java 17. Spring Security with JWT protects the API, controllers and services sit on Spring Data JPA repositories, and MySQL stores the data. A built-in mock bank API supplies balances and transactions after sign-in.'
+  ],
+  points: ['JWT authentication with Spring Security', 'Accounts, categories, incomes and expenses', 'Charts with Chart.js', 'Mock bank endpoints for balances and transactions', 'Unit and integration tests'],
+  stack: [['React','react'],['Redux','redux'],['MUI','mui'],['Chart.js','chartdotjs'],['Spring Boot','springboot'],['Spring Security','springsecurity'],['Java','openjdk'],['MySQL','mysql']],
+  links: [['code', gh('FinTrack')]],
+  diagram: { kind: 'svg', id: 'fintrack' },
+  caption: 'Drawn from the code: <code>frontend/src/</code>, <code>backend/src/main/java/</code> and <code>backend/pom.xml</code>. The repo has screenshots but no architecture diagram.'
+},
+{
+  slug: 'mycampus', name: 'MyCampus', mark: 'MC', status: 'Team project', tag: 'Android · Kotlin',
+  card: 'A campus safety app for students: SOS alerts, incident and accessibility reports, maps, bus times and weather.',
+  stackLine: 'Kotlin · Room · Retrofit',
+  overview: [
+    'MyCampus is an Android app built as a team project to make campus life safer and easier: one place for emergency contacts, a panic button, incident and accessibility reports, maps, transit times and university resources.',
+    'It\u2019s written in Kotlin with activities and fragments. Room stores users, reports, requests and cached data on the device. Retrofit with OkHttp calls OpenWeatherMap for the weather and an AWS Lambda function URL for bus timings. The SOS screen uses SMS, phone and share intents, and maps use the Google Maps SDK with the fused location provider.'
+  ],
+  points: ['SOS with SMS, call and share', 'Incident and accessibility reports, with history', 'Google Maps and live location', 'Bus timings from an AWS Lambda endpoint', 'Weather from OpenWeatherMap, cached in Room'],
+  stack: [['Kotlin','kotlin'],['Android','android'],['Room',null],['Retrofit',null],['Google Maps',null]],
+  links: [['code', gh('MyCampus')]],
+  diagram: { kind: 'svg', id: 'mycampus' },
+  caption: 'Drawn from the code: <code>app/src/main/java/</code> and <code>app/build.gradle</code>. The repo has screenshots but no architecture diagram.'
+}
+];
+
+// Hand-placed diagram layouts (viewBox units). Every box maps to real code or config.
+export const diagrams = {
+techvisor: { w: 960, h: 640, title: 'TechVisor architecture',
+  desc: 'An Expo iPhone app with compare, scanner, Zustand stores, results with PDF export and settings screens calls an Express API on Render over HTTPS. The API routes requests to a scrape pipeline, a compare pipeline and a barcode lookup. The scrape pipeline fetches retailer pages from Best Buy Canada and Amazon.ca, falls back to Jina Reader and an optional Python scraper built with FastAPI and Scrapling; the compare pipeline calls OpenAI or Gemini; barcode lookup queries UPC databases. Settings link to the privacy, terms and support pages on GitHub Pages.',
+  groups: [[20,40,250,500,'iPhone · Expo app'],[320,40,320,500,'Render · Docker'],[690,40,250,500,'External services']],
+  nodes: [
+    ['a1',40,80,210,60,'Compare',['paste two retailer URLs']],
+    ['a2',40,160,210,60,'Scanner',['expo-camera · barcode / QR']],
+    ['a3',40,240,210,60,'Zustand stores',['comparison · settings · theme']],
+    ['a4',40,320,210,60,'Results & PDF',['side by side · expo-print']],
+    ['a5',40,400,210,60,'Settings',['privacy · terms · support']],
+    ['b1',340,80,280,86,'Express API',['Node · TypeScript','/api/compare · /scrape · /specs','/api/barcode · /health']],
+    ['b2',380,200,240,62,'Scrape pipeline',['Best Buy API → page HTML','→ Jina → Python']],
+    ['b3',380,300,240,60,'Compare pipeline',['spec enrichment · AI summary']],
+    ['b4',380,390,240,60,'Barcode lookup',['UPC → product match']],
+    ['c1',705,80,225,60,'Retailer sites',['Best Buy Canada · Amazon.ca'],1],
+    ['c2',705,160,225,60,'Jina Reader',['page-to-text fallback'],1],
+    ['c3',705,240,225,66,'Python scraper',['FastAPI · Scrapling','optional, PYTHON_SCRAPER_URL'],1],
+    ['c4',705,326,225,60,'OpenAI or Gemini',['picked by LLM_PROVIDER'],1],
+    ['c5',705,406,225,60,'UPC databases',['UPCitemdb · Open*Facts · go-upc'],1],
+    ['d1',40,572,210,52,'GitHub Pages',['/techwiser site'],1]
+  ],
+  edges: [
+    {p:[[250,110],[300,110],[300,112],[340,112]], l:'HTTPS', lx:296, ly:100},
+    {p:[[250,190],[300,190],[300,140],[340,140]]},
+    {p:[[145,460],[145,572]], l:'links', lx:170, ly:520},
+    {p:[[360,166],[360,231],[380,231]]},
+    {p:[[360,231],[360,330],[380,330]]},
+    {p:[[360,330],[360,420],[380,420]]},
+    {p:[[620,231],[660,231],[660,110],[705,110]]},
+    {p:[[620,231],[670,231],[670,190],[705,190]]},
+    {p:[[620,231],[680,231],[680,273],[705,273]]},
+    {p:[[620,330],[665,330],[665,356],[705,356]]},
+    {p:[[620,420],[665,420],[665,436],[705,436]]}
+  ] },
+trackhit: { w: 960, h: 560, title: 'TrackHit architecture',
+  desc: 'Everything runs on the iPhone. The Expo app with routines, session, history and profile screens uses WorkoutContext for session state, which saves through db/store.js into AsyncStorage, the only data store. The app schedules local notifications for the rest timer and starts and updates a Live Activity through a Swift native module, which writes to App Group defaults that the WidgetKit consistency widget reads. A JSON backup can be exported or imported through the share sheet. The GitHub Pages website holds no app data.',
+  groups: [[20,40,720,480,'iPhone · on device only'],[770,40,170,480,'Outside the app']],
+  nodes: [
+    ['a1',40,80,280,72,'Expo app',['React Native · Expo SDK 57','routines · session · history · profile']],
+    ['a2',40,190,280,60,'WorkoutContext',['session state · rest timer']],
+    ['a3',40,290,280,60,'db/store.js',['routines · workouts · settings']],
+    ['a4',40,390,280,60,'AsyncStorage',['the only data store']],
+    ['a5',410,80,310,60,'Local notifications',['expo-notifications · rest timer']],
+    ['a6',410,190,310,60,'Live Activity module',['Swift · ActivityKit']],
+    ['a7',410,290,310,60,'App Group defaults',['group.com.trackhit.app']],
+    ['a8',410,390,310,60,'Consistency widget',['Swift · WidgetKit']],
+    ['c1',785,180,140,80,'JSON backup',['export / import','share sheet · Files'],1],
+    ['c2',785,380,140,80,'GitHub Pages',['site · privacy','no app data'],1]
+  ],
+  edges: [
+    {p:[[180,152],[180,190]]},
+    {p:[[180,250],[180,290]], l:'save / load', lx:224, ly:274},
+    {p:[[180,350],[180,390]]},
+    {p:[[320,110],[410,110]], l:'schedules', lx:365, ly:100},
+    {p:[[320,220],[410,220]], l:'starts', lx:385, ly:210},
+    {p:[[565,250],[565,290]], l:'writes', lx:593, ly:274},
+    {p:[[565,350],[565,390]], l:'reads', lx:591, ly:374},
+    {p:[[320,320],[345,320],[345,166],[755,166],[755,220],[785,220]], l:'backup', lx:600, ly:160}
+  ] },
+mycampus: { w: 960, h: 580, title: 'MyCampus architecture',
+  desc: 'An Android app written in Kotlin. Activities and fragments for home, SOS, help, maps, transit, news, resources, account and alerts use a Room database for users, incidents, accessibility requests, todos, weather and timings, and a TimingViewModel with a repository that calls Retrofit and OkHttp. Retrofit fetches bus timings from an AWS Lambda function URL and weather from OpenWeatherMap. Maps use the Google Maps SDK with the fused location provider, SOS uses SMS, call and share intents, and a WebView shows dal.ca news and resources.',
+  groups: [[20,40,600,500,'Android app · Kotlin'],[670,40,270,500,'External']],
+  nodes: [
+    ['a1',40,80,560,72,'Activities & fragments',['home · SOS · help · maps · transit','news · resources · account · alerts']],
+    ['a2',40,200,260,72,'Room database',['users · incidents · accessibility','todos · weather · timings']],
+    ['a3',340,200,260,72,'TimingViewModel',['TimingRepository']],
+    ['a4',340,320,260,60,'Retrofit + OkHttp',['Gson converter']],
+    ['a5',40,320,260,60,'Google Maps SDK',['fused location provider']],
+    ['a6',40,430,260,60,'SOS intents',['SmsManager · call · share']],
+    ['a7',340,430,260,60,'WebView',['dal.ca news · resources']],
+    ['c1',690,200,230,60,'OpenWeatherMap',['weather API'],1],
+    ['c2',690,320,230,60,'AWS Lambda URL',['bus timings'],1],
+    ['c3',690,430,230,60,'dal.ca pages',['news · academics · campus life'],1]
+  ],
+  edges: [
+    {p:[[170,152],[170,200]], l:'DAOs', lx:196, ly:180},
+    {p:[[470,152],[470,200]]},
+    {p:[[470,272],[470,320]]},
+    {p:[[600,350],[690,350]], l:'GET /', lx:668, ly:364},
+    {p:[[600,340],[645,340],[645,230],[690,230]]},
+    {p:[[320,152],[320,350],[300,350]]},
+    {p:[[320,350],[320,460],[300,460]]},
+    {p:[[320,460],[340,460]]},
+    {p:[[600,460],[690,460]]}
+  ] },
+fintrack: { w: 960, h: 520, title: 'FinTrack architecture',
+  desc: 'A React single-page app with MUI, React Router, Redux with thunk, axios and Chart.js sends requests with a JWT to a Spring Boot API on Java 17. A Spring Security JWT filter guards REST controllers for authentication, users, accounts, categories, incomes and expenses, and a mock bank API for balances and transactions. Controllers call services, which use Spring Data JPA repositories backed by MySQL.',
+  groups: [[20,40,240,440,'Browser'],[310,40,420,440,'Spring Boot API · Java 17'],[770,40,170,440,'Database']],
+  nodes: [
+    ['a1',40,80,200,96,'React SPA',['MUI · React Router','Redux + thunk · axios','Chart.js charts']],
+    ['b1',330,80,380,60,'Security filter',['Spring Security · JWT']],
+    ['b2',330,180,180,86,'REST controllers',['/authenticate · users','accounts · categories','incomes · expenses']],
+    ['b3',530,180,180,86,'Mock bank API',['/mock-account/balance','/transactions/expenses','/transactions/incomes']],
+    ['b4',330,300,180,60,'Services',['validation · balances']],
+    ['b5',330,390,380,60,'Spring Data JPA',['repositories']],
+    ['c1',785,380,140,80,'MySQL',['users · accounts','incomes · expenses'],1]
+  ],
+  edges: [
+    {p:[[240,120],[290,120],[290,110],[330,110]], l:'JWT', lx:288, ly:100},
+    {p:[[420,140],[420,180]]},
+    {p:[[620,140],[620,180]]},
+    {p:[[420,266],[420,300]]},
+    {p:[[420,360],[420,390]]},
+    {p:[[710,420],[785,420]], l:'JDBC', lx:748, ly:410}
+  ] }
+};

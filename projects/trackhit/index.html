@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TrackHit — architecture · Emayan Vadivel</title>
+  <meta name="description" content="A private workout logger. Routines, sets, rest timers and progress stay on your phone. No account, no ads.">
+  <meta name="theme-color" content="#ffffff">
+  <meta property="og:title" content="TrackHit — Emayan Vadivel">
+  <meta property="og:description" content="A private workout logger. Routines, sets, rest timers and progress stay on your phone. No account, no ads.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://emayan08.github.io/projects/trackhit/">
+  <link rel="canonical" href="https://emayan08.github.io/projects/trackhit/">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../../assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/fonts/geist-pixel.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <link rel="stylesheet" href="../../assets/project.css">
+  <script>try{var m=localStorage.getItem('theme')||'system',d=m==='dark'||(m==='system'&&matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.dataset.theme=d?'dark':'light';document.documentElement.dataset.mode=m;}catch(e){}document.documentElement.classList.add('js');</script>
+  <script src="../../assets/main.js" defer></script>
+</head>
+<body class="ppage">
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="halftone halftone--tr" aria-hidden="true"></div>
+  <div class="halftone halftone--bl" aria-hidden="true"></div>
+
+  <header class="bar">
+    <a class="logo" href="../../">Emayan V.</a>
+    <button class="bar__menu" type="button" aria-expanded="false" aria-controls="side"><svg class="i i--open" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11"/></svg><svg class="i i--close" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8"/></svg><span class="sr-only">Open menu</span></button>
+  </header>
+
+  <aside class="side" id="side">
+    <a class="logo side__logo" href="../../">Emayan V.</a>
+    <nav class="side__nav" aria-label="Sections">
+      <ul>
+        <li><a href="../../#about"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 8a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Zm-4.5 5.5c.4-2.3 2.2-3.5 4.5-3.5s4.1 1.2 4.5 3.5"/></svg>About</a></li>
+        <li><a href="../../#projects" aria-current="page"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="2.5" width="4.5" height="4.5" rx="1"/><rect x="9" y="2.5" width="4.5" height="4.5" rx="1"/><rect x="2.5" y="9" width="4.5" height="4.5" rx="1"/><rect x="9" y="9" width="4.5" height="4.5" rx="1"/></svg>Projects</a></li>
+        <li><a href="../../#experience"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="5" width="12" height="8.5" rx="1.5"/><path d="M5.5 5V3.5h5V5M2 9h12"/></svg>Experience</a></li>
+        <li><a href="../../#education"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 6 8 3l6.5 3L8 9 1.5 6Zm2.5 1.5V11c1 1 2.4 1.5 4 1.5s3-.5 4-1.5V7.5"/></svg>Education</a></li>
+        <li><a href="../../#certifications"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="6.5" r="4"/><path d="m5.8 9.8-1 4.2L8 12.5l3.2 1.5-1-4.2"/></svg>Certifications</a></li>
+        <li><a href="../../#skills"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2 1.8 5.2 8 8.4l6.2-3.2L8 2ZM1.8 8 8 11.2 14.2 8M1.8 10.8 8 14l6.2-3.2"/></svg>Skills</a></li>
+        <li><a href="../../#github"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><circle cx="4" cy="4" r=".9"/><circle cx="8" cy="4" r=".9"/><circle cx="12" cy="4" r=".9"/><circle cx="4" cy="8" r=".9"/><circle cx="8" cy="8" r=".9"/><circle cx="12" cy="8" r=".9"/><circle cx="4" cy="12" r=".9"/><circle cx="8" cy="12" r=".9"/><circle cx="12" cy="12" r=".9"/></svg>GitHub</a></li>
+      </ul>
+    </nav>
+    <nav class="side__nav side__ext" aria-label="Elsewhere">
+      <ul>
+        <li><a href="https://github.com/EMAYAN08" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 13.5c-3 .9-3-1.5-4.2-1.8M10 15v-2.3c0-.7.1-1.2-.3-1.6 1.9-.2 3.8-.9 3.8-4.1a3.2 3.2 0 0 0-.9-2.2 3 3 0 0 0 0-2.2s-.7-.2-2.3.9a8 8 0 0 0-4.2 0C4.5 2.4 3.8 2.6 3.8 2.6a3 3 0 0 0 0 2.2 3.2 3.2 0 0 0-.9 2.2c0 3.2 1.9 3.9 3.8 4.1-.4.4-.4.9-.3 1.6V15"/></svg>GitHub<span class="sr-only">  (opens in new tab)</span></a></li>
+        <li><a href="https://www.linkedin.com/in/emayan-vadivel/" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="12" height="12" rx="2"/><path d="M5 7v4M5 5v.01M8 11V7m0 1.8c0-1 .8-1.8 1.7-1.8s1.3.7 1.3 1.6V11"/></svg>LinkedIn<span class="sr-only">  (opens in new tab)</span></a></li>
+        <li><a href="https://leetcode.com/Emayan_08/" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="m5.5 4.5-3.5 3.5 3.5 3.5M10.5 4.5 14 8l-3.5 3.5"/></svg>LeetCode<span class="sr-only">  (opens in new tab)</span></a></li>
+      </ul>
+    </nav>
+    <div class="side__foot">
+      <fieldset class="seg">
+        <legend class="sr-only">Theme</legend>
+        <label title="System"><input type="radio" name="theme" value="system"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="8" rx="1.2"/><path d="M6 13.5h4M8 11v2.5"/></svg><span class="sr-only">System theme</span></label>
+        <label title="Light"><input type="radio" name="theme" value="light"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="2.6"/><path d="M8 1.8v1.4M8 12.8v1.4M1.8 8h1.4M12.8 8h1.4M3.6 3.6l1 1M11.4 11.4l1 1M3.6 12.4l1-1M11.4 4.6l1-1"/></svg><span class="sr-only">Light theme</span></label>
+        <label title="Dark"><input type="radio" name="theme" value="dark"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 9.6A5.3 5.3 0 0 1 6.4 3a5.3 5.3 0 1 0 6.6 6.6Z"/></svg><span class="sr-only">Dark theme</span></label>
+      </fieldset>
+      <p class="side__note">For work and collaborations, reach me on</p>
+      <a class="side__mail" href="https://www.linkedin.com/in/emayan-vadivel/" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="12" height="12" rx="2"/><path d="M5 7v4M5 5v.01M8 11V7m0 1.8c0-1 .8-1.8 1.7-1.8s1.3.7 1.3 1.6V11"/></svg>linkedin.com/in/emayan-vadivel<span class="sr-only">  (opens in new tab)</span></a>
+    </div>
+  </aside>
+
+  <main id="main" class="main">
+    <div class="col" id="top">
+      <p class="crumbs"><a href="../../#projects"><span aria-hidden="true">←</span> all projects</a></p>
+      <header class="phead">
+        <p class="pcard__tags"><span class="tag tag--solid">On the App Store</span><span class="tag">Local-first</span></p>
+        <div class="pcard__id"><span class="pcard__mark" aria-hidden="true">TH</span><h1 class="phead__name">TrackHit</h1></div>
+        <p class="phead__lede">A private workout logger. Routines, sets, rest timers and progress stay on your phone. No account, no ads.</p>
+      </header>
+
+      <section class="psec psec--dg" aria-labelledby="dg-h">
+        <div class="sh"><h2 class="sh__t" id="dg-h">architecture</h2></div>
+        <figure class="diagram">
+          <section class="diagram__box" tabindex="0" aria-label="TrackHit architecture diagram"><svg class="dg" viewBox="0 0 960 560" width="960" height="560" role="img" aria-labelledby="dg-trackhit-t dg-trackhit-d"><title id="dg-trackhit-t">TrackHit architecture</title><desc id="dg-trackhit-d">Everything runs on the iPhone. The Expo app with routines, session, history and profile screens uses WorkoutContext for session state, which saves through db/store.js into AsyncStorage, the only data store. The app schedules local notifications for the rest timer and starts and updates a Live Activity through a Swift native module, which writes to App Group defaults that the WidgetKit consistency widget reads. A JSON backup can be exported or imported through the share sheet. The GitHub Pages website holds no app data.</desc><defs><marker id="dg-trackhit-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 9 5 0 9z" class="dg-ah"/></marker></defs><rect class="dg-g" x="20" y="40" width="720" height="480" rx="14"/><text class="dg-gl" x="34" y="30">iPhone · on device only</text><rect class="dg-g" x="770" y="40" width="170" height="480" rx="14"/><text class="dg-gl" x="784" y="30">Outside the app</text><polyline class="dg-e" points="180,152 180,190" marker-end="url(#dg-trackhit-ar)"/><polyline class="dg-e" points="180,250 180,290" marker-end="url(#dg-trackhit-ar)"/><polyline class="dg-e" points="180,350 180,390" marker-end="url(#dg-trackhit-ar)"/><polyline class="dg-e" points="320,110 410,110" marker-end="url(#dg-trackhit-ar)"/><polyline class="dg-e" points="320,220 410,220" marker-end="url(#dg-trackhit-ar)"/><polyline class="dg-e" points="565,250 565,290" marker-end="url(#dg-trackhit-ar)"/><polyline class="dg-e" points="565,350 565,390" marker-end="url(#dg-trackhit-ar)"/><polyline class="dg-e" points="320,320 345,320 345,166 755,166 755,220 785,220" marker-end="url(#dg-trackhit-ar)"/><rect class="dg-lb" x="183.8" y="265" width="80.4" height="14" rx="3"/><text class="dg-el" x="224" y="276" text-anchor="middle">save / load</text><rect class="dg-lb" x="331.2" y="91" width="67.6" height="14" rx="3"/><text class="dg-el" x="365" y="102" text-anchor="middle">schedules</text><rect class="dg-lb" x="360.8" y="201" width="48.400000000000006" height="14" rx="3"/><text class="dg-el" x="385" y="212" text-anchor="middle">starts</text><rect class="dg-lb" x="568.8" y="265" width="48.400000000000006" height="14" rx="3"/><text class="dg-el" x="593" y="276" text-anchor="middle">writes</text><rect class="dg-lb" x="570" y="365" width="42" height="14" rx="3"/><text class="dg-el" x="591" y="376" text-anchor="middle">reads</text><rect class="dg-lb" x="575.8" y="151" width="48.400000000000006" height="14" rx="3"/><text class="dg-el" x="600" y="162" text-anchor="middle">backup</text><g class="dg-n"><rect x="40" y="80" width="280" height="72" rx="10"/><text class="dg-t" x="54" y="105">Expo app</text><text class="dg-s" x="54" y="121">React Native · Expo SDK 57</text><text class="dg-s" x="54" y="137">routines · session · history · profile</text></g><g class="dg-n"><rect x="40" y="190" width="280" height="60" rx="10"/><text class="dg-t" x="54" y="216.5">WorkoutContext</text><text class="dg-s" x="54" y="232.5">session state · rest timer</text></g><g class="dg-n"><rect x="40" y="290" width="280" height="60" rx="10"/><text class="dg-t" x="54" y="316.5">db/store.js</text><text class="dg-s" x="54" y="332.5">routines · workouts · settings</text></g><g class="dg-n"><rect x="40" y="390" width="280" height="60" rx="10"/><text class="dg-t" x="54" y="416.5">AsyncStorage</text><text class="dg-s" x="54" y="432.5">the only data store</text></g><g class="dg-n"><rect x="410" y="80" width="310" height="60" rx="10"/><text class="dg-t" x="424" y="106.5">Local notifications</text><text class="dg-s" x="424" y="122.5">expo-notifications · rest timer</text></g><g class="dg-n"><rect x="410" y="190" width="310" height="60" rx="10"/><text class="dg-t" x="424" y="216.5">Live Activity module</text><text class="dg-s" x="424" y="232.5">Swift · ActivityKit</text></g><g class="dg-n"><rect x="410" y="290" width="310" height="60" rx="10"/><text class="dg-t" x="424" y="316.5">App Group defaults</text><text class="dg-s" x="424" y="332.5">group.com.trackhit.app</text></g><g class="dg-n"><rect x="410" y="390" width="310" height="60" rx="10"/><text class="dg-t" x="424" y="416.5">Consistency widget</text><text class="dg-s" x="424" y="432.5">Swift · WidgetKit</text></g><g class="dg-n dg-n--x"><rect x="785" y="180" width="140" height="80" rx="10"/><text class="dg-t" x="799" y="209">JSON backup</text><text class="dg-s" x="799" y="225">export / import</text><text class="dg-s" x="799" y="241">share sheet · Files</text></g><g class="dg-n dg-n--x"><rect x="785" y="380" width="140" height="80" rx="10"/><text class="dg-t" x="799" y="409">GitHub Pages</text><text class="dg-s" x="799" y="425">site · privacy</text><text class="dg-s" x="799" y="441">no app data</text></g></svg></section>
+          <p class="diagram__hint" aria-hidden="true">Swipe sideways to see the whole diagram.</p>
+          <figcaption class="diagram__cap"><span class="diagram__src">Drawn from code</span> Based on <code>frontend/src/</code>, <code>frontend/modules/</code> and <code>frontend/targets/widget/</code>. The repo’s <code>backend/</code> folder is an older REST API that the 1.0 app doesn’t call, so it isn’t shown.</figcaption>
+        </figure>
+      </section>
+
+      <section class="psec" aria-labelledby="ov-h">
+        <div class="sh"><h2 class="sh__t" id="ov-h">overview</h2></div>
+        <div class="prose">
+          <p>TrackHit is a workout logger for iPhone that keeps everything on the device. Build routines, log sets with a custom keypad and a rest timer, then look back through a history calendar and charts for consistency, strength and duration.</p>
+          <p>There is no server, no sign-in and no analytics SDK. Workouts live in AsyncStorage, a small Swift module drives a Live Activity during a session, and a WidgetKit widget reads a consistency summary from a shared App Group. A JSON backup can be exported or imported through the share sheet.</p>
+        </div>
+        <ul class="pts">
+          <li>Routines, sessions, rest days and a rest timer with local notifications</li>
+          <li>History calendar and profile charts</li>
+          <li>A Live Activity and a consistency widget written in Swift</li>
+          <li>JSON backup export and import</li>
+          <li>Light and dark themes, with a chart colour you pick</li>
+        </ul>
+      </section>
+
+      <section class="psec" aria-labelledby="st-h">
+        <div class="sh"><h2 class="sh__t" id="st-h">stack</h2></div>
+        <ul class="chips">
+          <li><span class="si si-expo" aria-hidden="true"></span>Expo</li>
+          <li><span class="si si-react" aria-hidden="true"></span>React Native</li>
+          <li><span class="si si-swift" aria-hidden="true"></span>Swift</li>
+          <li><span class="si si--plain" aria-hidden="true"></span>AsyncStorage</li>
+          <li><span class="si si--plain" aria-hidden="true"></span>WidgetKit</li>
+          <li><span class="si si-githubpages" aria-hidden="true"></span>GitHub Pages</li>
+        </ul>
+      </section>
+
+      <section class="psec" aria-labelledby="ln-h">
+        <div class="sh"><h2 class="sh__t" id="ln-h">links</h2></div>
+        <p class="plinks"><a class="store" href="https://apps.apple.com/ca/app/trackhit/id6813176338" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M11.2 8.5c0-1.6 1.3-2.3 1.3-2.4-.7-1-1.8-1.2-2.2-1.2-.9-.1-1.8.6-2.3.6s-1.2-.5-2-.5C4.9 5 3.9 5.6 3.4 6.6c-1.1 1.9-.3 4.6.8 6.1.5.7 1.1 1.6 1.9 1.5.8 0 1-.5 2-.5s1.2.5 2 .5 1.3-.8 1.8-1.5c.6-.8.8-1.6.8-1.7 0 0-1.5-.6-1.5-2.5ZM9.7 3.9c.4-.5.7-1.2.6-1.9-.6 0-1.3.4-1.8.9-.4.4-.7 1.1-.6 1.8.7.1 1.4-.3 1.8-.8Z"/></svg><span><small>Download on the</small>App Store</span><span class="sr-only"> — TrackHit (opens in new tab)</span></a><a class="plink" href="https://emayan08.github.io/workout-tracker/" target="_blank" rel="noopener">live site<span class="ar" aria-hidden="true">↗</span><span class="sr-only"> TrackHit live site (opens in new tab)</span></a><a class="plink" href="https://github.com/EMAYAN08/workout-tracker" target="_blank" rel="noopener">code on GitHub<span class="ar" aria-hidden="true">↗</span><span class="sr-only"> TrackHit code on GitHub (opens in new tab)</span></a></p>
+      </section>
+
+      <nav class="pnav" aria-label="More projects">
+        <a class="pnav__a" href="../techvisor/"><small>previous</small><span><span aria-hidden="true">← </span>TechVisor</span></a>
+        <a class="pnav__a pnav__a--next" href="../clusterscan/"><small>next</small><span>ClusterScan<span aria-hidden="true"> →</span></span></a>
+      </nav>
+      <p class="crumbs crumbs--end"><a href="../../#projects"><span aria-hidden="true">←</span> back to all projects</a></p>
+
+      <footer class="foot">
+        <div class="dotline" aria-hidden="true"></div>
+        <p>© 2026 Emayan Vadivel · Halifax, Nova Scotia</p>
+      </footer>
+    </div>
+  </main>
+</body>
+</html>
