@@ -71,7 +71,7 @@
       </header>
 
       <section class="psec psec--dg" aria-labelledby="dg-h">
-        <div class="sh"><h2 class="sh__t" id="dg-h">architecture</h2></div>
+        <div class="sh"><h2 class="sh__t" id="dg-h">Architecture</h2></div>
         <figure class="diagram">
           <section class="diagram__box diagram__box--img" tabindex="0" aria-label="Azure 3-Tier Architecture architecture diagram"><img src="../../assets/img/diagrams/azure-3-tier-1000.webp" srcset="../../assets/img/diagrams/azure-3-tier-1000.webp 1000w, ../../assets/img/diagrams/azure-3-tier-2000.webp 1732w" sizes="(max-width: 760px) 720px, (min-width: 1440px) 57vw, 650px" width="1000" height="544" fetchpriority="high" alt="Azure resource group diagram: a virtual network with a bastion host subnet, an Application Gateway subnet, web and app subnets across two zones with VMs, an internal load balancer between the web and app tiers, and a data subnet with a private endpoint to MySQL Flexible Server; users enter through the Application Gateway and the admin through the bastion."></section>
           <p class="diagram__hint" aria-hidden="true">Swipe sideways to see the whole diagram.</p>
@@ -80,7 +80,7 @@
       </section>
 
       <section class="psec" aria-labelledby="ov-h">
-        <div class="sh"><h2 class="sh__t" id="ov-h">overview</h2></div>
+        <div class="sh"><h2 class="sh__t" id="ov-h">Overview</h2></div>
         <div class="prose">
           <p>A Terraform project that stands up a classic three-tier web app on Azure for dev and test. Only the Application Gateway and a bastion host have public IPs; the web and app VMs and the database stay private.</p>
           <p>User traffic goes from the internet to the Application Gateway, then a web VM on port 80, an internal load balancer on port 3000, an app VM and MySQL Flexible Server on 3306. Admins SSH in through the bastion. Each tier has its own subnet and network security group, and cloud-init bootstraps the VMs.</p>
@@ -95,7 +95,7 @@
       </section>
 
       <section class="psec" aria-labelledby="st-h">
-        <div class="sh"><h2 class="sh__t" id="st-h">stack</h2></div>
+        <div class="sh"><h2 class="sh__t" id="st-h">Stack</h2></div>
         <ul class="chips">
           <li><span class="si si-terraform" aria-hidden="true"></span>Terraform</li>
           <li><img class="si si--img si--azure" src="../../assets/img/skills/azure.svg" alt="" width="96" height="96" loading="lazy" decoding="async">Azure</li>
@@ -104,7 +104,7 @@
       </section>
 
       <section class="psec" aria-labelledby="ln-h">
-        <div class="sh"><h2 class="sh__t" id="ln-h">links</h2></div>
+        <div class="sh"><h2 class="sh__t" id="ln-h">Links</h2></div>
         <p class="plinks"><a class="plink" href="https://github.com/EMAYAN08/3Tier-WebApplication-Architecture-Azure" target="_blank" rel="noopener">code on GitHub<span class="ar" aria-hidden="true">↗</span><span class="sr-only"> Azure 3-Tier Architecture code on GitHub (opens in new tab)</span></a></p>
       </section>
 

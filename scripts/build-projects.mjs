@@ -152,11 +152,11 @@ function page(p, i) {
 '        <div class="pcard__id"><span class="pcard__mark" aria-hidden="true">' + esc(p.mark) + '</span><h1 class="phead__name">' + esc(p.name) + '</h1></div>\n' +
 '        <p class="phead__lede">' + esc(p.card) + '</p>\n' +
 '      </header>\n\n' +
-'      <section class="psec psec--dg" aria-labelledby="dg-h">\n        <div class="sh"><h2 class="sh__t" id="dg-h">architecture</h2></div>\n        ' + figure(p) + '\n      </section>\n\n' +
-'      <section class="psec" aria-labelledby="ov-h">\n        <div class="sh"><h2 class="sh__t" id="ov-h">overview</h2></div>\n        <div class="prose">\n' + p.overview.map((x) => '          <p>' + text(x) + '</p>').join('\n') + '\n        </div>\n' +
+'      <section class="psec psec--dg" aria-labelledby="dg-h">\n        <div class="sh"><h2 class="sh__t" id="dg-h">Architecture</h2></div>\n        ' + figure(p) + '\n      </section>\n\n' +
+'      <section class="psec" aria-labelledby="ov-h">\n        <div class="sh"><h2 class="sh__t" id="ov-h">Overview</h2></div>\n        <div class="prose">\n' + p.overview.map((x) => '          <p>' + text(x) + '</p>').join('\n') + '\n        </div>\n' +
 '        <ul class="pts">\n' + p.points.map((x) => '          <li>' + text(x) + '</li>').join('\n') + '\n        </ul>\n      </section>\n\n' +
-'      <section class="psec" aria-labelledby="st-h">\n        <div class="sh"><h2 class="sh__t" id="st-h">stack</h2></div>\n        <ul class="chips">\n' + p.stack.map(([l, k]) => '          <li>' + chipIcon(k) + esc(l) + '</li>').join('\n') + '\n        </ul>\n      </section>\n\n' +
-'      <section class="psec" aria-labelledby="ln-h">\n        <div class="sh"><h2 class="sh__t" id="ln-h">links</h2></div>\n        <p class="plinks">' + p.links.map((l) => linkHtml(l, p)).join('') + '</p>\n      </section>\n\n' +
+'      <section class="psec" aria-labelledby="st-h">\n        <div class="sh"><h2 class="sh__t" id="st-h">Stack</h2></div>\n        <ul class="chips">\n' + p.stack.map(([l, k]) => '          <li>' + chipIcon(k) + esc(l) + '</li>').join('\n') + '\n        </ul>\n      </section>\n\n' +
+'      <section class="psec" aria-labelledby="ln-h">\n        <div class="sh"><h2 class="sh__t" id="ln-h">Links</h2></div>\n        <p class="plinks">' + p.links.map((l) => linkHtml(l, p)).join('') + '</p>\n      </section>\n\n' +
 '      <nav class="pnav" aria-label="More projects">\n' +
 '        <a class="pnav__a" href="../' + prev.slug + '/"><small>previous</small><span><span aria-hidden="true">← </span>' + esc(prev.name) + '</span></a>\n' +
 '        <a class="pnav__a pnav__a--next" href="../' + next.slug + '/"><small>next</small><span>' + esc(next.name) + '<span aria-hidden="true"> →</span></span></a>\n' +

@@ -71,7 +71,7 @@
       </header>
 
       <section class="psec psec--dg" aria-labelledby="dg-h">
-        <div class="sh"><h2 class="sh__t" id="dg-h">architecture</h2></div>
+        <div class="sh"><h2 class="sh__t" id="dg-h">Architecture</h2></div>
         <figure class="diagram">
           <section class="diagram__box diagram__box--img" tabindex="0" aria-label="ClusterScan architecture diagram"><img src="../../assets/img/diagrams/clusterscan-1000.webp" srcset="../../assets/img/diagrams/clusterscan-1000.webp 1000w, ../../assets/img/diagrams/clusterscan-2000.webp 1920w" sizes="(max-width: 760px) 720px, (min-width: 1440px) 57vw, 650px" width="1000" height="562" fetchpriority="high" alt="Workflow diagram: users create or update a ClusterScan custom resource with kubectl; the API server validates it against the CRD; the ClusterScan controller, granted permissions by RBAC, watches for changes and runs reconcile logic that fetches the ClusterScan, finds the job type, creates or updates Jobs and updates status; the result is either a CronJob on a schedule or a one-time Job, each running a Pod, and the ClusterScan status is updated."></section>
           <p class="diagram__hint" aria-hidden="true">Swipe sideways to see the whole diagram.</p>
@@ -80,7 +80,7 @@
       </section>
 
       <section class="psec" aria-labelledby="ov-h">
-        <div class="sh"><h2 class="sh__t" id="ov-h">overview</h2></div>
+        <div class="sh"><h2 class="sh__t" id="ov-h">Overview</h2></div>
         <div class="prose">
           <p>ClusterScan is a Kubernetes operator that adds a ClusterScan custom resource. You describe a scan as a job template, optionally with a schedule, and the controller turns it into a one-off Job or a recurring CronJob that it owns.</p>
           <p>The reconcile loop fetches the ClusterScan, decides between a Job and a CronJob, creates or updates it with an owner reference so it is garbage-collected with the scan, and writes the last run time and result back to the resource’s status.</p>
@@ -95,7 +95,7 @@
       </section>
 
       <section class="psec" aria-labelledby="st-h">
-        <div class="sh"><h2 class="sh__t" id="st-h">stack</h2></div>
+        <div class="sh"><h2 class="sh__t" id="st-h">Stack</h2></div>
         <ul class="chips">
           <li><span class="si si-go" aria-hidden="true"></span>Go</li>
           <li><span class="si si-kubernetes" aria-hidden="true"></span>Kubernetes</li>
@@ -104,7 +104,7 @@
       </section>
 
       <section class="psec" aria-labelledby="ln-h">
-        <div class="sh"><h2 class="sh__t" id="ln-h">links</h2></div>
+        <div class="sh"><h2 class="sh__t" id="ln-h">Links</h2></div>
         <p class="plinks"><a class="plink" href="https://github.com/EMAYAN08/clusterscan-operator" target="_blank" rel="noopener">code on GitHub<span class="ar" aria-hidden="true">↗</span><span class="sr-only"> ClusterScan code on GitHub (opens in new tab)</span></a></p>
       </section>
 

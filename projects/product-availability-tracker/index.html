@@ -71,7 +71,7 @@
       </header>
 
       <section class="psec psec--dg" aria-labelledby="dg-h">
-        <div class="sh"><h2 class="sh__t" id="dg-h">architecture</h2></div>
+        <div class="sh"><h2 class="sh__t" id="dg-h">Architecture</h2></div>
         <figure class="diagram">
           <section class="diagram__box diagram__box--img diagram__box--svg" tabindex="0" aria-label="Product Availability Tracker architecture diagram"><img src="../../assets/img/diagrams/product-availability-tracker.svg" width="1698" height="958" fetchpriority="high" alt="Azure architecture inside a subscription and resource group. Users sign in to a Static Web App through Entra ID, which returns a JWT token. The frontend makes REST API calls to products_api, an Azure Function on an App Service Plan, which reads and writes Cosmos DB. The availability_checker function reads product data from Cosmos DB, sends logs to Application Insights and calls Azure Communication Service, which sends email to users."></section>
           <p class="diagram__hint" aria-hidden="true">Swipe sideways to see the whole diagram.</p>
@@ -80,7 +80,7 @@
       </section>
 
       <section class="psec" aria-labelledby="ov-h">
-        <div class="sh"><h2 class="sh__t" id="ov-h">overview</h2></div>
+        <div class="sh"><h2 class="sh__t" id="ov-h">Overview</h2></div>
         <div class="prose">
           <p>A web app that watches product pages for you. Sign in, add a product URL and the size you want, and you get an email when it comes back in stock.</p>
           <p>A React front end on Azure Static Web Apps signs users in with Entra ID (MSAL). Python Azure Functions expose a CRUD API that checks the JWT on every request and stores products in Cosmos DB. A timer-triggered function scrapes each page with BeautifulSoup and sends the email through Azure Communication Services.</p>
@@ -95,7 +95,7 @@
       </section>
 
       <section class="psec" aria-labelledby="st-h">
-        <div class="sh"><h2 class="sh__t" id="st-h">stack</h2></div>
+        <div class="sh"><h2 class="sh__t" id="st-h">Stack</h2></div>
         <ul class="chips">
           <li><span class="si si-react" aria-hidden="true"></span>React</li>
           <li><span class="si si-python" aria-hidden="true"></span>Python</li>
@@ -106,7 +106,7 @@
       </section>
 
       <section class="psec" aria-labelledby="ln-h">
-        <div class="sh"><h2 class="sh__t" id="ln-h">links</h2></div>
+        <div class="sh"><h2 class="sh__t" id="ln-h">Links</h2></div>
         <p class="plinks"><a class="plink" href="https://github.com/EMAYAN08/ProductAvailabilityTracker" target="_blank" rel="noopener">code on GitHub<span class="ar" aria-hidden="true">↗</span><span class="sr-only"> Product Availability Tracker code on GitHub (opens in new tab)</span></a></p>
       </section>
 
