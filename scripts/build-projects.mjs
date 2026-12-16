@@ -24,6 +24,9 @@ function chipIcon(k) {
   if (k === 'azuredevops') return '<img class="si si--img si--azuredevops" src="../../assets/img/skills/azure-devops.svg" alt="" width="18" height="18" loading="lazy" decoding="async">';
   if (k === 'googlemaps') return '<img class="si si--img si--googlemaps" src="../../assets/img/skills/google-maps.svg" alt="" width="92" height="132" loading="lazy" decoding="async">';
   if (k === 'openai') return '<img class="si si--img si--openai" src="../../assets/img/skills/openai.svg" alt="" width="17" height="17" loading="lazy" decoding="async">';
+  if (k === 'docker') return '<img class="si si--img si--docker" src="../../assets/img/skills/docker.svg" alt="" width="673" height="531" loading="lazy" decoding="async">';
+  // GitHub Pages' Simple Icons mark is a wordmark that shrinks to a dash at chip size: use the GitHub octocat
+  if (k === 'githubpages') return '<img class="si si--img si--gh si--gh-light" src="../../assets/img/skills/github.svg" alt="" width="24" height="24" loading="lazy" decoding="async"><img class="si si--img si--gh si--gh-dark" src="../../assets/img/skills/github-white.svg" alt="" width="24" height="24" loading="lazy" decoding="async">';
   return '<span class="si si-' + k + '" aria-hidden="true"></span>';
 }
 

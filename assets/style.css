@@ -207,6 +207,12 @@ img { display: block; max-width: 100%; height: auto; }
 .si--aws { width: 1.3125rem; }
 .si--aws-dark { display: none; }
 .si--googlemaps { width: 0.625rem; }
+/* Docker whale (wider than tall), same 0.875rem height as the other icons */
+.si--docker { width: 1.125rem; }
+/* GitHub octocat for the GitHub Pages chip: black in light mode, white in dark mode */
+.si--gh-dark { display: none; }
+[data-theme="dark"] .si--gh-light { display: none; }
+[data-theme="dark"] .si--gh-dark { display: block; }
 /* OpenAI's symbol is black: invert it to white in dark mode */
 [data-theme="dark"] .si--openai { filter: invert(1); }
 [data-theme="dark"] .si--aws-light { display: none; }

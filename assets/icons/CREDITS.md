@@ -30,3 +30,6 @@ These are multi-colour official logos, shown as `<img>` at the same 0.875rem hei
 | `openai.svg` | OpenAI symbol (2025) | Wikimedia Commons, "OpenAI logo 2025 (symbol).svg"; inverted to white in dark mode |
 
 Room, Retrofit, AsyncStorage and WidgetKit have no official brand logo, so they keep the neutral glyph.
+
+| `docker.svg` | Docker whale | Wikimedia Commons, "Docker Logo.svg" (the current blue logo, #1d63ed); the whale path only, cropped to its bounding box. Replaces the Simple Icons `docker` glyph, which is Docker's newer abstract mark in #6172FF. |
+| `github.svg`, `github-white.svg` | GitHub octocat, used for the GitHub Pages chip | Simple Icons `github` (CC0), filled #181717 (light mode) and #ffffff (dark mode). GitHub Pages' own Simple Icons mark is a wordmark that shrinks to a dash at chip size. |
