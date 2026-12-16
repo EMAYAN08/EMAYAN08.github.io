@@ -45,6 +45,7 @@
 .psec { margin-top: clamp(2.5rem, 2rem + 2vw, 3.5rem); }
 .psec .sh { margin-bottom: 1.125rem; }
 .diagram { margin: 0; }
+.diagram + .diagram { margin-top: 2.5rem; }
 .diagram__box { overflow-x: auto; overscroll-behavior-x: contain; padding: .75rem; background: var(--card); border: 1px solid var(--line); border-radius: .875rem; box-shadow: var(--shadow); }
 .diagram__box:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
 .diagram__box--img { background: #fff; }

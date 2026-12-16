@@ -127,8 +127,10 @@ function linkHtml([kind, href], p) {
   return '<a class="plink" href="' + href + '" target="_blank" rel="noopener">' + label + ext + newTab(p.name + ' ' + label) + '</a>';
 }
 
-function figure(p) {
-  const d = p.diagram;
+// d defaults to the project's single diagram; projects with several use p.diagrams (an array), rendered in order.
+function figure(p, d = p.diagram, idx = 0) {
+  const label = esc(p.name) + ' ' + (d.ariaLabel || 'architecture diagram');
+  const prio = ' fetchpriority="high"';
   if (d.kind === 'svg') {
     return '<figure class="diagram">\n' +
       '          <section class="diagram__box" tabindex="0" aria-label="' + esc(p.name) + ' architecture diagram">' + svgDiagram(d.id, 'dg-' + p.slug) + '</section>\n' +
@@ -141,16 +143,16 @@ function figure(p) {
     // the repo's own SVG as an <img> so its CSS animation plays (no scripts or external resources in it).
     // d.svgNote lets a diagram say how the file differs from the repo copy (default: byte-for-byte "shown as is").
     return '<figure class="diagram">\n' +
-      '          <section class="diagram__box diagram__box--img diagram__box--svg" tabindex="0" aria-label="' + esc(p.name) + ' architecture diagram"><img src="../../assets/img/diagrams/' + d.svgFile + '" width="' + d.w + '" height="' + d.h + '" fetchpriority="high" alt="' + esc(d.alt) + '"></section>\n' +
+      '          <section class="diagram__box diagram__box--img diagram__box--svg" tabindex="0" aria-label="' + label + '"><img src="../../assets/img/diagrams/' + d.svgFile + '" width="' + d.w + '" height="' + d.h + '"' + prio + ' alt="' + esc(d.alt) + '"></section>\n' +
       '          <p class="diagram__hint" aria-hidden="true">Swipe sideways to see the whole diagram.</p>\n' +
-      '          <figcaption class="diagram__cap">' + (d.capText ? esc(d.capText) : '<span class="diagram__src">From the repo</span> <code>' + esc(d.path) + '</code> in ' + esc(d.repo) + ', ' + (d.svgNote || 'shown as is') + ' (animated).') + ' <a href="' + blob0 + '" target="_blank" rel="noopener">View the original' + ext + newTab(p.name + ' original diagram on GitHub') + '</a></figcaption>\n' +
+      '          <figcaption class="diagram__cap">' + (d.capText ? esc(d.capText) : '<span class="diagram__src">From the repo</span> <code>' + esc(d.path) + '</code> in ' + esc(d.repo) + ', ' + (d.svgNote || 'shown as is') + ' (animated).') + ' <a href="' + (d.linkHref || blob0) + '" target="_blank" rel="noopener">' + (d.linkText || 'View the original') + ext + newTab(p.name + ' ' + (d.linkSr || 'original diagram on GitHub')) + '</a></figcaption>\n' +
       '        </figure>';
   }
   const [s1, s2] = sizes[d.file];
   const src1 = '../../assets/img/diagrams/' + d.file + '-1000.webp', src2 = '../../assets/img/diagrams/' + d.file + '-2000.webp';
   const blob = 'https://github.com/EMAYAN08/' + d.repo + '/blob/HEAD/' + d.path;
   return '<figure class="diagram">\n' +
-    '          <section class="diagram__box diagram__box--img" tabindex="0" aria-label="' + esc(p.name) + ' architecture diagram"><img src="' + src1 + '" srcset="' + src1 + ' ' + s1[1] + 'w, ' + src2 + ' ' + s2[1] + 'w" sizes="(max-width: 760px) 720px, (min-width: 1440px) 57vw, 650px" width="' + s1[1] + '" height="' + s1[2] + '" fetchpriority="high" alt="' + esc(d.alt) + '"></section>\n' +
+    '          <section class="diagram__box diagram__box--img" tabindex="0" aria-label="' + label + '"><img src="' + src1 + '" srcset="' + src1 + ' ' + s1[1] + 'w, ' + src2 + ' ' + s2[1] + 'w" sizes="(max-width: 760px) 720px, (min-width: 1440px) 57vw, 650px" width="' + s1[1] + '" height="' + s1[2] + '"' + prio + ' alt="' + esc(d.alt) + '"></section>\n' +
     '          <p class="diagram__hint" aria-hidden="true">Swipe sideways to see the whole diagram.</p>\n' +
     '          <figcaption class="diagram__cap"><span class="diagram__src">From the repo</span> <code>' + esc(d.path) + '</code>' + (d.still ? ' (a still frame of the animated diagram)' : '') + ' in ' + esc(d.repo) + '. <a href="' + blob + '" target="_blank" rel="noopener">View the original' + ext + newTab(p.name + ' original diagram on GitHub') + '</a></figcaption>\n' +
     '        </figure>';
@@ -180,7 +182,7 @@ function page(p, i) {
 '        <div class="pcard__id"><span class="pcard__mark" aria-hidden="true">' + esc(p.mark) + '</span><h1 class="phead__name">' + esc(p.name) + '</h1></div>\n' +
 '        <p class="phead__lede">' + esc(p.card) + '</p>\n' +
 '      </header>\n\n' +
-'      <section class="psec psec--dg" aria-labelledby="dg-h">\n        <div class="sh"><h2 class="sh__t" id="dg-h">Architecture</h2></div>\n        ' + figure(p) + '\n      </section>\n\n' +
+'      <section class="psec psec--dg" aria-labelledby="dg-h">\n        <div class="sh"><h2 class="sh__t" id="dg-h">Architecture</h2></div>\n        ' + (p.diagrams || [p.diagram]).map((d, i) => figure(p, d, i)).join('\n        ') + '\n      </section>\n\n' +
 '      <section class="psec" aria-labelledby="ov-h">\n        <div class="sh"><h2 class="sh__t" id="ov-h">Overview</h2></div>\n        <div class="prose">\n' + p.overview.map((x) => '          <p>' + text(x) + '</p>').join('\n') + '\n        </div>\n' +
 '        <ul class="pts">\n' + p.points.map((x) => '          <li>' + text(x) + '</li>').join('\n') + '\n        </ul>\n      </section>\n\n' +
 '      <section class="psec" aria-labelledby="st-h">\n        <div class="sh"><h2 class="sh__t" id="st-h">Stack</h2></div>\n        <ul class="chips">\n' + p.stack.map(([l, k]) => '          <li>' + chipIcon(k) + esc(l) + '</li>').join('\n') + '\n        </ul>\n      </section>\n\n' +

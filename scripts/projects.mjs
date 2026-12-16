@@ -191,8 +191,16 @@ export const projects = [
   points: ['VPC with two public subnets in different Availability Zones', 'Application Load Balancer with an HTTP listener and target group health checks', 'Auto Scaling group from 1 to 4 instances, 2 desired', 'Instance security group allows port 80 only from the load balancer', 'Jenkins pipeline with Deploy and Destroy options', 'Remote state in an S3 backend'],
   stack: [['Terraform','terraform'],['AWS','aws'],['Jenkins','jenkins']],
   links: [['code', gh('HighAvailability_AWS_Terraform_Jenkins')]],
-  diagram: { kind: 'img', file: 'ha-aws-terraform-jenkins', path: 'Architecture/ArchitectureHA.jpg', repo: 'HighAvailability_AWS_Terraform_Jenkins',
+  // Two diagrams: an original cloud architecture drawn from the Terraform code (assets/img/diagrams/ha-aws-terraform-jenkins-architecture.svg,
+  // committed directly), then the repo's CI/CD workflow image unchanged.
+  diagrams: [
+    { kind: 'img', svgFile: 'ha-aws-terraform-jenkins-architecture.svg', capText: 'Cloud architecture (animated)', w: 1880, h: 1730,
+      ariaLabel: 'cloud architecture diagram', path: '', repo: 'HighAvailability_AWS_Terraform_Jenkins',
+      linkHref: 'https://github.com/EMAYAN08/HighAvailability_AWS_Terraform_Jenkins/tree/HEAD', linkText: 'View the Terraform code', linkSr: 'infrastructure code on GitHub',
+      alt: 'AWS architecture drawn from the Terraform code: a user runs terraform apply to provision the resources; inside the AWS Cloud, region us-east-1, a VPC (10.0.0.0/16) with a public route table sending 0.0.0.0/0 to an internet gateway; internet HTTP requests on port 80 pass through the internet gateway to an internet-facing Application Load Balancer (security group alb-sg allows HTTP from anywhere), whose target group with health checks on / forwards to EC2 t2.micro instances running Apache in an Auto Scaling group (min 1, desired 2, max 4) across public subnets 10.0.1.0/24 in us-east-1a and 10.0.2.0/24 in us-east-1b; the instance security group asg-sg allows HTTP only from alb-sg.' },
+    { kind: 'img', file: 'ha-aws-terraform-jenkins', path: 'Architecture/ArchitectureHA.jpg', repo: 'HighAvailability_AWS_Terraform_Jenkins',
     alt: 'Workflow diagram: developers write Terraform configuration files as infrastructure as code, commit them to a Git repository, a webhook triggers Jenkins, Jenkins deploys the resources on AWS, and the application is accessible on the web.' }
+  ]
 },
 {
   slug: 'alb-asg-terraform', name: 'ALB with Auto Scaling on AWS', mark: 'AS', status: 'Infrastructure as code', tag: 'Terraform · AWS', tags: ['cloud', 'aws', 'iac'],
