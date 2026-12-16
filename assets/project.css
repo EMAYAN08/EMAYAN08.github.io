@@ -108,3 +108,45 @@
 /* repo SVGs shown as is: neutral light backing, and the image keeps its light colour scheme in dark mode */
 .diagram__box--svg img { color-scheme: light; }
 [data-theme="dark"] .diagram__box--svg img { filter: none; }
+
+/* diagram lightbox: click/tap or Enter/Space on a diagram opens it full screen */
+.diagram__box--zoom, .diagram__box--zoom img, .diagram__box--zoom svg { cursor: zoom-in; }
+.diagram__zoom { display: none; }
+.js .diagram__zoom { display: flex; align-items: center; gap: .375rem; margin: .5rem 0 0; font: 400 .6875rem/1.4 var(--mono); color: var(--soft); }
+.js .diagram__zoom::before { content: ""; width: .75rem; height: .75rem; flex: none; background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M6.5 1.5h-5v5M9.5 14.5h5v-5M1.5 1.5l5 5M14.5 14.5l-5-5' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M6.5 1.5h-5v5M9.5 14.5h5v-5M1.5 1.5l5 5M14.5 14.5l-5-5' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat; }
+html.lb-open, html.lb-open body { overflow: hidden; }
+
+.lb { position: fixed; inset: 0; width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: clamp(1rem, 3vw, 2.5rem); border: 0;
+  background: transparent; color: var(--fg); overflow: hidden; opacity: 0; transition: opacity .2s ease; }
+.lb[open] { display: grid; grid-template-rows: 1fr auto; }
+.lb.lb--in { opacity: 1; }
+.lb::backdrop { background: rgba(255,255,255,.55); -webkit-backdrop-filter: blur(14px) saturate(1.1); backdrop-filter: blur(14px) saturate(1.1); opacity: 0; transition: opacity .2s ease; }
+.lb.lb--in::backdrop { opacity: 1; }
+[data-theme="dark"] .lb::backdrop { background: rgba(8,8,10,.6); }
+.lb__stage { min-height: 0; min-width: 0; overflow: auto; overscroll-behavior: contain; display: grid; place-items: center; touch-action: pan-x pan-y pinch-zoom; -webkit-overflow-scrolling: touch; }
+.lb__stage:focus-visible { outline: 2px solid var(--fg); outline-offset: -2px; border-radius: .5rem; }
+.lb__frame { display: flex; align-items: center; justify-content: center; max-width: 100%; max-height: 100%; margin: auto; }
+.lb__frame svg, .lb__frame img { display: block; width: auto; height: auto; max-width: 100%; max-height: calc(100dvh - 2 * clamp(1rem, 3vw, 2.5rem) - 2rem); object-fit: contain; }
+/* scale small diagrams up to fill the available space (never beyond 2x their natural size) */
+.lb__frame svg { width: min(calc(100vw - 2 * clamp(1rem, 3vw, 2.5rem)), 2000px); }
+.lb__frame img { width: min(calc(100vw - 2 * clamp(1rem, 3vw, 2.5rem) - 2rem), 2400px); }
+.lb__frame--img { padding: clamp(.5rem, 1.5vw, 1rem); background: #fff; border: 1px solid var(--line); border-radius: .75rem; box-shadow: 0 1.5rem 4rem -1.5rem rgba(0,0,0,.35); }
+.lb__frame--img img { max-height: calc(100dvh - 2 * clamp(1rem, 3vw, 2.5rem) - 2rem - 2 * clamp(.5rem, 1.5vw, 1rem)); }
+.lb__frame--svg img { color-scheme: light; }
+.lb__close { position: fixed; top: max(.75rem, env(safe-area-inset-top)); right: max(.75rem, env(safe-area-inset-right)); z-index: 2; display: grid; place-items: center; width: 2.5rem; height: 2.5rem; padding: 0;
+  border: 1px solid var(--line); border-radius: 50%; background: var(--card); color: var(--fg); cursor: pointer; box-shadow: var(--shadow); }
+.lb__close svg { width: 1rem; height: 1rem; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; }
+.lb__close:hover { background: var(--s2); }
+.lb__close:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
+.lb__hint { margin: .625rem 0 0; text-align: center; font: 400 .6875rem/1.4 var(--mono); color: var(--soft); }
+/* phones: show the diagram at a readable width and let the viewer pan; pinch-zoom stays available */
+@media (max-width: 760px) {
+  .lb { padding: 3.75rem .75rem .75rem; }
+  .lb__stage { place-items: start; }
+  .lb__frame { max-width: none; max-height: none; min-width: 100%; margin: auto; }
+  .lb__frame svg, .lb__frame img { max-width: none; max-height: none; width: 60rem; }
+  .lb__frame--img img { width: calc(60rem - 1rem); }
+}
+@media (prefers-reduced-motion: reduce) { .lb, .lb::backdrop { transition: none; } }

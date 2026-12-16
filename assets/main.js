@@ -145,6 +145,147 @@
     two.addEventListener ? two.addEventListener('change', onSize) : two.addListener(onSize);
   })();
 
+  // Diagram lightbox (project pages): click/tap, Enter or Space on the diagram opens it in a modal <dialog>
+  // with a blurred, dimmed backdrop. Works for inline SVG and <img> diagrams (the content is cloned, so
+  // CSS animations inside inline SVGs and SVG <img>s keep playing). Esc, the close button or the backdrop closes it.
+  (function () {
+    var boxes = Array.prototype.slice.call(document.querySelectorAll('.diagram__box'));
+    if (!boxes.length || typeof HTMLDialogElement === 'undefined' || !HTMLDialogElement.prototype.showModal) return;
+    var coarse = window.matchMedia('(pointer: coarse)');
+    var dlg = null, stage = null, opener = null, closing = false, spaceDown = false;
+
+    function build() {
+      dlg = document.createElement('dialog');
+      dlg.className = 'lb';
+      dlg.setAttribute('aria-label', 'Diagram, full screen');
+      dlg.innerHTML = '<button type="button" class="lb__close" aria-label="Close diagram">' +
+        '<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>' +
+        '<div class="lb__stage" tabindex="0" aria-label="Diagram, scroll to pan"></div>' +
+        '<p class="lb__hint" aria-hidden="true"></p>';
+      stage = dlg.querySelector('.lb__stage');
+      document.body.appendChild(dlg);
+      dlg.querySelector('.lb__close').addEventListener('click', close);
+      // backdrop click: the dialog itself fills the viewport, so a click outside the stage and the button is the backdrop
+      dlg.addEventListener('click', function (e) {
+        if (e.target === dlg || e.target === stage) close();
+      });
+      dlg.addEventListener('cancel', function (e) { e.preventDefault(); close(); });
+      dlg.addEventListener('close', function () {
+        document.documentElement.classList.remove('lb-open');
+        stage.textContent = '';
+        if (opener) { opener.focus({ preventScroll: true }); opener = null; }
+      });
+    }
+
+    function cloneContent(box) {
+      var src = box.querySelector('svg, img');
+      if (!src) return null;
+      var c = src.cloneNode(true);
+      c.removeAttribute('fetchpriority');
+      c.removeAttribute('loading');
+      // inline SVG: give ids new names so title/desc/marker references stay unique on the page
+      if (c.tagName.toLowerCase() === 'svg') {
+        var ids = c.querySelectorAll('[id]');
+        var map = {};
+        Array.prototype.forEach.call(ids, function (el) { map[el.id] = el.id + '-lb'; el.id = el.id + '-lb'; });
+        var all = [c].concat(Array.prototype.slice.call(c.querySelectorAll('*')));
+        all.forEach(function (el) {
+          Array.prototype.slice.call(el.attributes).forEach(function (a) {
+            var v = a.value;
+            if (v.indexOf('#') < 0 && v.indexOf('url(') < 0) return;
+            Object.keys(map).forEach(function (id) {
+              v = v.split('#' + id + ')').join('#' + map[id] + ')');
+              if (v === '#' + id) v = '#' + map[id];
+              v = v.split('#' + id + ' ').join('#' + map[id] + ' ');
+            });
+            if (v !== a.value) el.setAttribute(a.name, v);
+          });
+        });
+        var lb = (c.getAttribute('aria-labelledby') || '').split(/\s+/).filter(Boolean);
+        if (lb.length) c.setAttribute('aria-labelledby', lb.join(' '));
+      } else {
+        // use the largest available source for a sharp full-screen view
+        if (c.getAttribute('srcset')) c.sizes = '100vw';
+      }
+      return c;
+    }
+
+    function open(box) {
+      if (!dlg) build();
+      if (dlg.open) return;
+      var c = cloneContent(box);
+      if (!c) return;
+      opener = box;
+      stage.textContent = '';
+      var frame = document.createElement('div');
+      frame.className = 'lb__frame' + (box.classList.contains('diagram__box--img') ? ' lb__frame--img' : '') + (box.classList.contains('diagram__box--svg') ? ' lb__frame--svg' : '');
+      frame.appendChild(c);
+      stage.appendChild(frame);
+      dlg.setAttribute('aria-label', (box.getAttribute('aria-label') || 'Diagram') + ', full screen');
+      dlg.querySelector('.lb__hint').textContent = coarse.matches ? 'Scroll or pinch to zoom · tap outside to close' : 'Esc or click outside to close';
+      document.documentElement.classList.add('lb-open');
+      dlg.showModal();
+      dlg.classList.remove('lb--closing');
+      requestAnimationFrame(function () { dlg.classList.add('lb--in'); });
+      // move focus after the current key event finishes: if Space opened the dialog on keydown, focusing the
+      // close button before keyup would make that keyup "click" the button and close the dialog again
+      var cb = dlg.querySelector('.lb__close');
+      setTimeout(function () { if (dlg.open) cb.focus({ preventScroll: true }); }, 0);
+    }
+
+    function close() {
+      if (!dlg || !dlg.open || closing) return;
+      closing = true;
+      dlg.classList.remove('lb--in');
+      dlg.classList.add('lb--closing');
+      var t = null, h = null;
+      var done = function () {
+        if (t) clearTimeout(t);
+        if (h) dlg.removeEventListener('transitionend', h);
+        closing = false; dlg.classList.remove('lb--closing'); if (dlg.open) dlg.close();
+      };
+      if (reduce.matches) { done(); return; }
+      t = setTimeout(done, 220);
+      // only the dialog's own opacity fade ends the close; transitions of children (e.g. the close button) must not
+      h = function (e) { if (e.target !== dlg || e.propertyName !== 'opacity') return; done(); };
+      dlg.addEventListener('transitionend', h);
+    }
+
+    boxes.forEach(function (box) {
+      box.classList.add('diagram__box--zoom');
+      box.setAttribute('aria-haspopup', 'dialog');
+      var label = box.getAttribute('aria-label') || 'Diagram';
+      box.setAttribute('aria-label', label + ' (opens full screen)');
+      box.addEventListener('click', function () {
+        // don't open when the user was selecting text or scrolling the diagram sideways
+        var sel = window.getSelection && String(window.getSelection());
+        if (sel) return;
+        open(box);
+      });
+      box.addEventListener('keydown', function (e) {
+        if (e.target !== box) return;
+        if (e.key === 'Enter') { e.preventDefault(); open(box); }
+        // Space opens on keyup (like a button), so the matching keyup can't land on the close button
+        else if (e.key === ' ' || e.key === 'Spacebar') { e.preventDefault(); spaceDown = true; }
+      });
+      box.addEventListener('keyup', function (e) {
+        if (e.target !== box) return;
+        if ((e.key === ' ' || e.key === 'Spacebar') && spaceDown) { e.preventDefault(); spaceDown = false; open(box); }
+      });
+      var hint = box.parentNode.querySelector('.diagram__hint');
+      var zh = document.createElement('p');
+      zh.className = 'diagram__zoom';
+      zh.setAttribute('aria-hidden', 'true');
+      zh.textContent = coarse.matches ? 'Tap to expand' : 'Click to expand';
+      if (hint) {
+        hint.parentNode.insertBefore(zh, hint.nextSibling);
+        hint.classList.add('diagram__hint--swipe');
+      } else box.parentNode.insertBefore(zh, box.nextSibling);
+    });
+  })();
+
+  // (home page only)
+  if (document.getElementById('ghc-grid')) {
   // GitHub contribution chart: tooltip on hover/focus, arrow-key navigation (roving tabindex).
   // Listeners are delegated from the grid so cells can be replaced by the live refresh below.
   var grid = document.getElementById('ghc-grid');
@@ -271,4 +412,6 @@
   }
   if (document.readyState === 'complete') idle();
   else window.addEventListener('load', idle);
+  }
+
 })();
