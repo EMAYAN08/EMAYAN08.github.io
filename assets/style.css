@@ -202,6 +202,12 @@ img { display: block; max-width: 100%; height: auto; }
 .si-nodedotjs { --i: url("icons/nodedotjs.svg"); }
 .si-mysql { --i: url("icons/mysql.svg"); }
 .si-mongodb { --i: url("icons/mongodb.svg"); }
+/* official AWS and Azure logos as images, same 0.875rem height as the masked icons */
+.si--img { background: none; -webkit-mask: none; mask: none; object-fit: contain; }
+.si--aws { width: 1.3125rem; }
+.si--aws-dark { display: none; }
+[data-theme="dark"] .si--aws-light { display: none; }
+[data-theme="dark"] .si--aws-dark { display: block; }
 /* neutral glyph for skills without an official Simple Icons logo: 2×2 dots */
 .si--none, .si--plain { color: #c8c8c8; --i: radial-gradient(circle at 33% 33%, #000 1.7px, transparent 2px), radial-gradient(circle at 67% 33%, #000 1.7px, transparent 2px), radial-gradient(circle at 33% 67%, #000 1.7px, transparent 2px), radial-gradient(circle at 67% 67%, #000 1.7px, transparent 2px); -webkit-mask: var(--i); mask: var(--i); }
 /* brand colours (Simple Icons hex), tinted where needed for ≥3:1 against the page */
