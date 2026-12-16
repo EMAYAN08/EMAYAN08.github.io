@@ -56,7 +56,10 @@ export const projects = [
   points: ['Entra ID sign-in, with the JWT checked on every API call', 'CRUD API on Azure Functions (Python)', 'Timer-triggered availability checks', 'Email alerts through Azure Communication Services', 'A step-by-step Azure Portal guide in <code>docs/</code>'],
   stack: [['React','react'],['Python','python'],['Azure Functions','az'],['Cosmos DB','cosmosdb'],['Entra ID','entra']],
   links: [['code', gh('ProductAvailabilityTracker')]],
-  diagram: { kind: 'img', svgFile: 'product-availability-tracker.svg', w: 1698, h: 958, path: 'architecture/Azure-Basic-Template-serverless.svg', ref: '5251f6d43a89c267bbea0a816199a038ffc35c70', repo: 'ProductAvailabilityTracker',
+  // same as Static Website on Azure: the draw.io SVG's light-dark() light values are mostly black/white and its dark
+  // values are the coloured ones GitHub shows in dark mode; the site file is baked from the kept original by
+  // scripts/fix-azure-diagram.mjs.
+  diagram: { kind: 'img', svgFile: 'product-availability-tracker.svg', svgNote: 'shown with its dark-mode colours', w: 1698, h: 958, path: 'architecture/Azure-Basic-Template-serverless.svg', ref: '5251f6d43a89c267bbea0a816199a038ffc35c70', repo: 'ProductAvailabilityTracker',
     alt: 'Azure architecture inside a subscription and resource group. Users sign in to a Static Web App through Entra ID, which returns a JWT token. The frontend makes REST API calls to products_api, an Azure Function on an App Service Plan, which reads and writes Cosmos DB. The availability_checker function reads product data from Cosmos DB, sends logs to Application Insights and calls Azure Communication Service, which sends email to users.' }
 },
 {

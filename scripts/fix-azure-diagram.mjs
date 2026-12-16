@@ -1,16 +1,34 @@
-// Post-processing for the Static Website on Azure diagram.
-// Source of truth: assets/img/diagrams/src/static-website-azure.original.svg (the repo's images/az-static-web-animated.svg, byte for byte).
-// Writes assets/img/diagrams/static-website-azure.svg with every light-dark(A, B) replaced by B (the dark-scheme value,
-// which is where the coloured borders and arrows are) and "color-scheme: light dark" removed, so the <img> shows the
+// Post-processing for the repo draw.io diagrams that use CSS light-dark(A, B).
+// In these files the light-scheme value A is mostly black/white and the dark-scheme value B holds the colours
+// (blue borders, coloured arrows, tinted fills) that GitHub shows when the viewer is in dark mode.
+// For each diagram, the original is kept byte for byte in assets/img/diagrams/src/, and the site file is regenerated
+// with every rendered light-dark(A, B) replaced by B and "color-scheme: light dark" removed, so the <img> shows the
 // coloured version in every browser colour scheme and both site themes. Animations and embedded images are kept.
-// Called by scripts/build-projects.mjs, so re-copying the original never undoes the fix.
+// Called by scripts/build-projects.mjs, so re-copying an original never undoes the fix.
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { processSvg } from './svg-light-dark.mjs';
 
-const src = new URL('../assets/img/diagrams/src/static-website-azure.original.svg', import.meta.url);
-const dst = new URL('../assets/img/diagrams/static-website-azure.svg', import.meta.url);
-if (!existsSync(src)) throw new Error('missing ' + src.pathname);
-const out = processSvg(readFileSync(src, 'utf8'), 'dark');
-if (/light-dark\(/.test(out)) throw new Error('light-dark( still present');
-const prev = existsSync(dst) ? readFileSync(dst, 'utf8') : null;
-if (prev !== out) { writeFileSync(dst, out); console.log('static-website-azure.svg regenerated (dark-scheme colours)'); }
+const diagrams = [
+  // Static-Web-App-Azure images/az-static-web-animated.svg
+  { src: 'static-website-azure.original.svg', dst: 'static-website-azure.svg' },
+  // ProductAvailabilityTracker architecture/Azure-Basic-Template-serverless.svg @ 5251f6d
+  { src: 'product-availability-tracker.original.svg', dst: 'product-availability-tracker.svg' },
+];
+
+// draw.io stores its editor source in a content="..." attribute on the root <svg>; that is not rendered,
+// so light-dark() left there does not matter. Count only what the browser draws.
+function renderedLightDark(svg) {
+  const m = svg.match(/<svg\b[^>]*>/);
+  const body = m ? svg.replace(m[0], m[0].replace(/\scontent="[^"]*"/, '')) : svg;
+  return (body.match(/light-dark\(/g) || []).length;
+}
+
+for (const d of diagrams) {
+  const src = new URL('../assets/img/diagrams/src/' + d.src, import.meta.url);
+  const dst = new URL('../assets/img/diagrams/' + d.dst, import.meta.url);
+  if (!existsSync(src)) throw new Error('missing ' + src.pathname);
+  const out = processSvg(readFileSync(src, 'utf8'), 'dark');
+  if (renderedLightDark(out)) throw new Error('light-dark( still present in rendered markup of ' + d.dst);
+  const prev = existsSync(dst) ? readFileSync(dst, 'utf8') : null;
+  if (prev !== out) { writeFileSync(dst, out); console.log(d.dst + ' regenerated (dark-scheme colours)'); }
+}

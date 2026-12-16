@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { projects, diagrams } from './projects.mjs';
-import './fix-azure-diagram.mjs'; // regenerate the Azure static-website diagram with its coloured dark-scheme values
+import './fix-azure-diagram.mjs'; // regenerate the draw.io repo diagrams with their coloured dark-scheme values
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
