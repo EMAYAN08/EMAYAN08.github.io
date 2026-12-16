@@ -205,7 +205,8 @@ export const projects = [
   points: ['Root module calling reusable child modules', 'ALB listener on port 80, target group on port 8080 with round robin', 'Target tracking scaling on average CPU utilization', 'Separate security groups for the load balancer and the instances', 'IAM role and instance profile for CloudWatch Logs', 'Health checks on the target group'],
   stack: [['Terraform','terraform'],['AWS','aws']],
   links: [['code', gh('terraform-aws-deployALBWithASG')]],
-  diagram: { kind: 'img', file: 'alb-asg-terraform', path: 'images/HighLevelWorkFlow.gif', repo: 'terraform-aws-deployALBWithASG', still: true,
+  // ALB with Auto Scaling on AWS now uses a redesigned animated SVG diagram (assets/img/diagrams/alb-asg-terraform.svg, committed directly).
+  diagram: { kind: 'img', svgFile: 'alb-asg-terraform.svg', capText: 'Architecture diagram (animated)', w: 1800, h: 1778, path: 'images/HighLevelWorkFlow.gif', repo: 'terraform-aws-deployALBWithASG',
     alt: 'AWS architecture: users reach a domain through Route 53 and an internet gateway into a VPC; an Application Load Balancer in the public subnets, protected by a security group, distributes traffic with round robin to EC2 instances in an Auto Scaling group across private subnets, each behind a security group.' }
 },
 {
