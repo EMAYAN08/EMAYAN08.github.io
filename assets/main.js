@@ -145,26 +145,43 @@
     two.addEventListener ? two.addEventListener('change', onSize) : two.addListener(onSize);
   })();
 
-  // dot heatmap
-  var heat = document.getElementById('heat');
-  if (!heat) return;
-  fetch('assets/contrib.json').then(function (r) { return r.json(); }).then(function (d) {
-    var days = d.days;
-    if (window.matchMedia('(max-width: 640px)').matches && days.length > 182) days = days.slice(-182);
-    var vals = days.map(function (x) { return x[1]; }).filter(Boolean).sort(function (a, b) { return a - b; });
-    var q = function (p) { return vals.length ? vals[Math.min(vals.length - 1, Math.floor(p * vals.length))] : 1; };
-    var t1 = q(.25), t2 = q(.5), t3 = q(.8);
-    var first = new Date(days[0][0] + 'T00:00:00').getDay();
-    heat.style.setProperty('--weeks', Math.ceil((first + days.length) / 7));
-    var f = document.createDocumentFragment();
-    for (var p = 0; p < first; p++) { var s = document.createElement('i'); s.style.visibility = 'hidden'; f.appendChild(s); }
-    days.forEach(function (x) {
-      var c = document.createElement('i'), v = x[1];
-      c.dataset.l = v === 0 ? 0 : v <= t1 ? 1 : v <= t2 ? 2 : v <= t3 ? 3 : 4;
-      c.title = v + ' on ' + x[0];
-      f.appendChild(c);
+  // GitHub contribution chart: tooltip on hover/focus, arrow-key navigation (roving tabindex)
+  var grid = document.getElementById('ghc-grid');
+  var tip = document.getElementById('ghc-tip');
+  var box = document.getElementById('ghc');
+  if (!grid || !tip || !box) return;
+  var cells = Array.prototype.slice.call(grid.children);
+  function show(c) {
+    tip.textContent = c.getAttribute('aria-label');
+    tip.hidden = false;
+    var br = box.getBoundingClientRect(), cr = c.getBoundingClientRect();
+    var x = cr.left - br.left + cr.width / 2;
+    var half = tip.offsetWidth / 2;
+    x = Math.max(half, Math.min(br.width - half, x));
+    tip.style.left = x + 'px';
+    tip.style.top = (cr.top - br.top) + 'px';
+    c.setAttribute('aria-describedby', 'ghc-tip');
+  }
+  function hide(c) { tip.hidden = true; if (c) c.removeAttribute('aria-describedby'); }
+  cells.forEach(function (c, i) {
+    c.addEventListener('mouseenter', function () { show(c); });
+    c.addEventListener('focus', function () {
+      cells.forEach(function (o) { o.tabIndex = o === c ? 0 : -1; });
+      show(c);
+      c.scrollIntoView({ block: 'nearest', inline: 'nearest' });
     });
-    heat.appendChild(f);
-    var cap = document.getElementById('gh-total'); if (cap) cap.textContent = d.total;
-  }).catch(function () { heat.hidden = true; });
+    c.addEventListener('mouseleave', function () { if (document.activeElement !== c) hide(c); });
+    c.addEventListener('blur', function () { hide(c); });
+  });
+  grid.addEventListener('keydown', function (e) {
+    var i = cells.indexOf(document.activeElement);
+    if (i < 0) return;
+    var n = { ArrowDown: i + 1, ArrowUp: i - 1, ArrowRight: i + 7, ArrowLeft: i - 7, Home: 0, End: cells.length - 1 }[e.key];
+    if (n === undefined) { if (e.key === 'Escape') hide(cells[i]); return; }
+    e.preventDefault();
+    if (n >= 0 && n < cells.length) cells[n].focus();
+  });
+  var sc = document.getElementById('ghc-scroll');
+  window.addEventListener('resize', function () { if (!tip.hidden) hide(); });
+  if (sc) sc.addEventListener('scroll', function () { if (!tip.hidden) hide(); }, { passive: true });
 })();
