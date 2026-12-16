@@ -59,7 +59,7 @@ export const projects = [
   // same as Static Website on Azure: the draw.io SVG's light-dark() light values are mostly black/white and its dark
   // values are the coloured ones GitHub shows in dark mode; the site file is baked from the kept original by
   // scripts/fix-azure-diagram.mjs.
-  diagram: { kind: 'img', svgFile: 'product-availability-tracker.svg', svgNote: 'shown with its dark-mode colours', w: 1698, h: 958, path: 'architecture/Azure-Basic-Template-serverless.svg', ref: '5251f6d43a89c267bbea0a816199a038ffc35c70', repo: 'ProductAvailabilityTracker',
+  diagram: { kind: 'img', svgFile: 'product-availability-tracker.svg', svgNote: 'shown with its dark-mode colours', capText: 'Architecture diagram (animated)', w: 1870, h: 1020, path: 'architecture/Azure-Basic-Template-serverless.svg', ref: '5251f6d43a89c267bbea0a816199a038ffc35c70', repo: 'ProductAvailabilityTracker',
     alt: 'Azure architecture inside a subscription and resource group. Users sign in to a Static Web App through Entra ID, which returns a JWT token. The frontend makes REST API calls to products_api, an Azure Function on an App Service Plan, which reads and writes Cosmos DB. The availability_checker function reads product data from Cosmos DB, sends logs to Application Insights and calls Azure Communication Service, which sends email to users.' }
 },
 {

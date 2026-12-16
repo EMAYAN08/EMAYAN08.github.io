@@ -11,8 +11,8 @@ import { processSvg } from './svg-light-dark.mjs';
 const diagrams = [
   // Static-Web-App-Azure images/az-static-web-animated.svg
   { src: 'static-website-azure.original.svg', dst: 'static-website-azure.svg' },
-  // ProductAvailabilityTracker architecture/Azure-Basic-Template-serverless.svg @ 5251f6d
-  { src: 'product-availability-tracker.original.svg', dst: 'product-availability-tracker.svg' },
+  // Product Availability Tracker now uses a redesigned diagram (assets/img/diagrams/product-availability-tracker.svg,
+  // committed directly), so it is no longer regenerated from src/product-availability-tracker.original.svg.
 ];
 
 // draw.io stores its editor source in a content="..." attribute on the root <svg>; that is not rendered,

@@ -143,7 +143,7 @@ function figure(p) {
     return '<figure class="diagram">\n' +
       '          <section class="diagram__box diagram__box--img diagram__box--svg" tabindex="0" aria-label="' + esc(p.name) + ' architecture diagram"><img src="../../assets/img/diagrams/' + d.svgFile + '" width="' + d.w + '" height="' + d.h + '" fetchpriority="high" alt="' + esc(d.alt) + '"></section>\n' +
       '          <p class="diagram__hint" aria-hidden="true">Swipe sideways to see the whole diagram.</p>\n' +
-      '          <figcaption class="diagram__cap"><span class="diagram__src">From the repo</span> <code>' + esc(d.path) + '</code> in ' + esc(d.repo) + ', ' + (d.svgNote || 'shown as is') + ' (animated). <a href="' + blob0 + '" target="_blank" rel="noopener">View the original' + ext + newTab(p.name + ' original diagram on GitHub') + '</a></figcaption>\n' +
+      '          <figcaption class="diagram__cap">' + (d.capText ? esc(d.capText) : '<span class="diagram__src">From the repo</span> <code>' + esc(d.path) + '</code> in ' + esc(d.repo) + ', ' + (d.svgNote || 'shown as is') + ' (animated).') + ' <a href="' + blob0 + '" target="_blank" rel="noopener">View the original' + ext + newTab(p.name + ' original diagram on GitHub') + '</a></figcaption>\n' +
       '        </figure>';
   }
   const [s1, s2] = sizes[d.file];
