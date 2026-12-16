@@ -219,7 +219,8 @@ export const projects = [
   points: ['S3 bucket for state with versioning enabled', 'DynamoDB lock table keyed by <code>LockID</code>, pay-per-request', 'S3 backend with encryption and a state key per environment', 'Partial backend configuration filled in at init or from <code>backend.hcl</code>'],
   stack: [['Terraform','terraform'],['AWS','aws'],['DynamoDB','dynamodb']],
   links: [['code', gh('Terraform-remote-backend')]],
-  diagram: { kind: 'img', file: 'terraform-remote-backend', path: 'Architecture/Architecture.gif', repo: 'Terraform-remote-backend', still: true,
+  // Terraform Remote State now uses a redesigned animated SVG diagram (assets/img/diagrams/terraform-remote-backend.svg, committed directly).
+  diagram: { kind: 'img', svgFile: 'terraform-remote-backend.svg', capText: 'Architecture diagram (animated)', w: 1840, h: 1258, path: 'Architecture/Architecture.gif', repo: 'Terraform-remote-backend',
     alt: 'Remote state diagram: a developer or CI/CD tool runs Terraform commands; Terraform acquires a lock in a DynamoDB table, reads the state file from an S3 bucket that is encrypted and versioned, provisions or updates resources on AWS, updates the state file and releases the lock; locking prevents conflicts and race conditions when multiple users run the same configuration.' }
 },
 ];
