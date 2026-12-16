@@ -162,7 +162,64 @@ export const projects = [
   links: [['code', gh('MyCampus')]],
   diagram: { kind: 'svg', id: 'mycampus' },
   caption: 'Drawn from the code: <code>app/src/main/java/</code> and <code>app/build.gradle</code>. The repo has screenshots but no architecture diagram.'
-}
+},
+{
+  slug: 'springboot-jenkins-kubernetes', name: 'Spring Boot CI/CD with Jenkins', mark: 'JK', status: 'CI/CD', tag: 'Jenkins · Kubernetes',
+  card: 'A Jenkins pipeline that builds a Spring Boot app with Maven, scans it with SonarQube, pushes a Docker image and updates the Kubernetes manifest for Argo CD.',
+  stackLine: 'Jenkins · Maven · Argo CD',
+  overview: [
+    'A CI/CD pipeline for a Java Spring Boot web app. Jenkins runs it in a Maven Docker agent that mounts the host\u2019s Docker socket, so the same build can create container images.',
+    'The Jenkinsfile checks out the code, runs <code>mvn clean package</code>, sends the code to SonarQube for static analysis with a stored token, builds a Docker image tagged with the build number and pushes it to Docker Hub. The last stage replaces the image tag in the Kubernetes deployment manifest and commits it back to Git, where Argo CD picks it up and deploys it to the cluster. The manifests define a Deployment with 2 replicas and a NodePort Service that maps port 80 to the container\u2019s 8080.'
+  ],
+  points: ['Maven build and package with <code>mvn clean package</code>', 'SonarQube analysis using a Jenkins credential', 'Docker image tagged with the Jenkins build number and pushed to Docker Hub', 'Image tag written into <code>deployment.yml</code> and committed to Git', 'Deployment with 2 replicas, exposed by a NodePort Service'],
+  stack: [['Java','openjdk'],['Spring Boot','springboot'],['Maven',null],['Jenkins','jenkins'],['SonarQube',null],['Docker','docker'],['Kubernetes','kubernetes'],['Argo CD','argo']],
+  links: [['code', gh('SpringBoot-Jenkins-Kubernetes-Deployment')]],
+  diagram: { kind: 'img', file: 'springboot-jenkins-k8s', path: 'images/Architecture.png', repo: 'SpringBoot-Jenkins-Kubernetes-Deployment',
+    alt: 'CI/CD diagram: a GitHub webhook starts a Jenkins CI job; Maven packages the Spring Boot app, SonarQube runs a quality check, tests run, the image is pushed to Docker Hub, and a shell script in the Jenkinsfile updates the image tag in the Kubernetes deployment manifest; in the CD workflow Argo CD pulls the manifest and deploys to the Kubernetes cluster on EKS.' }
+},
+{
+  slug: 'ha-aws-terraform-jenkins', name: 'High-Availability AWS with Terraform', mark: 'HA', status: 'Infrastructure as code', tag: 'AWS · Jenkins',
+  card: 'Terraform for a VPC with an Application Load Balancer and an Auto Scaling group across two Availability Zones, deployed or destroyed by a Jenkins pipeline.',
+  stackLine: 'Terraform · AWS · Jenkins',
+  overview: [
+    'Terraform configuration for a highly available web tier on AWS. A VPC (<code>10.0.0.0/16</code>) has two public subnets in <code>us-east-1a</code> and <code>us-east-1b</code>, an internet gateway and a public route table.',
+    'An internet-facing Application Load Balancer listens on port 80 and forwards to a target group. An Auto Scaling group (1 to 4 instances, 2 desired) spans both subnets and launches <code>t2.micro</code> instances from a launch template whose user data installs Apache and serves a Hello World page. The load balancer\u2019s security group accepts HTTP from the internet, and the instances accept port 80 only from the load balancer\u2019s security group. Terraform state is stored in an S3 backend.',
+    'A Jenkins pipeline checks out the repo and, depending on a Deploy or Destroy parameter, runs <code>terraform init</code>, <code>plan</code> and <code>apply</code>, or <code>terraform destroy</code>, using AWS credentials stored in Jenkins.'
+  ],
+  points: ['VPC with two public subnets in different Availability Zones', 'Application Load Balancer with an HTTP listener and target group health checks', 'Auto Scaling group from 1 to 4 instances, 2 desired', 'Instance security group allows port 80 only from the load balancer', 'Jenkins pipeline with Deploy and Destroy options', 'Remote state in an S3 backend'],
+  stack: [['Terraform','terraform'],['AWS','aws'],['Jenkins','jenkins']],
+  links: [['code', gh('HighAvailability_AWS_Terraform_Jenkins')]],
+  diagram: { kind: 'img', file: 'ha-aws-terraform-jenkins', path: 'Architecture/ArchitectureHA.jpg', repo: 'HighAvailability_AWS_Terraform_Jenkins',
+    alt: 'Workflow diagram: developers write Terraform configuration files as infrastructure as code, commit them to a Git repository, a webhook triggers Jenkins, Jenkins deploys the resources on AWS, and the application is accessible on the web.' }
+},
+{
+  slug: 'alb-asg-terraform', name: 'ALB with Auto Scaling on AWS', mark: 'AS', status: 'Infrastructure as code', tag: 'Terraform · AWS',
+  card: 'Reusable Terraform modules for an Application Load Balancer and an Auto Scaling group with target-tracking CPU scaling, security groups and an IAM instance profile.',
+  stackLine: 'Terraform modules · AWS',
+  overview: [
+    'A modular Terraform setup that deploys an Application Load Balancer in front of an Auto Scaling group. The root module in <code>apps/alb-asg</code> calls child modules for the load balancer, the Auto Scaling group, security groups and an IAM policy, with values for dev in <code>vars/dev/alb-asg.tfvars</code>.',
+    'The load balancer listens on port 80 and forwards to a target group on port 8080 that uses round robin and health checks on <code>/</code>. The Auto Scaling group is attached to that target group and scales on a target of 50% average CPU. Its launch template sets the AMI, instance type, key pair, a public IP and user data, and attaches an instance profile whose role can write CloudWatch Logs. The load balancer\u2019s security group allows port 80 from anywhere; the instance security group allows port 8080 only from the load balancer\u2019s security group, plus SSH.'
+  ],
+  points: ['Root module calling reusable child modules', 'ALB listener on port 80, target group on port 8080 with round robin', 'Target tracking scaling on average CPU utilization', 'Separate security groups for the load balancer and the instances', 'IAM role and instance profile for CloudWatch Logs', 'Health checks on the target group'],
+  stack: [['Terraform','terraform'],['AWS','aws']],
+  links: [['code', gh('terraform-aws-deployALBWithASG')]],
+  diagram: { kind: 'img', file: 'alb-asg-terraform', path: 'images/HighLevelWorkFlow.gif', repo: 'terraform-aws-deployALBWithASG', still: true,
+    alt: 'AWS architecture: users reach a domain through Route 53 and an internet gateway into a VPC; an Application Load Balancer in the public subnets, protected by a security group, distributes traffic with round robin to EC2 instances in an Auto Scaling group across private subnets, each behind a security group.' }
+},
+{
+  slug: 'terraform-remote-backend', name: 'Terraform Remote State', mark: 'RS', status: 'Infrastructure as code', tag: 'Terraform · AWS',
+  card: 'Storing Terraform state remotely in an S3 bucket with versioning, and locking it with a DynamoDB table, built up step by step.',
+  stackLine: 'Terraform · S3 · DynamoDB',
+  overview: [
+    'A step-by-step setup for Terraform remote state on AWS, in six small configurations.',
+    '<code>01-s3</code> creates the S3 bucket that holds the state and turns on versioning. <code>02-dynamodb</code> creates a DynamoDB table with <code>LockID</code> as its key for state locking. <code>03-ec2</code> creates a test EC2 instance with local state, <code>04-ec2-static-backend</code> moves that state to the S3 backend with encryption and the lock table, and <code>05</code> and <code>06</code> use a partial <code>backend "s3"</code> block whose settings are passed at <code>terraform init</code> or from a <code>backend.hcl</code> file.'
+  ],
+  points: ['S3 bucket for state with versioning enabled', 'DynamoDB lock table keyed by <code>LockID</code>, pay-per-request', 'S3 backend with encryption and a state key per environment', 'Partial backend configuration filled in at init or from <code>backend.hcl</code>'],
+  stack: [['Terraform','terraform'],['AWS','aws'],['DynamoDB','dynamodb']],
+  links: [['code', gh('Terraform-remote-backend')]],
+  diagram: { kind: 'img', file: 'terraform-remote-backend', path: 'Architecture/Architecture.gif', repo: 'Terraform-remote-backend', still: true,
+    alt: 'Remote state diagram: a developer or CI/CD tool runs Terraform commands; Terraform acquires a lock in a DynamoDB table, reads the state file from an S3 bucket that is encrypted and versioned, provisions or updates resources on AWS, updates the state file and releases the lock; locking prevents conflicts and race conditions when multiple users run the same configuration.' }
+},
 ];
 
 // Hand-placed diagram layouts (viewBox units). Every box maps to real code or config.
