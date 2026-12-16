@@ -73,7 +73,8 @@ export const projects = [
   points: ['A VNet with five subnets and three NSGs', 'Application Gateway v2 in front, an internal load balancer between tiers', 'MySQL Flexible Server with private VNet integration', 'Service principal auth through <code>ARM_*</code> environment variables', 'cloud-init templates for VM bootstrap'],
   stack: [['Terraform','terraform'],['Azure','az'],['MySQL','mysql']],
   links: [['code', gh('3Tier-WebApplication-Architecture-Azure')]],
-  diagram: { kind: 'img', file: 'azure-3-tier', path: 'ArchitectureDiagram.jpg', repo: '3Tier-WebApplication-Architecture-Azure',
+  // Azure 3-Tier now uses a redesigned animated SVG diagram (assets/img/diagrams/azure-3-tier.svg, committed directly).
+  diagram: { kind: 'img', svgFile: 'azure-3-tier.svg', capText: 'Architecture diagram (animated)', w: 1900, h: 1080, path: 'ArchitectureDiagram.jpg', repo: '3Tier-WebApplication-Architecture-Azure',
     alt: 'Azure resource group diagram: a virtual network with a bastion host subnet, an Application Gateway subnet, web and app subnets across two zones with VMs, an internal load balancer between the web and app tiers, and a data subnet with a private endpoint to MySQL Flexible Server; users enter through the Application Gateway and the admin through the bastion.' }
 },
 {
