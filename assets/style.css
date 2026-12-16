@@ -318,7 +318,9 @@ img { display: block; max-width: 100%; height: auto; }
   .xrow summary, .xrow__line { grid-template-columns: 3rem minmax(0, 1fr) auto; grid-template-areas: "logo title title" "logo org year"; column-gap: 0.875rem; row-gap: 0.125rem; align-items: center; padding: 0.75rem 0; }
   .xrow__logo { grid-area: logo; align-self: center; width: 3rem; height: 3rem; padding: 0.1875rem; }
   .xrow__r { grid-area: title; line-height: 1.35; text-wrap: pretty; }
-  .xrow__r a { padding: 0; }
+  /* invisible hit area of about 44px; layout unchanged */
+  .xrow__r a { position: relative; padding: 0; }
+  .xrow__r a::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 2.75rem; transform: translateY(-50%); }
   .xrow__o { grid-area: org; grid-column: auto; text-align: left; margin-top: 0; font-size: 0.7812rem; line-height: 1.4; }
   .xrow__y { grid-area: year; justify-self: end; align-self: center; }
   .xrow__pts { padding-left: 3.875rem; }
