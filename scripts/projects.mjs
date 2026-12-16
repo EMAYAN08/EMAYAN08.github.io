@@ -126,7 +126,10 @@ export const projects = [
   points: ['Infrastructure provisioned with the Azure CLI', 'Push-to-deploy pipeline in Azure DevOps', 'CDN cache purge on every deploy', 'Azure Storage as the CDN origin'],
   stack: [['Azure','az'],['Bash','gnubash'],['Azure DevOps','azuredevops']],
   links: [['code', gh('Static-Web-App-Azure')]],
-  diagram: { kind: 'img', svgFile: 'static-website-azure.svg', w: 1642, h: 1062, path: 'images/az-static-web-animated.svg', repo: 'Static-Web-App-Azure',
+  // the repo SVG colours its borders and arrows with light-dark(); its light values are black/white, its dark values are
+  // the coloured ones (blue, red, green) seen on GitHub in dark mode. The site file is a fixed copy with the dark values
+  // baked in (scripts/fix-azure-diagram.mjs), so it looks the same in both site themes.
+  diagram: { kind: 'img', svgFile: 'static-website-azure.svg', svgNote: 'shown with its dark-mode colours', w: 1642, h: 1062, path: 'images/az-static-web-animated.svg', repo: 'Static-Web-App-Azure',
     alt: 'Azure diagram: a bash script of Azure CLI commands provisions a resource group with Azure CDN and a storage account; a developer pushes code to GitHub, which triggers an Azure DevOps pipeline that pulls the repo and deploys the static files to storage; Azure CDN pulls from the storage origin and serves web content to users.' }
 },
 {

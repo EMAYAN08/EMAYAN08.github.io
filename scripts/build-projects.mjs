@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { projects, diagrams } from './projects.mjs';
+import './fix-azure-diagram.mjs'; // regenerate the Azure static-website diagram with its coloured dark-scheme values
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -111,11 +112,12 @@ function figure(p) {
   }
   const blob0 = 'https://github.com/EMAYAN08/' + d.repo + '/blob/' + (d.ref || 'HEAD') + '/' + d.path;
   if (d.svgFile) {
-    // the repo's own SVG, byte-for-byte, as an <img> so its CSS animation plays (no scripts or external resources in it)
+    // the repo's own SVG as an <img> so its CSS animation plays (no scripts or external resources in it).
+    // d.svgNote lets a diagram say how the file differs from the repo copy (default: byte-for-byte "shown as is").
     return '<figure class="diagram">\n' +
       '          <section class="diagram__box diagram__box--img diagram__box--svg" tabindex="0" aria-label="' + esc(p.name) + ' architecture diagram"><img src="../../assets/img/diagrams/' + d.svgFile + '" width="' + d.w + '" height="' + d.h + '" fetchpriority="high" alt="' + esc(d.alt) + '"></section>\n' +
       '          <p class="diagram__hint" aria-hidden="true">Swipe sideways to see the whole diagram.</p>\n' +
-      '          <figcaption class="diagram__cap"><span class="diagram__src">From the repo</span> <code>' + esc(d.path) + '</code> in ' + esc(d.repo) + ', shown as is (animated). <a href="' + blob0 + '" target="_blank" rel="noopener">View the original' + ext + newTab(p.name + ' original diagram on GitHub') + '</a></figcaption>\n' +
+      '          <figcaption class="diagram__cap"><span class="diagram__src">From the repo</span> <code>' + esc(d.path) + '</code> in ' + esc(d.repo) + ', ' + (d.svgNote || 'shown as is') + ' (animated). <a href="' + blob0 + '" target="_blank" rel="noopener">View the original' + ext + newTab(p.name + ' original diagram on GitHub') + '</a></figcaption>\n' +
       '        </figure>';
   }
   const [s1, s2] = sizes[d.file];
