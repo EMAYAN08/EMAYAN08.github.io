@@ -4,7 +4,7 @@ const gh = (r) => 'https://github.com/EMAYAN08/' + r;
 
 export const projects = [
 {
-  slug: 'techvisor', name: 'TechVisor', mark: 'TV', status: 'TestFlight beta', tag: 'Expo · Node',
+  slug: 'techvisor', name: 'TechVisor', mark: 'TV', status: 'TestFlight beta', tag: 'Expo · Node', tags: ['mobile', 'cloud'],
   card: 'Paste two product links from Canadian retailers and get specs, an AI summary and side-by-side trade-offs.',
   stackLine: 'Expo · Express · LLM',
   overview: [
@@ -18,7 +18,7 @@ export const projects = [
   caption: 'Drawn from the code: <code>mobile/</code>, <code>server/src/</code>, <code>scraper-service/</code> and <code>render.yaml</code>. The repo has no architecture diagram of its own.'
 },
 {
-  slug: 'trackhit', name: 'TrackHit', mark: 'TH', status: 'On the App Store', tag: 'Local-first',
+  slug: 'trackhit', name: 'TrackHit', mark: 'TH', status: 'On the App Store', tag: 'Local-first', tags: ['mobile'],
   card: 'A private workout logger. Routines, sets, rest timers and progress stay on your phone. No account, no ads.',
   stackLine: 'Expo · React Native · Swift',
   overview: [
@@ -32,7 +32,7 @@ export const projects = [
   caption: 'Drawn from the code: <code>frontend/src/</code>, <code>frontend/modules/</code> and <code>frontend/targets/widget/</code>. The repo\u2019s <code>backend/</code> folder is an older REST API that the 1.0 app doesn\u2019t call, so it isn\u2019t shown.'
 },
 {
-  slug: 'clusterscan', name: 'ClusterScan', mark: 'CS', status: 'Kubernetes operator', tag: 'Go',
+  slug: 'clusterscan', name: 'ClusterScan', mark: 'CS', status: 'Kubernetes operator', tag: 'Go', tags: ['devops', 'kubernetes'],
   card: 'A ClusterScan CRD and controller that runs cluster-wide security and compliance scans as Jobs or CronJobs.',
   stackLine: 'Go · controller-runtime',
   overview: [
@@ -46,7 +46,7 @@ export const projects = [
     alt: 'Workflow diagram: users create or update a ClusterScan custom resource with kubectl; the API server validates it against the CRD; the ClusterScan controller, granted permissions by RBAC, watches for changes and runs reconcile logic that fetches the ClusterScan, finds the job type, creates or updates Jobs and updates status; the result is either a CronJob on a schedule or a one-time Job, each running a Pod, and the ClusterScan status is updated.' }
 },
 {
-  slug: 'product-availability-tracker', name: 'Product Availability Tracker', mark: 'PA', status: 'Serverless', tag: 'Azure · Python',
+  slug: 'product-availability-tracker', name: 'Product Availability Tracker', mark: 'PA', status: 'Serverless', tag: 'Azure · Python', tags: ['cloud', 'azure', 'web'],
   card: 'Azure Functions, Cosmos DB and Entra ID: add a product URL and your size, get an email when it\u2019s back.',
   stackLine: 'React · Azure Functions · Cosmos DB',
   overview: [
@@ -63,7 +63,7 @@ export const projects = [
     alt: 'Azure architecture inside a subscription and resource group. Users sign in to a Static Web App through Entra ID, which returns a JWT token. The frontend makes REST API calls to products_api, an Azure Function on an App Service Plan, which reads and writes Cosmos DB. The availability_checker function reads product data from Cosmos DB, sends logs to Application Insights and calls Azure Communication Service, which sends email to users.' }
 },
 {
-  slug: 'azure-3-tier', name: 'Azure 3-Tier Architecture', mark: '3T', status: 'Infrastructure as code', tag: 'Terraform · Azure',
+  slug: 'azure-3-tier', name: 'Azure 3-Tier Architecture', mark: '3T', status: 'Infrastructure as code', tag: 'Terraform · Azure', tags: ['cloud', 'azure', 'iac'],
   card: 'Terraform for private web and app tiers behind Application Gateway, a bastion host and MySQL Flexible Server.',
   stackLine: 'Terraform · Azure · MySQL',
   overview: [
@@ -77,7 +77,7 @@ export const projects = [
     alt: 'Azure resource group diagram: a virtual network with a bastion host subnet, an Application Gateway subnet, web and app subnets across two zones with VMs, an internal load balancer between the web and app tiers, and a data subnet with a private endpoint to MySQL Flexible Server; users enter through the Application Gateway and the admin through the bastion.' }
 },
 {
-  slug: 'trivia-titans', name: 'Trivia Titans', mark: 'TT', status: 'Team project', tag: 'AWS · GCP',
+  slug: 'trivia-titans', name: 'Trivia Titans', mark: 'TT', status: 'Team project', tag: 'AWS · GCP', tags: ['cloud', 'aws', 'gcp', 'web'],
   card: 'A real-time team trivia game split across AWS and Google Cloud, with Lambda and DynamoDB on one side and Cloud Functions and Firestore on the other.',
   stackLine: 'React · AWS · Google Cloud',
   overview: [
@@ -91,7 +91,7 @@ export const projects = [
     alt: 'Final architecture of Trivia Titans: a React front end connected to feature modules for authentication, profiles, teams, lobby, in-game experience, leaderboards, notifications, chatbot and admin, each mapped to the AWS and Google Cloud services it uses, such as Firebase, Lambda, DynamoDB, SQS, SNS, Lex, Comprehend, Cloud Functions, Firestore and BigQuery.' }
 },
 {
-  slug: 'pizzaman', name: 'PizzaMan on AWS', mark: 'PM', status: 'Cloud architecture', tag: 'AWS',
+  slug: 'pizzaman', name: 'PizzaMan on AWS', mark: 'PM', status: 'Cloud architecture', tag: 'AWS', tags: ['cloud', 'aws', 'web', 'cicd'],
   card: 'A React pizza-ordering app architected on AWS, from CloudFront and WAF at the edge to Lambda, DynamoDB and Cognito, shipped with CodePipeline.',
   stackLine: 'React · Redux · AWS',
   overview: [
@@ -105,7 +105,7 @@ export const projects = [
     alt: 'AWS architecture: a developer commits to CodeCommit, CodeBuild and CodePipeline build the static site into S3; client users reach the site through Route 53, CloudFront, ACM and WAF; Lambda functions and Application Load Balancers run in two availability zones inside a VPC; DynamoDB stores data and Cognito validates JWTs.' }
 },
 {
-  slug: 'bstore', name: 'BStore', mark: 'BS', status: 'Mobile · serverless', tag: 'React Native · AWS',
+  slug: 'bstore', name: 'BStore', mark: 'BS', status: 'Mobile · serverless', tag: 'React Native · AWS', tags: ['mobile', 'cloud', 'aws'],
   card: 'A beauty-products shopping app in React Native, backed by Cognito, API Gateway, Lambda, Step Functions, DynamoDB, S3 and SNS.',
   stackLine: 'React Native · Expo · AWS',
   overview: [
@@ -119,7 +119,7 @@ export const projects = [
     alt: 'AWS architecture: BStore mobile app users authenticate with Cognito, get images from an S3 bucket and product data from DynamoDB tables, and call an API Gateway REST API for cart and wishlist operations; a Step Functions state machine routes to Lambda functions that put, get and delete items; DynamoDB Streams trigger a notify function that publishes to an SNS topic, which sends emails.' }
 },
 {
-  slug: 'static-website-azure', name: 'Static Website on Azure', mark: 'SW', status: 'CI/CD', tag: 'Azure DevOps',
+  slug: 'static-website-azure', name: 'Static Website on Azure', mark: 'SW', status: 'CI/CD', tag: 'Azure DevOps', tags: ['cloud', 'azure', 'cicd', 'devops', 'web'],
   card: 'A static site on Azure Storage behind Azure CDN, deployed by an Azure DevOps pipeline that uploads the files and purges the CDN cache.',
   stackLine: 'Azure Storage · CDN · DevOps',
   overview: [
@@ -136,7 +136,7 @@ export const projects = [
     alt: 'Azure diagram: a bash script of Azure CLI commands provisions a resource group with Azure CDN and a storage account; a developer pushes code to GitHub, which triggers an Azure DevOps pipeline that pulls the repo and deploys the static files to storage; Azure CDN pulls from the storage origin and serves web content to users.' }
 },
 {
-  slug: 'fintrack', name: 'FinTrack', mark: 'FT', status: 'Full stack', tag: 'Spring Boot · React',
+  slug: 'fintrack', name: 'FinTrack', mark: 'FT', status: 'Full stack', tag: 'Spring Boot · React', tags: ['web'],
   card: 'A personal finance tracker: accounts, custom categories, incomes and expenses in charts, with a mock bank API feeding transactions.',
   stackLine: 'React · Spring Boot · MySQL',
   overview: [
@@ -150,7 +150,7 @@ export const projects = [
   caption: 'Drawn from the code: <code>frontend/src/</code>, <code>backend/src/main/java/</code> and <code>backend/pom.xml</code>. The repo has screenshots but no architecture diagram.'
 },
 {
-  slug: 'mycampus', name: 'MyCampus', mark: 'MC', status: 'Team project', tag: 'Android · Kotlin',
+  slug: 'mycampus', name: 'MyCampus', mark: 'MC', status: 'Team project', tag: 'Android · Kotlin', tags: ['mobile'],
   card: 'A campus safety app for students: SOS alerts, incident and accessibility reports, maps, bus times and weather.',
   stackLine: 'Kotlin · Room · Retrofit',
   overview: [
@@ -164,7 +164,7 @@ export const projects = [
   caption: 'Drawn from the code: <code>app/src/main/java/</code> and <code>app/build.gradle</code>. The repo has screenshots but no architecture diagram.'
 },
 {
-  slug: 'springboot-jenkins-kubernetes', name: 'Spring Boot CI/CD with Jenkins', mark: 'JK', status: 'CI/CD', tag: 'Jenkins · Kubernetes',
+  slug: 'springboot-jenkins-kubernetes', name: 'Spring Boot CI/CD with Jenkins', mark: 'JK', status: 'CI/CD', tag: 'Jenkins · Kubernetes', tags: ['cicd', 'devops', 'kubernetes'],
   card: 'A Jenkins pipeline that builds a Spring Boot app with Maven, scans it with SonarQube, pushes a Docker image and updates the Kubernetes manifest for Argo CD.',
   stackLine: 'Jenkins · Maven · Argo CD',
   overview: [
@@ -178,7 +178,7 @@ export const projects = [
     alt: 'CI/CD diagram: a GitHub webhook starts a Jenkins CI job; Maven packages the Spring Boot app, SonarQube runs a quality check, tests run, the image is pushed to Docker Hub, and a shell script in the Jenkinsfile updates the image tag in the Kubernetes deployment manifest; in the CD workflow Argo CD pulls the manifest and deploys to the Kubernetes cluster on EKS.' }
 },
 {
-  slug: 'ha-aws-terraform-jenkins', name: 'High-Availability AWS with Terraform', mark: 'HA', status: 'Infrastructure as code', tag: 'AWS · Jenkins',
+  slug: 'ha-aws-terraform-jenkins', name: 'High-Availability AWS with Terraform', mark: 'HA', status: 'Infrastructure as code', tag: 'AWS · Jenkins', tags: ['cloud', 'aws', 'iac', 'cicd', 'devops'],
   card: 'Terraform for a VPC with an Application Load Balancer and an Auto Scaling group across two Availability Zones, deployed or destroyed by a Jenkins pipeline.',
   stackLine: 'Terraform · AWS · Jenkins',
   overview: [
@@ -193,7 +193,7 @@ export const projects = [
     alt: 'Workflow diagram: developers write Terraform configuration files as infrastructure as code, commit them to a Git repository, a webhook triggers Jenkins, Jenkins deploys the resources on AWS, and the application is accessible on the web.' }
 },
 {
-  slug: 'alb-asg-terraform', name: 'ALB with Auto Scaling on AWS', mark: 'AS', status: 'Infrastructure as code', tag: 'Terraform · AWS',
+  slug: 'alb-asg-terraform', name: 'ALB with Auto Scaling on AWS', mark: 'AS', status: 'Infrastructure as code', tag: 'Terraform · AWS', tags: ['cloud', 'aws', 'iac'],
   card: 'Reusable Terraform modules for an Application Load Balancer and an Auto Scaling group with target-tracking CPU scaling, security groups and an IAM instance profile.',
   stackLine: 'Terraform modules · AWS',
   overview: [
@@ -207,7 +207,7 @@ export const projects = [
     alt: 'AWS architecture: users reach a domain through Route 53 and an internet gateway into a VPC; an Application Load Balancer in the public subnets, protected by a security group, distributes traffic with round robin to EC2 instances in an Auto Scaling group across private subnets, each behind a security group.' }
 },
 {
-  slug: 'terraform-remote-backend', name: 'Terraform Remote State', mark: 'RS', status: 'Infrastructure as code', tag: 'Terraform · AWS',
+  slug: 'terraform-remote-backend', name: 'Terraform Remote State', mark: 'RS', status: 'Infrastructure as code', tag: 'Terraform · AWS', tags: ['cloud', 'aws', 'iac'],
   card: 'Storing Terraform state remotely in an S3 bucket with versioning, and locking it with a DynamoDB table, built up step by step.',
   stackLine: 'Terraform · S3 · DynamoDB',
   overview: [
@@ -329,3 +329,10 @@ fintrack: { w: 960, h: 520, title: 'FinTrack architecture',
     {p:[[710,420],[785,420]], l:'JDBC', lx:748, ly:410}
   ] }
 };
+
+// Filter pills under the Projects heading on the home page, in display order. A pill is only rendered
+// when at least one project lists its id in tags.
+export const filterTags = [
+  ['cloud', 'Cloud'], ['aws', 'AWS'], ['azure', 'Azure'], ['gcp', 'GCP'], ['cicd', 'CI/CD'],
+  ['devops', 'DevOps'], ['iac', 'IaC / Terraform'], ['kubernetes', 'Kubernetes'], ['mobile', 'Mobile'], ['web', 'Web'],
+];

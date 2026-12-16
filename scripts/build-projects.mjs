@@ -3,7 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { projects, diagrams } from './projects.mjs';
+import { projects, diagrams, filterTags } from './projects.mjs';
 import './fix-azure-diagram.mjs'; // regenerate the draw.io repo diagrams with their coloured dark-scheme values
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -31,19 +31,45 @@ function chipIcon(k) {
   return '<span class="si si-' + k + '" aria-hidden="true"></span>';
 }
 
+// filter pills: only tags used by at least one project; hidden without JS (every card is visible then)
+function filters() {
+  const used = filterTags.map(([id, label]) => [id, label, projects.filter(p => (p.tags || []).includes(id)).length]).filter(t => t[2] > 0);
+  const pill = (id, label, n, on) => '<li><button type="button" class="fpill" data-filter="' + id + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + esc(label) + '<span class="fpill__n" aria-hidden="true">' + n + '</span><span class="sr-only">, ' + n + ' project' + (n === 1 ? '' : 's') + '</span></button></li>';
+  return '        <div class="filters">\n          <ul class="filters__list" aria-label="Filter projects by tag">\n            ' +
+    [pill('all', 'All', projects.length, true)].concat(used.map(([id, label, n]) => pill(id, label, n, false))).join('\n            ') +
+    '\n          </ul>\n        </div>\n';
+}
+
 // ---------- home page cards ----------
+// Stack icons as overlapping circular badges (avatar-stack style). Home page paths are relative to the site root.
+function avatarIcon(k) {
+  return chipIcon(k).replace(/src="\.\.\/\.\.\/assets\//g, 'src="assets/').replace(/ loading="lazy"/g, '');
+}
+const AV_MAX = 5;
+function avatars(p) {
+  const st = p.stack || [];
+  const shown = st.length > AV_MAX + 1 ? st.slice(0, AV_MAX) : st;
+  const rest = st.slice(shown.length);
+  const items = shown.map(([name, k]) =>
+    '<li class="av" tabindex="0" data-tip="' + esc(name) + '"><span class="av__in" aria-hidden="true">' + avatarIcon(k) + '</span><span class="sr-only">' + esc(name) + '</span></li>');
+  if (rest.length) items.push('<li class="av av--more" tabindex="0" data-tip="' + esc(rest.map(r => r[0]).join(', ')) + '"><span class="av__in" aria-hidden="true">+' + rest.length + '</span><span class="sr-only">' + esc(rest.length + ' more: ' + rest.map(r => r[0]).join(', ')) + '</span></li>');
+  return '<ul class="avs" aria-label="Stack: ' + esc(st.map(r => r[0]).join(', ')) + '">' + items.join('') + '</ul>';
+}
 function card(p) {
-  return '          <li class="pcard">\n' +
+  const tags = (p.tags || []).join(' ');
+  return '          <li class="pcard" data-tags="' + esc(tags) + '">\n' +
     '            <div class="pcard__id"><span class="pcard__mark" aria-hidden="true">' + esc(p.mark) + '</span><h3 class="pcard__name"><a class="pcard__link" href="projects/' + p.slug + '/">' + esc(p.name) + '</a></h3></div>\n' +
     '            <p class="pcard__desc">' + esc(p.card) + '</p>\n' +
-    '            <p class="pcard__foot"><span class="pcard__stack">' + esc(p.stackLine) + '</span><span class="pcard__go" aria-hidden="true">→</span></p>\n' +
+    '            <div class="pcard__foot">' + avatars(p) + '<span class="pcard__go" aria-hidden="true">→</span></div>\n' +
     '          </li>';
 }
 const indexPath = path.join(root, 'index.html');
 let index = fs.readFileSync(indexPath, 'utf8');
 const start = '<!-- projects:start -->', end = '<!-- projects:end -->';
 if (!index.includes(start)) throw new Error('missing projects markers in index.html');
-const grid = start + '\n        <ul class="pgrid" id="pgrid" aria-label="Projects">\n' + projects.map(card).join('\n') + '\n        </ul>\n        ' + end;
+const grid = start + '\n' + filters() + '        <ul class="pgrid" id="pgrid" aria-label="Projects">\n' + projects.map(card).join('\n') + '\n        </ul>\n        ' + end;
+// unknown tag ids are a build error, so a typo cannot silently drop a project from a filter
+for (const p of projects) for (const t of p.tags || []) if (!filterTags.some(([id]) => id === t)) throw new Error(p.slug + ': unknown tag ' + t);
 index = index.replace(new RegExp(start + '[\\s\\S]*?' + end), grid);
 // no-JS fallback for the years-of-experience stat, using the same expSpan() as assets/main.js
 {

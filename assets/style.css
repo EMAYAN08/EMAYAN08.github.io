@@ -438,3 +438,84 @@ html, body, * { scrollbar-width: none; -ms-overflow-style: none; }
 
 /* light mode: slightly stronger logo-box border (dark mode keeps #d4d4d4) */
 :root:not([data-theme="dark"]) .xrow__logo { border-color: #bdbdbd; }
+
+/* project stack icons used on the home page cards (same rules as project.css) */
+.si-expo { --i: url("icons/expo.svg"); color: var(--fg); }
+[data-theme="dark"] .si-expo { color: var(--fg); }
+.si-express { --i: url("icons/express.svg"); color: var(--fg); }
+[data-theme="dark"] .si-express { color: var(--fg); }
+.si-kotlin { --i: url("icons/kotlin.svg"); color: #7f52ff; }
+[data-theme="dark"] .si-kotlin { color: #7f52ff; }
+.si-android { --i: url("icons/android.svg"); color: #1da058; }
+[data-theme="dark"] .si-android { color: #3ddc84; }
+.si-springboot { --i: url("icons/springboot.svg"); color: #5f9c37; }
+[data-theme="dark"] .si-springboot { color: #6db33f; }
+.si-springsecurity { --i: url("icons/springsecurity.svg"); color: #5f9c37; }
+[data-theme="dark"] .si-springsecurity { color: #6db33f; }
+.si-firebase { --i: url("icons/firebase.svg"); color: #dd2c00; }
+[data-theme="dark"] .si-firebase { color: #dd2c00; }
+.si-swift { --i: url("icons/swift.svg"); color: #f05138; }
+[data-theme="dark"] .si-swift { color: #f05138; }
+.si-fastapi { --i: url("icons/fastapi.svg"); color: #009688; }
+[data-theme="dark"] .si-fastapi { color: #009688; }
+.si-googlegemini { --i: url("icons/googlegemini.svg"); color: #8e75b2; }
+[data-theme="dark"] .si-googlegemini { color: #8e75b2; }
+.si-redux { --i: url("icons/redux.svg"); color: #764abc; }
+[data-theme="dark"] .si-redux { color: #764abc; }
+.si-mui { --i: url("icons/mui.svg"); color: #007fff; }
+[data-theme="dark"] .si-mui { color: #007fff; }
+.si-chartdotjs { --i: url("icons/chartdotjs.svg"); color: #ff4970; }
+[data-theme="dark"] .si-chartdotjs { color: #ff6384; }
+.si-render { --i: url("icons/render.svg"); color: var(--fg); }
+[data-theme="dark"] .si-render { color: var(--fg); }
+.si-githubpages { --i: url("icons/githubpages.svg"); color: var(--fg); }
+[data-theme="dark"] .si-githubpages { color: var(--fg); }
+.si-reactrouter { --i: url("icons/reactrouter.svg"); color: #ca4245; }
+[data-theme="dark"] .si-reactrouter { color: #ca4245; }
+
+/* ---- home Projects: stack avatar badges, filter pills, 4-per-page pagination ---- */
+.pcard__foot { min-height: 2.75rem; }
+.avs { display: flex; align-items: center; list-style: none; margin: 0; padding: 0; position: relative; z-index: 2; }
+.av { position: relative; display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; background: #fff; border: 1px solid #d4d4d4; box-shadow: 0 0 0 2px var(--card); margin-left: -.5rem; transition: transform .15s ease; }
+.av:first-child { margin-left: 0; }
+.av:hover, .av:focus-visible { z-index: 3; transform: translateY(-2px); }
+.av:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
+[data-theme="dark"] .av { border-color: #d4d4d4; }
+.av__in { display: grid; place-items: center; width: 100%; height: 100%; border-radius: 50%; overflow: hidden; }
+.av .si { width: 1rem; height: 1rem; }
+.av .si--aws { width: 1.375rem; }
+.av .si--docker { width: 1.25rem; }
+.av .si--googlemaps { width: .6875rem; }
+.av .si--cosmosdb, .av .si--entra, .av .si--azuredevops, .av .si--dynamodb { width: 1.0625rem; height: 1.0625rem; }
+/* badges are white in both themes, so always use the light-background logo variants */
+[data-theme="dark"] .av .si--aws-light, [data-theme="dark"] .av .si--gh-light { display: block; }
+[data-theme="dark"] .av .si--aws-dark, [data-theme="dark"] .av .si--gh-dark { display: none; }
+[data-theme="dark"] .av .si--openai { filter: none; }
+.av .si--plain { color: #9a9a9a; }
+.av--more .av__in { font: 400 .625rem/1 var(--mono); color: #3a3a3a; letter-spacing: 0; background: #f3f3f3; }
+.av[data-tip]::after { content: attr(data-tip); position: absolute; bottom: calc(100% + .5rem); left: 50%; transform: translate(-50%, .25rem); padding: .3125rem .5rem; border-radius: .375rem; background: var(--fg); color: var(--bg); font: 400 .6875rem/1.3 var(--mono); letter-spacing: .02em; text-transform: none; white-space: nowrap; max-width: 14rem; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .15s ease, transform .15s ease, visibility .15s; z-index: 5; }
+.av--more[data-tip]::after { white-space: normal; width: max-content; max-width: 12rem; text-align: center; }
+.av:hover::after, .av:focus-visible::after { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+
+.filters { display: none; }
+.js .filters { display: block; margin: 0 0 1.25rem; }
+.filters__list { display: flex; flex-wrap: wrap; gap: .4375rem; list-style: none; margin: 0; padding: 0; }
+.fpill { display: inline-flex; align-items: center; gap: .4375rem; min-height: 2.25rem; padding: 0 .8125rem; border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--muted); font: 400 .7188rem/1 var(--mono); letter-spacing: .04em; cursor: pointer; transition: color .15s, border-color .15s, background-color .15s; }
+.fpill:hover { color: var(--fg); border-color: var(--deco); }
+.fpill[aria-pressed="true"] { background: var(--fg); border-color: var(--fg); color: var(--bg); }
+.fpill:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
+.fpill__n { font-size: .625rem; color: var(--soft); }
+.fpill[aria-pressed="true"] .fpill__n { color: inherit; opacity: .8; }
+@media (max-width: 625px) {
+  .js .filters { margin-left: calc(-1 * clamp(1rem, 5vw, 2.5rem)); margin-right: calc(-1 * clamp(1rem, 5vw, 2.5rem)); }
+  .filters__list { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding: .25rem clamp(1rem, 5vw, 2.5rem); scroll-padding-inline: clamp(1rem, 5vw, 2.5rem); -webkit-overflow-scrolling: touch; }
+  .filters__list::-webkit-scrollbar { display: none; }
+  .fpill { flex: none; min-height: 2.5rem; }
+}
+
+.pager button { min-width: 2.75rem; height: 2.75rem; border-radius: .625rem; }
+.js .pgrid:not([data-ready]) > li:nth-child(n+5) { display: none; }
+.pgrid { scroll-margin-top: 5rem; }
+@keyframes pgrid-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+.pgrid.pgrid--anim > li:not([hidden]) { animation: pgrid-in .22s ease both; }
+@media (prefers-reduced-motion: reduce) { .pgrid.pgrid--anim > li:not([hidden]) { animation: none; } .av, .av[data-tip]::after { transition: none; } }
