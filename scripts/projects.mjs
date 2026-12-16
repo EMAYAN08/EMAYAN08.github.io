@@ -12,7 +12,7 @@ export const projects = [
     'The app is Expo (React Native) with Zustand for state. A Node and Express API, packaged with Docker and deployed on Render, does the heavy lifting: a scrape pipeline that tries Best Buy\u2019s product API, then the page HTML, then Jina Reader, then an optional Python scraper, followed by spec enrichment and an OpenAI or Gemini summary.'
   ],
   points: ['Compare by URL, barcode or QR code', 'A fallback scraping chain, so one blocked source doesn\u2019t break a comparison', 'OpenAI or Gemini, switched with one environment variable', 'Export a comparison as a PDF', 'Unit, integration and end-to-end tests with Vitest'],
-  stack: [['Expo','expo'],['React Native','react'],['TypeScript','typescript'],['Node.js','nodedotjs'],['Express','express'],['Python','python'],['FastAPI','fastapi'],['Docker','docker'],['Render','render'],['Gemini','googlegemini'],['OpenAI',null]],
+  stack: [['Expo','expo'],['React Native','react'],['TypeScript','typescript'],['Node.js','nodedotjs'],['Express','express'],['Python','python'],['FastAPI','fastapi'],['Docker','docker'],['Render','render'],['Gemini','googlegemini'],['OpenAI','openai']],
   links: [['code', gh('techwiser')], ['site', 'https://emayan08.github.io/techwiser/']],
   diagram: { kind: 'svg', id: 'techvisor' },
   caption: 'Drawn from the code: <code>mobile/</code>, <code>server/src/</code>, <code>scraper-service/</code> and <code>render.yaml</code>. The repo has no architecture diagram of its own.'
@@ -54,7 +54,7 @@ export const projects = [
     'A React front end on Azure Static Web Apps signs users in with Entra ID (MSAL). Python Azure Functions expose a CRUD API that checks the JWT on every request and stores products in Cosmos DB. A timer-triggered function scrapes each page with BeautifulSoup and sends the email through Azure Communication Services.'
   ],
   points: ['Entra ID sign-in, with the JWT checked on every API call', 'CRUD API on Azure Functions (Python)', 'Timer-triggered availability checks', 'Email alerts through Azure Communication Services', 'A step-by-step Azure Portal guide in <code>docs/</code>'],
-  stack: [['React','react'],['Python','python'],['Azure Functions','az'],['Cosmos DB',null],['Entra ID',null]],
+  stack: [['React','react'],['Python','python'],['Azure Functions','az'],['Cosmos DB','cosmosdb'],['Entra ID','entra']],
   links: [['code', gh('ProductAvailabilityTracker')]],
   diagram: { kind: 'img', svgFile: 'product-availability-tracker.svg', w: 1698, h: 958, path: 'architecture/Azure-Basic-Template-serverless.svg', ref: '5251f6d43a89c267bbea0a816199a038ffc35c70', repo: 'ProductAvailabilityTracker',
     alt: 'Azure architecture inside a subscription and resource group. Users sign in to a Static Web App through Entra ID, which returns a JWT token. The frontend makes REST API calls to products_api, an Azure Function on an App Service Plan, which reads and writes Cosmos DB. The availability_checker function reads product data from Cosmos DB, sends logs to Application Insights and calls Azure Communication Service, which sends email to users.' }
@@ -124,7 +124,7 @@ export const projects = [
     'An Azure CLI bash script provisions the infrastructure. Every push to GitHub triggers an Azure DevOps pipeline that uploads the site to an Azure Storage account and purges the CDN cache, and Azure CDN serves the latest files to visitors.'
   ],
   points: ['Infrastructure provisioned with the Azure CLI', 'Push-to-deploy pipeline in Azure DevOps', 'CDN cache purge on every deploy', 'Azure Storage as the CDN origin'],
-  stack: [['Azure','az'],['Bash','gnubash'],['Azure DevOps',null]],
+  stack: [['Azure','az'],['Bash','gnubash'],['Azure DevOps','azuredevops']],
   links: [['code', gh('Static-Web-App-Azure')]],
   diagram: { kind: 'img', svgFile: 'static-website-azure.svg', w: 1642, h: 1062, path: 'images/az-static-web-animated.svg', repo: 'Static-Web-App-Azure',
     alt: 'Azure diagram: a bash script of Azure CLI commands provisions a resource group with Azure CDN and a storage account; a developer pushes code to GitHub, which triggers an Azure DevOps pipeline that pulls the repo and deploys the static files to storage; Azure CDN pulls from the storage origin and serves web content to users.' }
@@ -152,7 +152,7 @@ export const projects = [
     'It\u2019s written in Kotlin with activities and fragments. Room stores users, reports, requests and cached data on the device. Retrofit with OkHttp calls OpenWeatherMap for the weather and an AWS Lambda function URL for bus timings. The SOS screen uses SMS, phone and share intents, and maps use the Google Maps SDK with the fused location provider.'
   ],
   points: ['SOS with SMS, call and share', 'Incident and accessibility reports, with history', 'Google Maps and live location', 'Bus timings from an AWS Lambda endpoint', 'Weather from OpenWeatherMap, cached in Room'],
-  stack: [['Kotlin','kotlin'],['Android','android'],['Room',null],['Retrofit',null],['Google Maps',null]],
+  stack: [['Kotlin','kotlin'],['Android','android'],['Room',null],['Retrofit',null],['Google Maps','googlemaps']],
   links: [['code', gh('MyCampus')]],
   diagram: { kind: 'svg', id: 'mycampus' },
   caption: 'Drawn from the code: <code>app/src/main/java/</code> and <code>app/build.gradle</code>. The repo has screenshots but no architecture diagram.'

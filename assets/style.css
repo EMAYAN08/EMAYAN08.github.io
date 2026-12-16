@@ -206,6 +206,9 @@ img { display: block; max-width: 100%; height: auto; }
 .si--img { background: none; -webkit-mask: none; mask: none; object-fit: contain; }
 .si--aws { width: 1.3125rem; }
 .si--aws-dark { display: none; }
+.si--googlemaps { width: 0.625rem; }
+/* OpenAI's symbol is black: invert it to white in dark mode */
+[data-theme="dark"] .si--openai { filter: invert(1); }
 [data-theme="dark"] .si--aws-light { display: none; }
 [data-theme="dark"] .si--aws-dark { display: block; }
 /* neutral glyph for skills without an official Simple Icons logo: 2×2 dots */

@@ -15,9 +15,15 @@ const newTab = (what) => '<span class="sr-only"> ' + esc(what) + ' (opens in new
 
 function chipIcon(k) {
   if (!k) return '<span class="si si--plain" aria-hidden="true"></span>';
-  if (k === 'aws') return '<span class="si si--none si--aws" aria-hidden="true"></span>';
-  if (k === 'az') return '<span class="si si--none si--azure" aria-hidden="true"></span>';
-  if (k === 'dynamodb') return '<span class="si si--none si--dynamodb" aria-hidden="true"></span>';
+  // official brand logos stored as images (Simple Icons does not carry AWS, Azure or DynamoDB)
+  if (k === 'aws') return '<img class="si si--img si--aws si--aws-light" src="../../assets/img/skills/aws.svg" alt="" width="304" height="182" loading="lazy" decoding="async">' + '<img class="si si--img si--aws si--aws-dark" src="../../assets/img/skills/aws-orange.svg" alt="" width="128" height="128" loading="lazy" decoding="async">';
+  if (k === 'az') return '<img class="si si--img si--azure" src="../../assets/img/skills/azure.svg" alt="" width="96" height="96" loading="lazy" decoding="async">';
+  if (k === 'dynamodb') return '<img class="si si--img si--dynamodb" src="../../assets/img/skills/dynamodb.svg" alt="" width="128" height="128" loading="lazy" decoding="async">';
+  if (k === 'cosmosdb') return '<img class="si si--img si--cosmosdb" src="../../assets/img/skills/cosmosdb.svg" alt="" width="18" height="18" loading="lazy" decoding="async">';
+  if (k === 'entra') return '<img class="si si--img si--entra" src="../../assets/img/skills/entra-id.svg" alt="" width="18" height="18" loading="lazy" decoding="async">';
+  if (k === 'azuredevops') return '<img class="si si--img si--azuredevops" src="../../assets/img/skills/azure-devops.svg" alt="" width="18" height="18" loading="lazy" decoding="async">';
+  if (k === 'googlemaps') return '<img class="si si--img si--googlemaps" src="../../assets/img/skills/google-maps.svg" alt="" width="92" height="132" loading="lazy" decoding="async">';
+  if (k === 'openai') return '<img class="si si--img si--openai" src="../../assets/img/skills/openai.svg" alt="" width="17" height="17" loading="lazy" decoding="async">';
   return '<span class="si si-' + k + '" aria-hidden="true"></span>';
 }
 
