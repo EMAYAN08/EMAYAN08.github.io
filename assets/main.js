@@ -145,12 +145,13 @@
     two.addEventListener ? two.addEventListener('change', onSize) : two.addListener(onSize);
   })();
 
-  // GitHub contribution chart: tooltip on hover/focus, arrow-key navigation (roving tabindex)
+  // GitHub contribution chart: tooltip on hover/focus, arrow-key navigation (roving tabindex).
+  // Listeners are delegated from the grid so cells can be replaced by the live refresh below.
   var grid = document.getElementById('ghc-grid');
   var tip = document.getElementById('ghc-tip');
   var box = document.getElementById('ghc');
   if (!grid || !tip || !box) return;
-  var cells = Array.prototype.slice.call(grid.children);
+  function cells() { return Array.prototype.slice.call(grid.children); }
   function show(c) {
     tip.textContent = c.getAttribute('aria-label');
     tip.hidden = false;
@@ -163,25 +164,111 @@
     c.setAttribute('aria-describedby', 'ghc-tip');
   }
   function hide(c) { tip.hidden = true; if (c) c.removeAttribute('aria-describedby'); }
-  cells.forEach(function (c, i) {
-    c.addEventListener('mouseenter', function () { show(c); });
-    c.addEventListener('focus', function () {
-      cells.forEach(function (o) { o.tabIndex = o === c ? 0 : -1; });
-      show(c);
-      c.scrollIntoView({ block: 'nearest', inline: 'nearest' });
-    });
-    c.addEventListener('mouseleave', function () { if (document.activeElement !== c) hide(c); });
-    c.addEventListener('blur', function () { hide(c); });
+  function cellOf(t) { var c = t && t.closest ? t.closest('i') : null; return c && grid.contains(c) ? c : null; }
+  grid.addEventListener('mouseover', function (e) { var c = cellOf(e.target); if (c) show(c); });
+  grid.addEventListener('mouseout', function (e) {
+    var c = cellOf(e.target);
+    if (c && !c.contains(e.relatedTarget) && document.activeElement !== c) hide(c);
   });
+  grid.addEventListener('focusin', function (e) {
+    var c = cellOf(e.target);
+    if (!c) return;
+    cells().forEach(function (o) { o.tabIndex = o === c ? 0 : -1; });
+    show(c);
+    c.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  });
+  grid.addEventListener('focusout', function (e) { hide(cellOf(e.target)); });
   grid.addEventListener('keydown', function (e) {
-    var i = cells.indexOf(document.activeElement);
+    var list = cells();
+    var i = list.indexOf(document.activeElement);
     if (i < 0) return;
-    var n = { ArrowDown: i + 1, ArrowUp: i - 1, ArrowRight: i + 7, ArrowLeft: i - 7, Home: 0, End: cells.length - 1 }[e.key];
-    if (n === undefined) { if (e.key === 'Escape') hide(cells[i]); return; }
+    var n = { ArrowDown: i + 1, ArrowUp: i - 1, ArrowRight: i + 7, ArrowLeft: i - 7, Home: 0, End: list.length - 1 }[e.key];
+    if (n === undefined) { if (e.key === 'Escape') hide(list[i]); return; }
     e.preventDefault();
-    if (n >= 0 && n < cells.length) cells[n].focus();
+    if (n >= 0 && n < list.length) list[n].focus();
   });
   var sc = document.getElementById('ghc-scroll');
   window.addEventListener('resize', function () { if (!tip.hidden) hide(); });
   if (sc) sc.addEventListener('scroll', function () { if (!tip.hidden) hide(); }, { passive: true });
+
+  // Live refresh: after the page has loaded (and the browser is idle), fetch fresh contribution data.
+  // The build-time snapshot in the HTML stays if the request fails, times out (3 s) or returns bad data.
+  // Only text, colours and labels change in place, so there is no layout shift.
+  var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  var FULL = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  function ord(n) { return n + (n % 10 === 1 && n % 100 !== 11 ? 'st' : n % 10 === 2 && n % 100 !== 12 ? 'nd' : n % 10 === 3 && n % 100 !== 13 ? 'rd' : 'th'); }
+  function label(date, n) {
+    var p = date.split('-').map(Number);
+    return (n === 0 ? 'No contributions' : n === 1 ? '1 contribution' : n + ' contributions') + ' on ' + FULL[p[1] - 1] + ' ' + ord(p[2]) + '.';
+  }
+  function render(data) {
+    var list = data.contributions, weeks = [], cur = null;
+    list.forEach(function (c) {
+      var dow = new Date(c.date + 'T00:00:00Z').getUTCDay();
+      if (!cur || dow === 0) { cur = []; weeks.push(cur); }
+      cur.push(c);
+    });
+    if (weeks.length < 52 || weeks.length > 54) return false;
+    var active = document.activeElement, focused = grid.contains(active) ? cells().indexOf(active) : -1;
+    var frag = document.createDocumentFragment();
+    weeks.forEach(function (w) {
+      w.forEach(function (c) {
+        var i = document.createElement('i');
+        i.setAttribute('role', 'img');
+        i.setAttribute('data-l', String(Math.max(0, Math.min(4, c.level | 0))));
+        i.setAttribute('tabindex', '-1');
+        i.setAttribute('aria-label', label(c.date, c.count));
+        frag.appendChild(i);
+      });
+    });
+    hide();
+    grid.textContent = '';
+    grid.appendChild(frag);
+    var all = cells();
+    var tab = focused >= 0 ? Math.min(focused, all.length - 1) : 0;
+    all[tab].setAttribute('tabindex', '0');
+    if (focused >= 0) all[tab].focus({ preventScroll: true });
+
+    // month labels, same placement rules as scripts/build-contrib.mjs
+    var months = box.querySelector('.ghc__months');
+    if (months) {
+      var labels = [];
+      weeks.forEach(function (w, i) { for (var k = 0; k < w.length; k++) if (w[k].date.slice(-2) === '01') { labels.push([i, MONTHS[+w[k].date.split('-')[1] - 1]]); break; } });
+      var m0 = MONTHS[+weeks[0][0].date.split('-')[1] - 1];
+      if (!labels.length || labels[0][0] >= 3) labels.unshift([0, m0]);
+      months.textContent = '';
+      labels.forEach(function (l) {
+        var sp = document.createElement('span');
+        sp.className = 'ghc__m ghc__m' + (l[0] + 1);
+        sp.textContent = l[1];
+        months.appendChild(sp);
+      });
+      months.style.setProperty('--ghc-cols', weeks.length);
+    }
+    var total = document.getElementById('gh-total');
+    var t = data.total && typeof data.total.lastYear === 'number' ? data.total.lastYear : null;
+    if (total && t !== null) total.textContent = String(t);
+    box.setAttribute('data-live', 'true');
+    return true;
+  }
+  function refresh() {
+    if (!window.fetch) return;
+    var ctrl = window.AbortController ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 3000);
+    fetch('https://github-contributions-api.jogruber.de/v4/EMAYAN08?y=last', { signal: ctrl ? ctrl.signal : undefined, credentials: 'omit', cache: 'no-cache' })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function (d) {
+        clearTimeout(timer);
+        if (!d || !Array.isArray(d.contributions) || d.contributions.length < 360 || d.contributions.length > 380) return;
+        var ok = d.contributions.every(function (c) { return c && /^\d{4}-\d{2}-\d{2}$/.test(c.date) && typeof c.count === 'number' && typeof c.level === 'number'; });
+        if (ok) render(d);
+      })
+      .catch(function () { clearTimeout(timer); /* keep the snapshot */ });
+  }
+  function idle() {
+    if (window.requestIdleCallback) requestIdleCallback(refresh, { timeout: 3000 });
+    else setTimeout(refresh, 1500);
+  }
+  if (document.readyState === 'complete') idle();
+  else window.addEventListener('load', idle);
 })();

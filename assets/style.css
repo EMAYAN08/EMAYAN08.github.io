@@ -289,7 +289,7 @@ img { display: block; max-width: 100%; height: auto; }
 .ghc__scroll { overflow-x: auto; overflow-y: hidden; direction: rtl; padding-top: 2px; }
 .ghc__cal { direction: ltr; display: grid; width: max-content; min-width: 100%;
   grid-template-columns: var(--ghc-wd) auto; grid-template-rows: auto auto; column-gap: 0; row-gap: 6px; }
-.ghc__months { grid-column: 2; grid-row: 1; display: grid; grid-template-columns: repeat(53, var(--ghc-cell)); column-gap: var(--ghc-gap);
+.ghc__months { grid-column: 2; grid-row: 1; display: grid; grid-template-columns: repeat(var(--ghc-cols, 53), var(--ghc-cell)); column-gap: var(--ghc-gap);
   height: 15px; font-size: 12px; line-height: 15px; color: var(--gh-text); }
 .ghc__months span { white-space: nowrap; }
 .ghc__m1 { grid-column: 1; }

@@ -21,6 +21,11 @@ if (process.argv.includes('--offline')) {
     weeks: cal.weeks.map(w => w.contributionDays.map(d => [d.date, d.contributionCount, LEVEL[d.contributionLevel] ?? 0])),
   };
   data.days = data.weeks.flat();
+  // keep the previous "updated" date when nothing changed, so scheduled runs don't commit just for the date
+  try {
+    const prev = JSON.parse(readFileSync(jsonPath, 'utf8'));
+    if (prev.updated && prev.total === data.total && JSON.stringify(prev.weeks) === JSON.stringify(data.weeks)) data.updated = prev.updated;
+  } catch (e) {}
   writeFileSync(jsonPath, JSON.stringify(data));
   console.log('total', data.total, 'weeks', data.weeks.length);
 }
