@@ -10,7 +10,8 @@ import { processSvg } from './svg-light-dark.mjs';
 
 const diagrams = [
   // Static-Web-App-Azure images/az-static-web-animated.svg
-  { src: 'static-website-azure.original.svg', dst: 'static-website-azure.svg' },
+  // Static Website on Azure now uses a redesigned diagram (assets/img/diagrams/static-website-azure.svg,
+  // committed directly), so it is no longer regenerated from src/static-website-azure.original.svg.
   // Product Availability Tracker now uses a redesigned diagram (assets/img/diagrams/product-availability-tracker.svg,
   // committed directly), so it is no longer regenerated from src/product-availability-tracker.original.svg.
 ];
