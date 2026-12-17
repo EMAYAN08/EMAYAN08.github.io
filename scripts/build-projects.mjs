@@ -156,7 +156,7 @@ function page(p, i) {
   return '<!DOCTYPE html>\n<html lang="en">\n<head>\n' +
 '  <meta charset="utf-8">\n  <meta name="viewport" content="width=device-width, initial-scale=1">\n' +
 '  <title>' + esc(p.name) + ' — architecture · Emayan Vadivel</title>\n' +
-'  <meta name="description" content="' + esc(descr) + '">\n  <meta name="theme-color" content="#ffffff">\n' +
+'  <meta name="description" content="' + esc(descr) + '">\n  <meta name="theme-color" content="#faf9f5">\n' +
 '  <meta property="og:title" content="' + esc(p.name) + ' — Emayan Vadivel">\n  <meta property="og:description" content="' + esc(descr) + '">\n  <meta property="og:type" content="article">\n' +
 '  <meta property="og:url" content="https://emayan08.github.io/projects/' + p.slug + '/">\n' +
 '  <link rel="canonical" href="https://emayan08.github.io/projects/' + p.slug + '/">\n' +

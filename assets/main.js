@@ -10,7 +10,7 @@
     root.dataset.mode = mode;
     root.dataset.theme = resolved(mode);
     seg.forEach(function (b) { b.checked = b.value === mode; });
-    var meta = document.querySelector('meta[name="theme-color"]'); if (meta) meta.content = root.dataset.theme === 'dark' ? '#0c0c0f' : '#ffffff';
+    var meta = document.querySelector('meta[name="theme-color"]'); if (meta) meta.content = root.dataset.theme === 'dark' ? '#0c0c0f' : '#faf9f5';
   }
   function setMode(mode, x, y) {
     try { localStorage.setItem('theme', mode); } catch (e) {}
@@ -34,6 +34,38 @@
     });
   });
   mq.addEventListener && mq.addEventListener('change', function () { if (root.dataset.mode === 'system') paint('system'); });
+
+  // sidebar menu icons: animate on hover, click/tap and keyboard focus (restarts on every trigger)
+  (function () {
+    var items = document.querySelectorAll('.side__nav a');
+    if (!items.length) return;
+    function key(a) {
+      var h = a.getAttribute('href') || '';
+      if (/^mailto:/.test(h)) return 'email';
+      if (/github\.com/.test(h)) return 'github-ext';
+      if (/linkedin\.com/.test(h)) return 'linkedin';
+      if (/leetcode\.com/.test(h)) return 'leetcode';
+      var m = h.match(/#([a-z]+)$/);
+      return m ? m[1] : '';
+    }
+    function run(svg) {
+      if (reduce.matches) return;
+      svg.classList.remove('mi-run');
+      void svg.getBoundingClientRect();
+      svg.classList.add('mi-run');
+    }
+    items.forEach(function (a) {
+      var svg = a.querySelector('svg.i');
+      if (!svg) return;
+      svg.classList.add('mi');
+      svg.setAttribute('data-mi', key(a));
+      svg.querySelectorAll('path, rect, circle, line, polyline, polygon, ellipse').forEach(function (s) { s.setAttribute('pathLength', '1'); });
+      svg.addEventListener('animationend', function (e) { if (e.target === svg) svg.classList.remove('mi-run'); });
+      a.addEventListener('pointerenter', function (e) { if (e.pointerType !== 'touch') run(svg); });
+      a.addEventListener('click', function () { run(svg); });
+      a.addEventListener('focus', function () { if (a.matches(':focus-visible')) run(svg); });
+    });
+  })();
 
   // drawer (mobile)
   var side = document.getElementById('side');

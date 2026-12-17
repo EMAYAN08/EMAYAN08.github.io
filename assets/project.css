@@ -162,3 +162,11 @@ html.lb-open, html.lb-open body { overflow: hidden; }
   .lb { padding-bottom: 3.75rem; }
 }
 @media (prefers-reduced-motion: reduce) { .lb, .lb::backdrop { transition: none; } }
+
+/* light mode after claude.com: warm ivory backdrop, white frames with warm hairlines */
+:root:not([data-theme="dark"]) .lb::backdrop { background: rgba(250,249,245,.62); }
+:root:not([data-theme="dark"]) .diagram__box { border-color: #e8e6dc; }
+:root:not([data-theme="dark"]) .lb__tools, :root:not([data-theme="dark"]) .lb__close, :root:not([data-theme="dark"]) .lb__hint { border-color: #d1cfc5; }
+:root:not([data-theme="dark"]) .lb__btn--reset, :root:not([data-theme="dark"]) .lb__pct { border-color: #e8e6dc; }
+:root:not([data-theme="dark"]) .lb__close:focus-visible, :root:not([data-theme="dark"]) .lb__btn:focus-visible, :root:not([data-theme="dark"]) .lb__stage:focus-visible, :root:not([data-theme="dark"]) .diagram__box:focus-visible { outline-color: #a94f2f; }
+:root:not([data-theme="dark"]) .lb__frame--img { border-color: #e8e6dc; }
