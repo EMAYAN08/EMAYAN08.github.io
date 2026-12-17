@@ -179,11 +179,18 @@
   // Diagram lightbox (project pages): click/tap, Enter or Space on the diagram opens it in a modal <dialog>
   // with a blurred, dimmed backdrop. Works for inline SVG and <img> diagrams (the content is cloned, so
   // CSS animations inside inline SVGs and SVG <img>s keep playing). Esc, the close button or the backdrop closes it.
+  // Pan and zoom: the diagram sits in a wrapper moved with a CSS transform (translate + scale). Zoom ranges from
+  // fit (1x) up to max(6x, natural size x 1.5). Wheel / Ctrl+wheel (trackpad pinch), touch pinch, drag to pan,
+  // double-click / double-tap, on-screen + / - / Reset buttons and the keyboard (+/=, -, 0, arrow keys).
   (function () {
     var boxes = Array.prototype.slice.call(document.querySelectorAll('.diagram__box'));
     if (!boxes.length || typeof HTMLDialogElement === 'undefined' || !HTMLDialogElement.prototype.showModal) return;
     var coarse = window.matchMedia('(pointer: coarse)');
     var dlg = null, stage = null, opener = null, closing = false, spaceDown = false;
+    var view = null, frame = null, media = null, tools = null, pct = null, btnIn = null, btnOut = null, btnReset = null, hint = null;
+    var s = 1, tx = 0, ty = 0, maxS = 6, base = null, nat = null, hintT = null;
+    var pointers = {}, nPtr = 0, drag = null, pinch = null, dragged = false, suppressClick = false, suppressT = null;
+    var lastTap = null, lastTouchTap = 0, downOnBackdrop = false;
 
     function build() {
       dlg = document.createElement('dialog');
@@ -191,21 +198,296 @@
       dlg.setAttribute('aria-label', 'Diagram, full screen');
       dlg.innerHTML = '<button type="button" class="lb__close" aria-label="Close diagram">' +
         '<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>' +
-        '<div class="lb__stage" tabindex="0" aria-label="Diagram, scroll to pan"></div>' +
-        '<p class="lb__hint" aria-hidden="true"></p>';
+        '<div class="lb__stage" tabindex="0" aria-label="Diagram viewer. Plus and minus zoom, 0 resets, arrow keys pan."></div>' +
+        '<div class="lb__tools" role="group" aria-label="Zoom controls">' +
+          '<button type="button" class="lb__btn" data-z="out" aria-label="Zoom out"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.5 8h9"/></svg></button>' +
+          '<output class="lb__pct" aria-live="polite" aria-label="Zoom level">100%</output>' +
+          '<button type="button" class="lb__btn" data-z="in" aria-label="Zoom in"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.5 8h9M8 3.5v9"/></svg></button>' +
+          '<button type="button" class="lb__btn lb__btn--reset" data-z="reset" aria-label="Reset zoom to fit">Reset</button>' +
+        '</div>' +
+        '<p class="lb__hint" aria-hidden="true">Pinch or scroll to zoom · drag to pan</p>';
       stage = dlg.querySelector('.lb__stage');
+      tools = dlg.querySelector('.lb__tools');
+      pct = dlg.querySelector('.lb__pct');
+      hint = dlg.querySelector('.lb__hint');
+      btnIn = tools.querySelector('[data-z="in"]'); btnOut = tools.querySelector('[data-z="out"]'); btnReset = tools.querySelector('[data-z="reset"]');
       document.body.appendChild(dlg);
       dlg.querySelector('.lb__close').addEventListener('click', close);
-      // backdrop click: the dialog itself fills the viewport, so a click outside the stage and the button is the backdrop
+      tools.addEventListener('click', function (e) {
+        var b = e.target.closest('button'); if (!b) return;
+        var z = b.getAttribute('data-z');
+        if (z === 'in') zoomBy(1.5);
+        else if (z === 'out') zoomBy(1 / 1.5);
+        else reset(true);
+      });
+      // backdrop click: the dialog itself fills the viewport, so a click outside the diagram, controls and buttons is the backdrop.
+      // A click that ends a drag/pinch never closes.
       dlg.addEventListener('click', function (e) {
-        if (e.target === dlg || e.target === stage) close();
+        if (suppressClick) { suppressClick = false; return; }
+        if (e.detail === 0) { if (e.target === dlg) close(); return; }
+        if (downOnBackdrop) close();
+        downOnBackdrop = false;
       });
       dlg.addEventListener('cancel', function (e) { e.preventDefault(); close(); });
       dlg.addEventListener('close', function () {
         document.documentElement.classList.remove('lb-open');
-        stage.textContent = '';
+        resetState();
+        stage.textContent = ''; view = null; frame = null; media = null;
         if (opener) { opener.focus({ preventScroll: true }); opener = null; }
       });
+
+      // keyboard
+      // on document: disabling a focused zoom button drops focus to <body>, outside the dialog
+      document.addEventListener('keydown', function (e) {
+        if (!dlg.open || e.ctrlKey || e.metaKey || e.altKey) return;
+        var k = e.key;
+        if (k === '+' || k === '=') { e.preventDefault(); zoomBy(1.5); }
+        else if (k === '-' || k === '_' || k === '−') { e.preventDefault(); zoomBy(1 / 1.5); }
+        else if (k === '0') { e.preventDefault(); reset(true); }
+        else if (k.indexOf('Arrow') === 0 && s > 1.001) {
+          e.preventDefault();
+          var d = e.shiftKey ? 160 : 60;
+          // arrows move the view, like scrolling: ArrowRight shows what is to the right
+          if (k === 'ArrowLeft') tx += d; else if (k === 'ArrowRight') tx -= d;
+          else if (k === 'ArrowUp') ty += d; else if (k === 'ArrowDown') ty -= d;
+          apply(true);
+        }
+      });
+
+      // wheel / trackpad pinch (Ctrl + wheel) zoom around the cursor
+      dlg.addEventListener('wheel', function (e) {
+        if (!dlg.open) return;
+        e.preventDefault();
+        if (tools.contains(e.target)) return;
+        var dy = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? 400 : 1);
+        var k = e.ctrlKey ? 0.01 : 0.0022;
+        var f = Math.exp(-dy * k);
+        f = Math.max(0.5, Math.min(2, f));
+        var p = stagePoint(e.clientX, e.clientY);
+        zoomTo(s * f, p[0], p[1], false);
+      }, { passive: false });
+
+      // Safari trackpad pinch gestures
+      ['gesturestart', 'gesturechange', 'gestureend'].forEach(function (t) { dlg.addEventListener(t, function (e) { e.preventDefault(); }); });
+
+      stage.addEventListener('dblclick', function (e) {
+        if (Date.now() - lastTouchTap < 700) return; // touch double-taps are handled from pointer events
+        e.preventDefault();
+        toggleAt(e.clientX, e.clientY);
+      });
+
+      dlg.addEventListener('pointerdown', function (e) {
+        downOnBackdrop = !tools.contains(e.target) && !e.target.closest('.lb__close') && !(view && view.contains(e.target) && onDiagram(e));
+      }, true);
+      stage.addEventListener('pointerdown', onDown);
+      // track moves/releases on the window: capturing the pointer on the stage would retarget clicks to the stage,
+      // which would make a click on the diagram look like a backdrop click and close the lightbox
+      window.addEventListener('pointermove', onMove);
+      window.addEventListener('pointerup', onUp);
+      window.addEventListener('pointercancel', onUp);
+      stage.addEventListener('lostpointercapture', function (e) { if (pointers[e.pointerId]) onUp(e); });
+      stage.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+      window.addEventListener('resize', function () { if (dlg && dlg.open) { measure(); apply(false); } });
+    }
+
+    // ---------- pan / zoom core ----------
+    function resetState() {
+      s = 1; tx = 0; ty = 0; pointers = {}; nPtr = 0; drag = null; pinch = null; dragged = false;
+      if (hintT) { clearTimeout(hintT); hintT = null; }
+      if (hint) hint.classList.remove('lb__hint--show');
+      if (stage) stage.classList.remove('lb__stage--zoomed', 'lb__stage--drag');
+    }
+    function stagePoint(cx, cy) { var r = stage.getBoundingClientRect(); return [cx - r.left - stage.clientLeft, cy - r.top - stage.clientTop]; }
+    // inlined SVG diagrams: size to fit the stage (and the frame's padding), never above 2x natural size
+    function fitInline() {
+      if (!media || media.tagName.toLowerCase() !== 'svg' || !frame.classList.contains('lb__frame--svg')) return;
+      var n = naturalSize(media); if (!n || !n[0] || !n[1]) return;
+      media.style.width = ''; media.style.height = '';
+      var cs = getComputedStyle(frame);
+      var padX = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight) + parseFloat(cs.borderLeftWidth) + parseFloat(cs.borderRightWidth);
+      var padY = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom) + parseFloat(cs.borderTopWidth) + parseFloat(cs.borderBottomWidth);
+      var aw = stage.clientWidth - padX, ah = stage.clientHeight - padY;
+      var k = Math.min(aw / n[0], ah / n[1], Math.max(1, 2 * Math.min(1, aw / n[0], ah / n[1])));
+      media.style.width = (n[0] * k).toFixed(2) + 'px';
+      media.style.height = (n[1] * k).toFixed(2) + 'px';
+    }
+    function measure() {
+      if (!view) return;
+      fitInline();
+      var keep = view.style.transform;
+      view.style.transform = 'none';
+      var sr = stage.getBoundingClientRect(), vr = view.getBoundingClientRect();
+      base = { x: vr.left - sr.left - stage.clientLeft, y: vr.top - sr.top - stage.clientTop, w: vr.width, h: vr.height, sw: stage.clientWidth, sh: stage.clientHeight };
+      var mr = media.getBoundingClientRect();
+      view.style.transform = keep;
+      if (!nat) nat = naturalSize(media);
+      var shown = mr.width || base.w;
+      // max zoom: at least 6x, and enough that 1 diagram px >= 1 CSS px, times 1.5
+      maxS = Math.max(6, nat && nat[0] && shown ? (nat[0] / shown) * 1.5 : 6);
+      maxS = Math.max(maxS, nat && nat[1] && mr.height ? (nat[1] / mr.height) * 1.5 : 6);
+    }
+    function naturalSize(m) {
+      if (m.tagName.toLowerCase() === 'svg') {
+        var vb = m.viewBox && m.viewBox.baseVal;
+        if (vb && vb.width) return [vb.width, vb.height];
+        try { var bb = m.getBBox(); return [bb.width, bb.height]; } catch (e) { return null; }
+      }
+      return m.naturalWidth ? [m.naturalWidth, m.naturalHeight] : null;
+    }
+    function clampT() {
+      if (!base) return;
+      var w = base.w * s, h = base.h * s;
+      if (w <= base.sw) tx = (base.sw - w) / 2 - base.x;
+      else tx = Math.min(-base.x, Math.max(base.sw - w - base.x, tx));
+      if (h <= base.sh) ty = (base.sh - h) / 2 - base.y;
+      else ty = Math.min(-base.y, Math.max(base.sh - h - base.y, ty));
+    }
+    function apply(animate) {
+      if (!view) return;
+      s = Math.max(1, Math.min(maxS, s));
+      if (s < 1.0005) s = 1;
+      clampT();
+      view.classList.toggle('lb__view--anim', !!animate && !reduce.matches);
+      view.style.transform = 'translate(' + tx.toFixed(2) + 'px,' + ty.toFixed(2) + 'px) scale(' + s.toFixed(4) + ')';
+      var z = s > 1.001;
+      stage.classList.toggle('lb__stage--zoomed', z);
+      var p = Math.round(s * 100) + '%';
+      if (pct.textContent !== p) pct.textContent = p;
+      btnIn.disabled = s >= maxS - 0.0005;
+      btnOut.disabled = s <= 1;
+      btnReset.disabled = !z;
+      dlg.setAttribute('data-zoom', s.toFixed(3));
+    }
+    // zoom to ns keeping the stage point (px, py) fixed
+    function zoomTo(ns, px, py, animate) {
+      if (!view) return;
+      ns = Math.max(1, Math.min(maxS, ns));
+      if (px == null) { px = base.sw / 2; py = base.sh / 2; }
+      var k = ns / s;
+      tx = px - base.x - (px - base.x - tx) * k;
+      ty = py - base.y - (py - base.y - ty) * k;
+      s = ns;
+      apply(animate);
+    }
+    function zoomBy(f) { if (!base) measure(); zoomTo(s * f, null, null, true); }
+    function reset(animate) { s = 1; tx = 0; ty = 0; apply(animate); }
+    function toggleAt(cx, cy) {
+      var p = stagePoint(cx, cy);
+      if (s > 1.001) reset(true);
+      else zoomTo(Math.min(2.5, maxS), p[0], p[1], true);
+    }
+
+    // is the point on the painted diagram? (an <img> box can be letterboxed by object-fit: contain)
+    function paintedRect() {
+      var r = media.getBoundingClientRect();
+      var n = nat || naturalSize(media);
+      if (!n || !n[0] || !n[1] || media.tagName.toLowerCase() === 'svg') return r;
+      var k = Math.min(r.width / n[0], r.height / n[1]);
+      var w = n[0] * k, h = n[1] * k;
+      return { left: r.left + (r.width - w) / 2, top: r.top + (r.height - h) / 2, right: r.left + (r.width + w) / 2, bottom: r.top + (r.height + h) / 2 };
+    }
+    function onDiagram(e) {
+      if (!media) return false;
+      var r = paintedRect();
+      return e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
+    }
+    function onDown(e) {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      pointers[e.pointerId] = { x: e.clientX, y: e.clientY, type: e.pointerType };
+      nPtr = Object.keys(pointers).length;
+      if (nPtr === 1) {
+        dragged = false;
+        drag = { id: e.pointerId, x: e.clientX, y: e.clientY, tx: tx, ty: ty, moved: false, type: e.pointerType, t: Date.now() };
+      } else if (nPtr === 2) {
+        drag = null; dragged = true;
+        var ids = Object.keys(pointers), a = pointers[ids[0]], b = pointers[ids[1]];
+        var m = stagePoint((a.x + b.x) / 2, (a.y + b.y) / 2);
+        pinch = { d: Math.hypot(a.x - b.x, a.y - b.y) || 1, s: s, cx: (m[0] - base.x - tx) / s, cy: (m[1] - base.y - ty) / s };
+      }
+    }
+    function onMove(e) {
+      var p = pointers[e.pointerId]; if (!p) return;
+      p.x = e.clientX; p.y = e.clientY;
+      if (pinch && nPtr >= 2) {
+        var ids = Object.keys(pointers), a = pointers[ids[0]], b = pointers[ids[1]];
+        var d = Math.hypot(a.x - b.x, a.y - b.y) || 1;
+        var m = stagePoint((a.x + b.x) / 2, (a.y + b.y) / 2);
+        s = Math.max(1, Math.min(maxS, pinch.s * d / pinch.d));
+        tx = m[0] - base.x - pinch.cx * s;
+        ty = m[1] - base.y - pinch.cy * s;
+        apply(false);
+        return;
+      }
+      if (drag && drag.id === e.pointerId) {
+        var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+        if (!drag.moved && Math.hypot(dx, dy) > 4) { drag.moved = true; dragged = true; if (s > 1.001) stage.classList.add('lb__stage--drag'); }
+        if (drag.moved && s > 1.001) { tx = drag.tx + dx; ty = drag.ty + dy; apply(false); }
+      }
+    }
+    function onUp(e) {
+      if (!pointers[e.pointerId]) return;
+      var type = pointers[e.pointerId].type;
+      delete pointers[e.pointerId];
+      nPtr = Object.keys(pointers).length;
+      stage.classList.remove('lb__stage--drag');
+      if (pinch && nPtr < 2) {
+        pinch = null; markSuppress();
+        // one finger left after a pinch: continue as a pan from here
+        if (nPtr === 1) { var id = Object.keys(pointers)[0], q = pointers[id]; drag = { id: +id, x: q.x, y: q.y, tx: tx, ty: ty, moved: true, type: q.type }; }
+      }
+      if (drag && drag.id === e.pointerId) {
+        if (drag.moved) markSuppress();
+        else if (type === 'touch' && e.type === 'pointerup') {
+          // double-tap toggles fit / 2.5x
+          var now = Date.now();
+          if (lastTap && now - lastTap.t < 320 && Math.hypot(e.clientX - lastTap.x, e.clientY - lastTap.y) < 30) {
+            toggleAt(e.clientX, e.clientY); lastTouchTap = now; lastTap = null;
+          } else lastTap = { t: now, x: e.clientX, y: e.clientY };
+        }
+        drag = null;
+      }
+    }
+    function markSuppress() {
+      suppressClick = true;
+      if (suppressT) clearTimeout(suppressT);
+      suppressT = setTimeout(function () { suppressClick = false; }, 350);
+    }
+
+    // SVG diagrams are shown on the page as <img>, which browsers rasterize at the layout size and then
+    // upscale blurrily under a CSS scale(). Inline the SVG in the lightbox instead so it stays crisp at any zoom.
+    function inlineSvg(img, ready) {
+      var src = img.currentSrc || img.src;
+      fetch(src).then(function (r) { if (!r.ok) throw new Error('svg ' + r.status); return r.text(); }).then(function (txt) {
+        if (!dlg.open || media !== img || !img.parentNode) return;
+        var doc = new DOMParser().parseFromString(txt, 'image/svg+xml');
+        var svg = doc.documentElement;
+        if (!svg || svg.tagName.toLowerCase() !== 'svg' || doc.querySelector('parsererror')) return;
+        svg = document.importNode(svg, true);
+        // unique ids (the page may show the same SVG inline elsewhere)
+        var ids = svg.querySelectorAll('[id]'), map = {};
+        Array.prototype.forEach.call(ids, function (el) { map[el.id] = el.id + '-lb'; el.id = el.id + '-lb'; });
+        [svg].concat(Array.prototype.slice.call(svg.querySelectorAll('*'))).forEach(function (el) {
+          Array.prototype.slice.call(el.attributes).forEach(function (a) {
+            var v = a.value;
+            if (a.name === 'id' || (v.indexOf('#') < 0 && v.indexOf('url(') < 0)) return;
+            Object.keys(map).forEach(function (id) {
+              v = v.split('#' + id + ')').join('#' + map[id] + ')');
+              if (v === '#' + id) v = '#' + map[id];
+              v = v.split('#' + id + ' ').join('#' + map[id] + ' ');
+            });
+            if (v !== a.value) el.setAttribute(a.name, v);
+          });
+        });
+        Array.prototype.forEach.call(svg.querySelectorAll('script'), function (el) { el.parentNode.removeChild(el); });
+        var alt = img.getAttribute('alt');
+        if (alt) { svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', alt); svg.removeAttribute('aria-labelledby'); }
+        svg.removeAttribute('width'); svg.removeAttribute('height');
+        svg.setAttribute('draggable', 'false');
+        img.parentNode.replaceChild(svg, img);
+        media = svg; nat = null; base = null;
+        ready();
+      }).catch(function () { /* keep the <img> if the SVG can't be inlined */ });
     }
 
     function cloneContent(box) {
@@ -214,6 +496,7 @@
       var c = src.cloneNode(true);
       c.removeAttribute('fetchpriority');
       c.removeAttribute('loading');
+      c.setAttribute('draggable', 'false');
       // inline SVG: give ids new names so title/desc/marker references stay unique on the page
       if (c.tagName.toLowerCase() === 'svg') {
         var ids = c.querySelectorAll('[id]');
@@ -248,16 +531,29 @@
       if (!c) return;
       opener = box;
       stage.textContent = '';
-      var frame = document.createElement('div');
+      resetState();
+      view = document.createElement('div');
+      view.className = 'lb__view';
+      frame = document.createElement('div');
       frame.className = 'lb__frame' + (box.classList.contains('diagram__box--img') ? ' lb__frame--img' : '') + (box.classList.contains('diagram__box--svg') ? ' lb__frame--svg' : '');
       frame.appendChild(c);
-      stage.appendChild(frame);
+      view.appendChild(frame);
+      stage.appendChild(view);
+      media = c; nat = null; base = null;
       dlg.setAttribute('aria-label', (box.getAttribute('aria-label') || 'Diagram') + ', full screen');
-      dlg.querySelector('.lb__hint').textContent = coarse.matches ? 'Scroll or pinch to zoom · tap outside to close' : 'Esc or click outside to close';
       document.documentElement.classList.add('lb-open');
       dlg.showModal();
       dlg.classList.remove('lb--closing');
       requestAnimationFrame(function () { dlg.classList.add('lb--in'); });
+      var ready = function () { if (!dlg.open || !view) return; nat = null; measure(); reset(false); };
+      ready();
+      if (media.tagName.toLowerCase() === 'img' && !media.complete) media.addEventListener('load', ready, { once: true });
+      if (media.tagName.toLowerCase() === 'img' && /\.svg(\?|#|$)/i.test(media.getAttribute('src') || '')) inlineSvg(media, ready);
+      // first-open hint, fades out
+      hint.classList.remove('lb__hint--show');
+      void hint.offsetWidth;
+      hint.classList.add('lb__hint--show');
+      hintT = setTimeout(function () { hint.classList.remove('lb__hint--show'); }, 3200);
       // move focus after the current key event finishes: if Space opened the dialog on keydown, focusing the
       // close button before keyup would make that keyup "click" the button and close the dialog again
       var cb = dlg.querySelector('.lb__close');
@@ -303,14 +599,14 @@
         if (e.target !== box) return;
         if ((e.key === ' ' || e.key === 'Spacebar') && spaceDown) { e.preventDefault(); spaceDown = false; open(box); }
       });
-      var hint = box.parentNode.querySelector('.diagram__hint');
+      var hint0 = box.parentNode.querySelector('.diagram__hint');
       var zh = document.createElement('p');
       zh.className = 'diagram__zoom';
       zh.setAttribute('aria-hidden', 'true');
       zh.textContent = coarse.matches ? 'Tap to expand' : 'Click to expand';
-      if (hint) {
-        hint.parentNode.insertBefore(zh, hint.nextSibling);
-        hint.classList.add('diagram__hint--swipe');
+      if (hint0) {
+        hint0.parentNode.insertBefore(zh, hint0.nextSibling);
+        hint0.classList.add('diagram__hint--swipe');
       } else box.parentNode.insertBefore(zh, box.nextSibling);
     });
   })();
