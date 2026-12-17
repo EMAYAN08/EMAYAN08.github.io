@@ -51,12 +51,7 @@
 .diagram__box--img { background: #fff; }
 [data-theme="dark"] .diagram__box--img img { filter: brightness(.94); }
 .diagram__box img, .diagram__box svg { display: block; width: 100%; height: auto; }
-.diagram__hint { display: none; }
-.diagram__cap { margin-top: .875rem; font-size: .78rem; line-height: 1.7; color: var(--soft); }
-.diagram__cap a { padding: .25rem 0; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--deco); }
-.diagram__cap a:hover { color: var(--fg); }
-.diagram__src { display: inline-block; margin-right: .375rem; padding: .25rem .5rem; border: 1px solid var(--line); border-radius: 62rem; font: 400 .625rem/1 var(--mono); text-transform: uppercase; letter-spacing: .1em; color: var(--muted); vertical-align: 1px; }
-.diagram__cap code, .pts code, .prose code { font: 400 .92em var(--mono); }
+.pts code, .prose code { font: 400 .92em var(--mono); }
 .pts { margin-top: 1.125rem; }
 .pts li { position: relative; max-width: 72ch; padding-left: .875rem; color: var(--muted); font-size: .8125rem; line-height: 1.7; }
 .pts li + li { margin-top: .375rem; }
@@ -99,7 +94,6 @@
 .dg-el { font: 400 10px var(--mono); fill: var(--dg-s); }
 @media (max-width: 760px) {
   .diagram__box img, .diagram__box svg { width: 45rem; max-width: none; }
-  .diagram__hint { display: block; margin-top: .5rem; font: 400 .6875rem/1.4 var(--mono); color: var(--soft); }
 }
 @media (max-width: 480px) {
   .pnav { grid-template-columns: 1fr; }
@@ -112,11 +106,6 @@
 
 /* diagram lightbox: click/tap or Enter/Space on a diagram opens it full screen */
 .diagram__box--zoom, .diagram__box--zoom img, .diagram__box--zoom svg { cursor: zoom-in; }
-.diagram__zoom { display: none; }
-.js .diagram__zoom { display: flex; align-items: center; gap: .375rem; margin: .5rem 0 0; font: 400 .6875rem/1.4 var(--mono); color: var(--soft); }
-.js .diagram__zoom::before { content: ""; width: .75rem; height: .75rem; flex: none; background: currentColor;
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M6.5 1.5h-5v5M9.5 14.5h5v-5M1.5 1.5l5 5M14.5 14.5l-5-5' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M6.5 1.5h-5v5M9.5 14.5h5v-5M1.5 1.5l5 5M14.5 14.5l-5-5' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat; }
 html.lb-open, html.lb-open body { overflow: hidden; }
 
 .lb { position: fixed; inset: 0; width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: clamp(1rem, 3vw, 2.5rem); border: 0;

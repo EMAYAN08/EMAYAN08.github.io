@@ -75,8 +75,6 @@
         <div class="sh"><h2 class="sh__t" id="dg-h">Architecture</h2></div>
         <figure class="diagram">
           <section class="diagram__box diagram__box--img" tabindex="0" aria-label="ClusterScan architecture diagram"><img src="../../assets/img/diagrams/clusterscan-1000.webp" srcset="../../assets/img/diagrams/clusterscan-1000.webp 1000w, ../../assets/img/diagrams/clusterscan-2000.webp 1920w" sizes="(max-width: 760px) 720px, (min-width: 1440px) 57vw, 650px" width="1000" height="562" fetchpriority="high" alt="Workflow diagram: users create or update a ClusterScan custom resource with kubectl; the API server validates it against the CRD; the ClusterScan controller, granted permissions by RBAC, watches for changes and runs reconcile logic that fetches the ClusterScan, finds the job type, creates or updates Jobs and updates status; the result is either a CronJob on a schedule or a one-time Job, each running a Pod, and the ClusterScan status is updated."></section>
-          <p class="diagram__hint" aria-hidden="true">Swipe sideways to see the whole diagram.</p>
-          <figcaption class="diagram__cap"><span class="diagram__src">From the repo</span> <code>Documentation/NewArchitectutre.jpg</code> in clusterscan-operator. <a href="https://github.com/EMAYAN08/clusterscan-operator/blob/HEAD/Documentation/NewArchitectutre.jpg" target="_blank" rel="noopener">View the original<span class="ar" aria-hidden="true">↗</span><span class="sr-only"> ClusterScan original diagram on GitHub (opens in new tab)</span></a></figcaption>
         </figure>
       </section>
 

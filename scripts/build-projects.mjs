@@ -134,27 +134,19 @@ function figure(p, d = p.diagram, idx = 0) {
   if (d.kind === 'svg') {
     return '<figure class="diagram">\n' +
       '          <section class="diagram__box" tabindex="0" aria-label="' + esc(p.name) + ' architecture diagram">' + svgDiagram(d.id, 'dg-' + p.slug) + '</section>\n' +
-      '          <p class="diagram__hint" aria-hidden="true">Swipe sideways to see the whole diagram.</p>\n' +
-      '          <figcaption class="diagram__cap"><span class="diagram__src">Drawn from code</span> ' + text(p.caption.replace(/^Drawn from the code: /, 'Based on ')) + '</figcaption>\n' +
       '        </figure>';
   }
-  const blob0 = 'https://github.com/EMAYAN08/' + d.repo + '/blob/' + (d.ref || 'HEAD') + '/' + d.path;
   if (d.svgFile) {
     // the repo's own SVG as an <img> so its CSS animation plays (no scripts or external resources in it).
     // d.svgNote lets a diagram say how the file differs from the repo copy (default: byte-for-byte "shown as is").
     return '<figure class="diagram">\n' +
       '          <section class="diagram__box diagram__box--img diagram__box--svg" tabindex="0" aria-label="' + label + '"><img src="../../assets/img/diagrams/' + d.svgFile + '" width="' + d.w + '" height="' + d.h + '"' + prio + ' alt="' + esc(d.alt) + '"></section>\n' +
-      '          <p class="diagram__hint" aria-hidden="true">Swipe sideways to see the whole diagram.</p>\n' +
-      '          <figcaption class="diagram__cap">' + (d.capText ? esc(d.capText) : '<span class="diagram__src">From the repo</span> <code>' + esc(d.path) + '</code> in ' + esc(d.repo) + ', ' + (d.svgNote || 'shown as is') + ' (animated).') + ' <a href="' + (d.linkHref || blob0) + '" target="_blank" rel="noopener">' + (d.linkText || 'View the original') + ext + newTab(p.name + ' ' + (d.linkSr || 'original diagram on GitHub')) + '</a></figcaption>\n' +
       '        </figure>';
   }
   const [s1, s2] = sizes[d.file];
   const src1 = '../../assets/img/diagrams/' + d.file + '-1000.webp', src2 = '../../assets/img/diagrams/' + d.file + '-2000.webp';
-  const blob = 'https://github.com/EMAYAN08/' + d.repo + '/blob/HEAD/' + d.path;
   return '<figure class="diagram">\n' +
     '          <section class="diagram__box diagram__box--img" tabindex="0" aria-label="' + label + '"><img src="' + src1 + '" srcset="' + src1 + ' ' + s1[1] + 'w, ' + src2 + ' ' + s2[1] + 'w" sizes="(max-width: 760px) 720px, (min-width: 1440px) 57vw, 650px" width="' + s1[1] + '" height="' + s1[2] + '"' + prio + ' alt="' + esc(d.alt) + '"></section>\n' +
-    '          <p class="diagram__hint" aria-hidden="true">Swipe sideways to see the whole diagram.</p>\n' +
-    '          <figcaption class="diagram__cap"><span class="diagram__src">From the repo</span> <code>' + esc(d.path) + '</code>' + (d.still ? ' (a still frame of the animated diagram)' : '') + ' in ' + esc(d.repo) + '. <a href="' + blob + '" target="_blank" rel="noopener">View the original' + ext + newTab(p.name + ' original diagram on GitHub') + '</a></figcaption>\n' +
     '        </figure>';
 }
 

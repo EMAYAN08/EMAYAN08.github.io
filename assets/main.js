@@ -185,7 +185,6 @@
   (function () {
     var boxes = Array.prototype.slice.call(document.querySelectorAll('.diagram__box'));
     if (!boxes.length || typeof HTMLDialogElement === 'undefined' || !HTMLDialogElement.prototype.showModal) return;
-    var coarse = window.matchMedia('(pointer: coarse)');
     var dlg = null, stage = null, opener = null, closing = false, spaceDown = false;
     var view = null, frame = null, media = null, tools = null, pct = null, btnIn = null, btnOut = null, btnReset = null, hint = null;
     var s = 1, tx = 0, ty = 0, maxS = 6, base = null, nat = null, hintT = null;
@@ -599,15 +598,6 @@
         if (e.target !== box) return;
         if ((e.key === ' ' || e.key === 'Spacebar') && spaceDown) { e.preventDefault(); spaceDown = false; open(box); }
       });
-      var hint0 = box.parentNode.querySelector('.diagram__hint');
-      var zh = document.createElement('p');
-      zh.className = 'diagram__zoom';
-      zh.setAttribute('aria-hidden', 'true');
-      zh.textContent = coarse.matches ? 'Tap to expand' : 'Click to expand';
-      if (hint0) {
-        hint0.parentNode.insertBefore(zh, hint0.nextSibling);
-        hint0.classList.add('diagram__hint--swipe');
-      } else box.parentNode.insertBefore(zh, box.nextSibling);
     });
   })();
 
